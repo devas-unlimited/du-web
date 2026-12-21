@@ -1,0 +1,48 @@
+:root {
+  /* Brand */
+  --du-maroon: #9c1a33;
+  --du-maroon-dark: #6e0f22;
+  --du-maroon-soft: #f6e8eb;
+  --du-gold: #f7c246;
+  --du-gold-dark: #c9921a;
+  --du-gold-soft: #fdf3d8;
+  --du-green: #187248;
+  --du-green-soft: #e4f1ea;
+
+  /* Neutrals */
+  --du-ink: #1d1a1c;
+  --du-text: #4a4448;
+  --du-muted: #7a7276;
+  --du-line: #ece6e2;
+  --du-cream: #fbf7f2;
+  --du-sand: #f4ece2;
+  --du-white: #fff;
+
+  /* Type */
+  --du-font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --du-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --du-fs-xs: 0.78rem;
+  --du-fs-sm: 0.9rem;
+  --du-fs-md: 1rem;
+  --du-fs-lg: 1.15rem;
+  --du-fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+  --du-fs-2xl: clamp(2rem, 1.5rem + 2vw, 2.9rem);
+  --du-fs-3xl: clamp(2.5rem, 1.7rem + 3.4vw, 4.2rem);
+
+  /* Layout */
+  --du-container: 1200px;
+  --du-container-narrow: 780px;
+  --du-gutter: clamp(18px, 4vw, 32px);
+  --du-section-y: clamp(56px, 8vw, 104px);
+  --du-header-h: 78px;
+
+  /* Shape */
+  --du-radius-sm: 10px;
+  --du-radius: 18px;
+  --du-radius-lg: 28px;
+  --du-radius-pill: 999px;
+  --du-shadow-sm: 0 4px 14px rgba(29, 26, 28, 0.06);
+  --du-shadow: 0 16px 40px rgba(29, 26, 28, 0.08);
+  --du-shadow-lg: 0 28px 70px rgba(29, 26, 28, 0.14);
+  --du-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

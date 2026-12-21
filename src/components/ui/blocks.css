@@ -1,0 +1,431 @@
+/* ---------------------------------------------------------------- facts */
+
+.du-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.du-fact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1px solid var(--du-line);
+  border-radius: var(--du-radius);
+  background: var(--du-white);
+  box-shadow: var(--du-shadow-sm);
+}
+
+.du-fact__icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--du-gold-soft);
+  color: var(--du-gold-dark);
+  font-size: 1rem;
+}
+
+.du-fact dt {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--du-muted);
+}
+
+.du-fact dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--du-ink);
+}
+
+/* ---------------------------------------------------------------- prose */
+
+.du-prose {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--du-text);
+}
+
+.du-prose > :first-child {
+  margin-top: 0;
+}
+
+.du-prose :is(h2, h3, h4) {
+  font-family: var(--du-font-display);
+  color: var(--du-ink);
+  margin: 2em 0 0.6em;
+}
+
+.du-prose h2 {
+  font-size: 2rem;
+}
+
+.du-prose h3 {
+  font-size: 1.5rem;
+}
+
+.du-prose p,
+.du-prose ul,
+.du-prose ol {
+  margin: 0 0 1.2em;
+}
+
+.du-prose ul,
+.du-prose ol {
+  padding-left: 1.3em;
+}
+
+.du-prose li {
+  margin-bottom: 0.45em;
+}
+
+.du-prose li::marker {
+  color: var(--du-gold-dark);
+}
+
+.du-prose a {
+  text-decoration: underline;
+  text-decoration-color: rgba(156, 26, 51, 0.35);
+  text-underline-offset: 3px;
+}
+
+.du-prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.du-prose blockquote {
+  margin: 1.8em 0;
+  padding: 0.4em 0 0.4em 1.4em;
+  border-left: 3px solid var(--du-gold);
+  font-family: var(--du-font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--du-ink);
+}
+
+.du-prose img {
+  border-radius: var(--du-radius);
+}
+
+.du-prose hr {
+  margin: 2.5em 0;
+  border: 0;
+  border-top: 1px solid var(--du-line);
+}
+
+/* ---------------------------------------------------------------- accordion */
+
+.du-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+.du-accordion__item {
+  border: 1px solid var(--du-line);
+  border-radius: var(--du-radius-sm);
+  background: var(--du-white);
+  transition: box-shadow 0.25s;
+}
+
+.du-accordion__item[open] {
+  box-shadow: var(--du-shadow-sm);
+}
+
+.du-accordion__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-weight: 500;
+  color: var(--du-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.du-accordion__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.du-accordion__item summary i {
+  color: var(--du-maroon);
+  transition: transform 0.3s var(--du-ease);
+}
+
+.du-accordion__item[open] summary i {
+  transform: rotate(45deg);
+}
+
+.du-accordion__answer {
+  padding: 0 22px 20px;
+  color: var(--du-muted);
+}
+
+/* ---------------------------------------------------------------- testimonial */
+
+.du-testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 28px;
+  border-radius: var(--du-radius);
+  background: var(--du-white);
+  box-shadow: var(--du-shadow-sm);
+}
+
+.du-testimonial__stars {
+  color: var(--du-gold-dark);
+  letter-spacing: 3px;
+}
+
+.du-testimonial blockquote {
+  margin: 0;
+  font-family: var(--du-font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--du-ink);
+}
+
+.du-testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  font-size: var(--du-fs-sm);
+}
+
+.du-testimonial figcaption strong {
+  color: var(--du-ink);
+}
+
+.du-testimonial figcaption span {
+  color: var(--du-muted);
+}
+
+/* ---------------------------------------------------------------- pricing */
+
+.du-pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.du-pricing__tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px;
+  border: 1px solid var(--du-line);
+  border-radius: var(--du-radius);
+  background: var(--du-white);
+}
+
+.du-pricing__tier.is-highlighted {
+  border-color: var(--du-gold);
+  box-shadow: var(--du-shadow);
+}
+
+.du-pricing__flag {
+  position: absolute;
+  top: -12px;
+  left: 28px;
+  padding: 2px 12px;
+  border-radius: var(--du-radius-pill);
+  background: var(--du-gold);
+  color: var(--du-ink);
+  font-size: var(--du-fs-xs);
+  font-weight: 600;
+}
+
+.du-pricing__tier h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.du-pricing__price {
+  font-family: var(--du-font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--du-maroon);
+}
+
+.du-pricing__note {
+  margin: 6px 0 0;
+  font-size: var(--du-fs-sm);
+  color: var(--du-muted);
+}
+
+.du-pricing__tier ul {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--du-fs-sm);
+}
+
+.du-pricing__tier li i {
+  margin-right: 8px;
+  color: var(--du-green);
+}
+
+.du-pricing__cta {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+.du-pricing__tier ul + .du-pricing__cta,
+.du-pricing__note + .du-pricing__cta,
+.du-pricing__price + .du-pricing__cta {
+  margin-top: 24px;
+}
+
+/* ---------------------------------------------------------------- gallery */
+
+.du-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.du-gallery__item {
+  padding: 0;
+  border: 0;
+  border-radius: var(--du-radius-sm);
+  overflow: hidden;
+  background: var(--du-sand);
+  cursor: zoom-in;
+  aspect-ratio: 1;
+}
+
+.du-gallery__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--du-ease);
+}
+
+.du-gallery__item:hover img {
+  transform: scale(1.05);
+}
+
+.du-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 8, 10, 0.88);
+  cursor: zoom-out;
+}
+
+.du-lightbox img {
+  max-height: 88vh;
+  border-radius: var(--du-radius-sm);
+}
+
+.du-lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--du-white);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- CTA band */
+
+.du-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: var(--du-radius-lg);
+  background:
+    radial-gradient(600px 300px at 100% 0%, rgba(247, 194, 70, 0.25), transparent 60%),
+    linear-gradient(135deg, var(--du-maroon), var(--du-maroon-dark));
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--du-shadow-lg);
+}
+
+.du-cta > div:first-child {
+  flex: 1 1 420px;
+}
+
+.du-cta__eyebrow {
+  margin-bottom: 10px;
+  font-size: var(--du-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--du-gold);
+}
+
+.du-cta__title {
+  margin: 0;
+  font-family: var(--du-font-display);
+  font-size: var(--du-fs-xl);
+  color: var(--du-white);
+}
+
+.du-cta__text {
+  margin: 10px 0 0;
+}
+
+.du-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------------- form placeholder */
+
+.du-form-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 32px 28px;
+  border: 1.5px dashed rgba(156, 26, 51, 0.3);
+  border-radius: var(--du-radius);
+  background: var(--du-white);
+  text-align: center;
+}
+
+.du-form-placeholder > i {
+  font-size: 1.6rem;
+  color: var(--du-gold-dark);
+}
+
+.du-form-placeholder strong {
+  color: var(--du-ink);
+}
+
+.du-form-placeholder p {
+  margin: 0 0 8px;
+  font-size: var(--du-fs-sm);
+  color: var(--du-muted);
+}

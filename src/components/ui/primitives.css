@@ -1,0 +1,125 @@
+.du-container {
+  width: 100%;
+  max-width: calc(var(--du-container) + var(--du-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--du-gutter);
+}
+
+.du-container--narrow {
+  max-width: calc(var(--du-container-narrow) + var(--du-gutter) * 2);
+}
+
+.du-section {
+  position: relative;
+  padding-block: var(--du-section-y);
+}
+
+.du-section--compact {
+  padding-block: calc(var(--du-section-y) * 0.6);
+}
+
+.du-section--cream {
+  background: var(--du-cream);
+}
+
+.du-section--sand {
+  background: var(--du-sand);
+}
+
+.du-section--maroon {
+  background: radial-gradient(900px 400px at 85% 0%, rgba(247, 194, 70, 0.16), transparent 60%),
+    linear-gradient(135deg, var(--du-maroon), var(--du-maroon-dark));
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.du-section--green {
+  background: linear-gradient(135deg, var(--du-green), #0f5534);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.du-section--maroon :is(h1, h2, h3, h4),
+.du-section--green :is(h1, h2, h3, h4) {
+  color: var(--du-white);
+}
+
+.du-heading {
+  max-width: 720px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.du-heading--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.du-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: var(--du-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--du-green);
+}
+
+.du-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background: var(--du-gold-dark);
+}
+
+.du-section--maroon .du-eyebrow,
+.du-section--green .du-eyebrow {
+  color: var(--du-gold);
+}
+
+.du-heading__title {
+  font-family: var(--du-font-display);
+  font-size: var(--du-fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.du-heading__lead {
+  margin: 16px 0 0;
+  font-size: var(--du-fs-lg);
+  color: var(--du-muted);
+}
+
+.du-section--maroon .du-heading__lead,
+.du-section--green .du-heading__lead {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.du-grid {
+  display: grid;
+  gap: clamp(18px, 2.5vw, 28px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--du-grid-min, 280px)), 1fr));
+}
+
+.du-badge {
+  display: inline-block;
+  padding: 0.2em 0.7em;
+  border-radius: var(--du-radius-pill);
+  background: var(--du-gold-soft);
+  color: var(--du-gold-dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.du-badge--green {
+  background: var(--du-green-soft);
+  color: var(--du-green);
+}
+
+.du-badge--maroon {
+  background: var(--du-maroon-soft);
+  color: var(--du-maroon);
+}
