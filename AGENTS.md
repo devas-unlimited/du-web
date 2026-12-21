@@ -1,35 +1,44 @@
 # du-web
 
-React (Vite) site for Devas Unlimited (devasunlimited.com), being migrated off WordPress/Elementor.
+React (Vite) site for Devas Unlimited (devasunlimited.com), migrated off WordPress/Elementor.
 
 ## Commands
 - `npm run dev` – dev server (`/styleguide/` shows the design system, dev only)
 - `npm run lint` – oxlint
 - `npm run build` – production build to `dist/`
 - `npm run extract [name...]` – regenerate migrated content from the legacy export (`scripts/extract/`)
-- `python3 scripts/convert_wp.py` – regenerate the legacy HTML export from the WordPress dump
+- `python3 scripts/convert_wp.py` – regenerate the legacy export (`test/legacy/`) from the WordPress dump
+- `node scripts/check-content.mjs` – validate content and legacy URL coverage
 
 ## Architecture
-- **Content (source of truth for migrated pages)**: `content/`
+- **Content (source of truth)**: `content/`
   - `site.json` (name, contact, social, footer), `navigation.json` (header menu)
-  - `pages/*.md` – Markdown with YAML frontmatter (`title`, `path`, `layout`, `description`)
-  - Markdown is compiled at build time by `vite-plugin-content.js` (`file.md?meta` → frontmatter, `file.md` → HTML,
-    code-split). `src/content/index.js` indexes documents by `path`.
-- **Design system**: `src/styles/tokens.css` (colours, type, spacing), `src/components/ui/` (Button, Section,
-  SectionHeading, PageHero, Card, FactGrid, Prose, Accordion, Testimonial, PricingTable, Gallery, CtaBand, FormPlaceholder).
-  Fonts are self-hosted via @fontsource (Poppins body, Cormorant Garamond display).
-- **Routing**: `src/pages/ContentPage.jsx` renders a `content/` document when one matches the path, otherwise falls
-  back to the legacy page.
-- **Legacy (to be removed as pages are migrated)**: `public/content/<id>.html` + `src/data/site.json`, produced by
-  `scripts/convert_wp.py` from `test/` (git-ignored WordPress export with credentials). `HtmlContent.jsx` injects that
-  HTML and runs its scripts, disposing their timers/listeners on navigation. `src/styles/legacy.css` styles it.
-- Forms, payments (Razorpay/PayPal), cart and login are placeholders (`src/components/Layout.jsx`); forms will move to Supabase.
+  - `pages/*.yaml`, `services/*.yaml` – block pages: `title`, `path`, `layout`, `description`, `image`, `hero`
+    and `sections[]` (eyebrow, title, Markdown `body`, image, gallery, cards, faq, facts, video, map, actions, form)
+  - `posts/*.md`, `pages/*.md` – Markdown with YAML frontmatter (blog posts, policies)
+  - `shop.yaml` (recordings store), `restricted.yaml` (gated recordings + payment/account placeholders)
+  - Compiled at build time by `vite-plugin-content.js`: `?meta` imports give small metadata for routing/listings,
+    full documents are code-split per page; Markdown fields (`body`, `answer`, `details`) become HTML. The build also
+    emits `sitemap.xml`.
+- **Templates**: `src/pages/ContentPage.jsx` resolves a path to a document and picks BlockPage, PostPage,
+  MarkdownPage, ShopPage or RestrictedPage (unknown slugs redirect like WordPress did). `/services/` and `/blog/`
+  are React pages built from the content index.
+- **Design system**: `src/styles/tokens.css`, `src/components/ui/`, block renderers in `src/components/blocks/`.
+  Fonts are self-hosted via @fontsource; icons via `public/vendor/fontawesome`.
+- **Images**: `public/wp-content/uploads/` holds only uploads referenced by content (WebP, max 1920px).
+- Forms, payments (Razorpay/PayPal), checkout and login are placeholders (`src/components/Layout.jsx`).
+
+## Content pipeline (one-off migration tooling)
+- `test/` is git-ignored (WordPress export with credentials). `python3 scripts/convert_wp.py` renders it into
+  `test/legacy/` (HTML per page, site.json, uploads).
+- `npm run extract [legal pages posts lists shop assets]` turns that into `content/` and syncs/optimises images.
+  Re-running overwrites `content/` – once content is edited by hand, stop re-extracting.
+- `node scripts/check-content.mjs` validates content and that every legacy URL still resolves.
 
 ## Migration plan
-1. Foundation: design system, content layer, header/footer, extraction framework, legal pages (done)
-2. Templates + content: service, event, article/blog pages; one-off pages (home, who we are, contact, gallery, ...)
+1. Foundation: design system, content layer, header/footer (done)
+2. All pages, posts, shop migrated to content + templates; legacy HTML/jQuery removed; WebP images; sitemap (done)
 3. Supabase forms (contact, newsletter, registrations)
-4. Cleanup: drop legacy HTML/jQuery/CDN scripts, SEO meta, sitemap, image optimisation
 
 ## Deployment
 SPA routing: the host must rewrite unknown paths to `/index.html`. Post URLs keep the WordPress format `/YYYY/MM/DD/slug/`.
