@@ -1,19 +1,21 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import site from '../lib/site'
+import { Button, PageHero } from '../components/ui'
+import useDocumentTitle from '../lib/useDocumentTitle'
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = `Page not found – ${site.name}`
-  }, [])
-
+  useDocumentTitle('Page not found')
   return (
-    <section className="du-simple-page">
-      <h1>Page not found</h1>
-      <p>The page you are looking for does not exist or has moved.</p>
-      <Link to="/" className="du-btn">
-        Back to home
-      </Link>
-    </section>
+    <PageHero
+      eyebrow="404"
+      title="This page could not be found"
+      lead="The page you are looking for does not exist or has moved."
+      actions={
+        <>
+          <Button to="/">Back to home</Button>
+          <Button to="/services/" variant="outline">
+            Explore offerings
+          </Button>
+        </>
+      }
+    />
   )
 }

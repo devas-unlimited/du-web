@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { PLACEHOLDER_HOSTS, PLACEHOLDER_PATHS } from '../lib/site'
+import Footer from './Footer'
 import Header from './Header'
-import HtmlContent from './HtmlContent'
+import { Button } from './ui'
+import './Layout.css'
 
 const FILE_EXT = /\.(pdf|png|jpe?g|gif|webp|svg|mp3|mp4|zip|docx?|xlsx?)$/i
 
 const MESSAGES = {
-  payment: 'Payments and checkout are disabled in this static preview of the site.',
-  form: 'Form submissions are disabled in this static preview of the site.',
-  account: 'Login and account features are disabled in this static preview of the site.',
+  payment: 'Payments and checkout are not available on the website yet. Please contact us to register.',
+  form: 'Online forms are not available yet. Please contact us by phone, email or WhatsApp.',
+  account: 'Login and account features are not available on the website yet.',
 }
 
 export default function Layout() {
@@ -61,15 +63,18 @@ export default function Layout() {
       <main className="du-main">
         <Outlet />
       </main>
-      <HtmlContent name="footer" className="du-footer-wrap" />
+      <Footer />
       {notice && (
-        <div className="du-modal" role="dialog" aria-modal="true" onClick={() => setNotice(null)}>
-          <div className="du-modal-box" onClick={(e) => e.stopPropagation()}>
-            <h3>Not available in preview</h3>
+        <div className="du-modal" role="dialog" aria-modal="true" aria-labelledby="du-modal-title" onClick={() => setNotice(null)}>
+          <div className="du-modal__box" onClick={(e) => e.stopPropagation()}>
+            <h3 id="du-modal-title">Coming soon</h3>
             <p>{MESSAGES[notice]}</p>
-            <button type="button" onClick={() => setNotice(null)}>
-              OK
-            </button>
+            <div className="du-modal__actions">
+              <Button to="/contact-us/" variant="outline" onClick={() => setNotice(null)}>
+                Contact us
+              </Button>
+              <Button onClick={() => setNotice(null)}>OK</Button>
+            </div>
           </div>
         </div>
       )}

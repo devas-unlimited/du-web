@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom'
+import { Button, PageHero } from '../components/ui'
+import useDocumentTitle from '../lib/useDocumentTitle'
 
 export default function Placeholder({ title }) {
+  useDocumentTitle(title)
   return (
-    <section className="du-simple-page">
-      <h1>{title}</h1>
-      <p>This feature is not available in the static version of the site yet.</p>
-      <Link to="/" className="du-btn">
-        Back to home
-      </Link>
-    </section>
+    <PageHero
+      eyebrow="Coming soon"
+      title={title}
+      lead="This feature is not available on the website yet."
+      actions={<Button to="/">Back to home</Button>}
+    />
   )
 }
