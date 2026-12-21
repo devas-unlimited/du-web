@@ -2,9 +2,7 @@
 title: Privacy Policy
 path: /privacy-policy/
 layout: legal
-description: You will be required to provide us with your name and other
-  details, including but not limited to, e-mail, contact address, and phone
-  number. Name Contact…
+description: You will be required to provide us with your name and other details, including but not limited to, e-mail, contact address, and phone number. Name Contact…
 ---
 
 ## What We Collect

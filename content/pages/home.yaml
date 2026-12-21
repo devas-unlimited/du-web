@@ -1,0 +1,161 @@
+title: Spiritual Retreats, Self Discovery programs
+path: /
+layout: home
+description: Guided by the wisdom of Devas and Ascended Masters — everything you need to turn inward.
+image: /wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp
+hero:
+  title: Spiritual Retreats, Self Discovery programs
+  lead: Guided by the wisdom of Devas and Ascended Masters — everything you need to turn inward.
+  image: /wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp
+  actions:
+    - label: Explore Our Offerings
+      url: "#du-offerings"
+sections:
+  - id: sacred-bundles
+    eyebrow: Devas Unlimited × LoveRocks
+    title: The Sacred Pairing Collection
+    cards:
+      - title: Soulfully Matched Crystal Companions
+        body: |-
+          Every bundle pairs your healing session with a crystal hand-selected to resonate with that energy work — sourced and curated by LoveRocks with pure intention, so your practice continues long after the session ends.
+
+          loverocks.in
+      - title: Beyond the Session. Into Your Life
+        body: |-
+          What you experience in a session is powerful, but what happens after matters even more. Your crystal becomes a gentle companion, helping you hold the awareness, clarity, and energy you receive… even in the middle of daily life. A pairing designed not just to heal — but to stay.
+
+          Devas Unlimited + Love Rocks
+    actions:
+      - label: Explore the Collection
+        url: /shop_us/?tab=sacred-bundles
+    body: |-
+      A sacred blend of insight and energy — where each session is supported by a crystal to help you carry the shift into everyday life.
+
+      ✦ Exclusive Offer
+
+      Purchase any digital session recording & receive **₹100 off** your paired crystal product on LoveRocks
+
+      All bundles & details available on the collection page
+  - cards:
+      - title: Devas Unlimited
+      - title: LoveRocks
+  - id: du-offerings
+    title: Our Offerings
+    cards:
+      - image: /wp-content/uploads/2026/10/Golden-Hour-Lakeside-Meditation.webp
+        title: Spiritual Retreats
+        body: Sacred spaces for deep reflection and inner reconnection.
+      - image: /wp-content/uploads/2026/10/Golden-Hour-Boho-Meditation-Retreat.webp
+        title: Self Discovery Programs
+        body: Personalized spiritual support to help you find clarity and direction.
+      - image: /wp-content/uploads/2026/10/Sunlit-Ganesha-Crystal-Altar.webp
+        title: Sacred Crystal Offerings
+        body: Crystals selected with pure intention to nurture your spiritual growth.
+    actions:
+      - label: Explore All Offerings
+        url: /services/
+  - eyebrow: Fresh updates from Devas Unlimited
+    title: What's New
+    cards:
+      - url: /whats-new/?tab=retreats
+        title: New retreats announced
+        body: Fresh dates, sacred destinations, and new retreat themes.
+      - url: /whats-new/?tab=crystals
+        title: New crystal collections
+        body: Curated stones with intention — selected for spiritual support.
+      - url: /whats-new/?tab=announcements
+        title: Announcements
+        body: Important updates — stay informed with us.
+      - url: /whats-new/?tab=events
+        title: Special promotions & events
+        body: Limited-time offers, bonus sessions, and seasonal announcements.
+    actions:
+      - label: See What's New
+        url: /whats-new/
+    body: Discover what's unfolding next at Devas Unlimited
+  - title: Meet the Founders
+    cards:
+      - image: /wp-content/uploads/2026/03/1.webp
+        title: Shivani Sinha Sola
+        body: Co-Founder
+      - image: /wp-content/uploads/2026/03/2.webp
+        title: Shaguna Sinha
+        body: Co-Founder
+    body: A sincere journey of devotion, inner balance, and guidance — behind Devas Unlimited.
+  - title: Why Devas Unlimited
+    cards:
+      - eyebrow: Sacred Foundation
+        title: Authentic Guidance
+        body: Rooted in lived spiritual practice and discernment — guidance that feels grounded, clear, and truly trustworthy.
+      - eyebrow: Sacred Foundation
+        title: Sacred Intentions
+        body: Every retreat, program, and offering is created with pure intention — so your journey stays protected and purposeful.
+      - eyebrow: Sacred Foundation
+        title: True Transformation
+        body: Not surface motivation — but real inner shifts through reflection, guidance, and steady spiritual practice.
+    body: A sincere space for inner work — built on integrity, pure intention, and guidance that supports real transformation.
+  - title: What Our Clients Are Saying
+    cards:
+      - title: Subha Nistala
+        body: |-
+          "
+
+          Sairam, thank you sister Charu, sister Shivani, Dr Sola for the session today on recognizing our ego traps and how to work on it. Almost everything shared deeply resonated 🙏🙏
+
+          ★★★★★ 5.0
+      - title: Ramya Simha and Sindhu
+        body: |-
+          "
+
+          Thanks everyone for soul fulfilling satsang.we r carrying back memories n learning for lifetime.we shall meet again soon for repeat retreat.with full of gratitude🙏
+
+          ★★★★★ 5.0
+      - title: Sreelatha Kumar
+        body: |-
+          "
+
+          Seeing all the revered mountain shrines with renewed energy and the beauty and grandeur of Ganga Mayya in her varied forms. Absolutely recharged and definitely because of the spiritual energy from Bhagirathi Upasana. Jai Sai Ram🙌🏼
+
+          ★★★★★ 5.0
+      - title: Mira Sauca
+        body: |-
+          "
+
+          Thank you again everyone for the wonderful retreat and the beautiful moments we spent together 🤗💕
+
+          ★★★★★ 5.0
+      - title: Subha Nistala
+        body: |-
+          "
+
+          Manifesting with the Mahavidyas was a divine experience. It took me into a deep state of peace, calm, and silence. I could feel powerful energy during each day of the Sadhana.
+
+          ★★★★★ 5.0
+      - title: Bhooma Krishnan
+        body: |-
+          "
+
+          Sai Ram DU team — a very special thank you from the heart for such a wonderful session. Words cannot express the experience. Immense gratitude to all of you.
+
+          ★★★★★ 5.0
+      - title: Avinash Mishra
+        body: |-
+          "
+
+          Thank you all for an absolutely joyful and transformative retreat, where love and wisdom intertwined to create unforgettable memories. Lots of love and gratitude to each one of you.
+
+          ★★★★★ 5.0
+      - title: Hema Mullaguru
+        body: |-
+          "
+
+          I greatly appreciate the DU for making the crystal devas reachable to the clients and giving constant guidance on how to use these crystals so that it helps to faster the spiritual process.
+
+          ★★★★★ 5.0
+    body: Words from people who've walked this path with Devas Unlimited — sincere, grounded, and lived.
+  - eyebrow: Begin here
+    title: New to Devas Unlimited? Begin Your Self Discovery Journey
+    actions:
+      - label: Explore Our Offerings
+        url: /services/
+    body: Explore retreats, guided programs, and sacred offerings designed to support your journey inward — with clarity, care, and integrity.

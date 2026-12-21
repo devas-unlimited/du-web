@@ -1,0 +1,178 @@
+title: Download the App
+path: /app-installation-guidelines/
+layout: page
+description: Sessions, meditation, upcoming events, retreats, announcements, your personal journey and the Devas Sanctuary — thoughtfully brought together in one beautiful…
+image: /wp-content/uploads/2026/11/home-dashboard-du.webp
+hero:
+  eyebrow: DEVAS UNLIMITED MOBILE APP
+  title: Your Devas journey,
+  subtitle: always with you.
+  lead: Sessions, meditation, upcoming events, retreats, announcements, your personal journey and the Devas Sanctuary — thoughtfully brought together in one beautiful space.
+  image: /wp-content/uploads/2026/11/home-dashboard-du.webp
+  actions:
+    - label: Open Devas App
+      url: https://devasunlimited-mobileapp.netlify.app/
+    - label: How to install
+      url: "#du26-install"
+sections:
+  - body: |-
+      ✓ Easy access✓ On your Home Screen✓ Designed for mobile
+
+      ✦ Everything in one place
+
+      Your journey, on the go
+  - eyebrow: ONE APP · ONE SPACE
+    title: Everything Devas Unlimited,
+    subtitle: beautifully organised for you.
+    cards:
+      - eyebrow: "01"
+        title: Home
+        body: |-
+          ⌂
+
+          See upcoming events, retreats, announcements, offers, highlights and important updates at a glance.
+
+          Your daily overview
+      - eyebrow: "02"
+        title: Sessions
+        body: |-
+          ▤
+
+          View your online one-to-one and group sessions after attending, with your history in one convenient place.
+
+          Your session history
+      - eyebrow: "03"
+        title: Meditate
+        body: |-
+          ◷
+
+          Choose a meditation duration, take a mindful pause and build a consistent personal practice.
+
+          Pause · Breathe · Return
+      - eyebrow: "04"
+        title: Events & Retreats
+        body: |-
+          ▦
+
+          Explore upcoming events, retreats and announcements, all organised in one dedicated section.
+
+          Discover what’s next
+      - eyebrow: "05"
+        title: Your Journey
+        body: |-
+          ↗
+
+          Follow your participation and milestones through sessions, events, meditation days and retreats.
+
+          See your progress
+      - eyebrow: "06"
+        title: Devas Sanctuary
+        body: |-
+          ♫
+
+          Watch, listen and share Devas Unlimited audios, videos, talks and meditations in one curated library.
+
+          Watch · Listen · Share
+    body: Instead of searching through different links and messages, simply open the Devas Unlimited app and continue your journey.
+  - id: du26-explore
+    eyebrow: EXPLORE THE APP
+    title: Simple to navigate.
+    subtitle: Designed to feel effortless.
+    image: /wp-content/uploads/2026/11/home-dashboard-du.webp
+    body: |-
+      Explore every section using the tabs below and see what your app looks like inside.
+
+      INSIDE THE APP
+
+      ### Home
+
+      Highlights, announcements, upcoming events, your personal journey and recommended Sanctuary content — all in your dashboard.
+  - id: du26-install
+    eyebrow: INSTALL IN A FEW TAPS
+    title: Keep Devas Unlimited
+    subtitle: right on your phone.
+    cards:
+      - url: https://devasunlimited-mobileapp.netlify.app/
+        cta: Open on Android ↗
+        eyebrow: ANDROID
+        title: Install directly
+        body: |-
+          ▣
+
+          1.  **Open the app**
+              
+              Visit the Devas Unlimited app link on your Android phone.
+              
+          2.  **Log in**
+              
+              Sign in to your account.
+              
+          3.  **Tap Install**
+              
+              On the dashboard, tap the install option when it appears and accept the installation prompt.
+              
+          4.  **Open from your phone**
+              
+              Find the Devas Unlimited icon on your phone and tap to launch.
+      - url: https://devasunlimited-mobileapp.netlify.app/
+        cta: Open on iPhone ↗
+        eyebrow: IPHONE / IOS
+        title: Add to Home Screen
+        body: |-
+          ▣
+
+          1.  **Open in Safari**
+              
+              Visit the app link using Safari on your iPhone.
+              
+          2.  **Tap Share**
+              
+              Open the Share menu in Safari.
+              
+          3.  **Select Add to Home Screen**
+              
+              Choose “Add to Home Screen” from the available actions.
+              
+          4.  **Tap Add**
+              
+              The Devas Unlimited icon will appear on your iPhone Home Screen.
+    body: |-
+      Once installed or added to your Home Screen, open the app directly without finding the link again.
+
+      ✦
+
+      **Keep it just one tap away.** Once you install or add the app to your Home Screen, you can open it from the Devas Unlimited icon whenever you wish. Installation options can vary by device, browser and settings.
+  - eyebrow: WHY USE THE APP?
+    title: Less searching.
+    subtitle: More experiencing.
+    cards:
+      - eyebrow: "01"
+        title: Everything in one place
+        body: Find sessions, events, retreats, meditation and Sanctuary content together.
+      - eyebrow: "02"
+        title: Easy everyday access
+        body: Open the Devas Unlimited app straight from your phone’s Home Screen.
+      - eyebrow: "03"
+        title: Stay connected
+        body: Discover announcements, upcoming programs and highlights.
+      - eyebrow: "04"
+        title: Watch your journey unfold
+        body: Follow your milestones and ongoing participation over time.
+      - eyebrow: "05"
+        title: Return to your inner space
+        body: Make time for meditation, listening and reflection wherever you are.
+    body: |-
+      A thoughtful space that makes it easier to stay connected with the experiences and practices that matter to you.
+
+      [Experience the app ↗](https://devasunlimited-mobileapp.netlify.app/)
+  - eyebrow: DEVAS UNLIMITED · MOBILE
+    title: Take your journey
+    subtitle: wherever you go.
+    body: |-
+      Open the Devas Unlimited app, log in and keep your sessions, practices and inspiration just a tap away.
+
+      [Open Devas Unlimited App ↗](https://devasunlimited-mobileapp.netlify.app/)
+
+      ✦
+
+      **Devas Unlimited** Your journey, one beautiful space.

@@ -1,0 +1,19 @@
+title: Appointment
+path: /appointment/
+layout: page
+description: center center
+image: /wp-content/uploads/2024/04/woman-meditating-in-nature-vector.webp
+hero:
+  title: Appointment
+sections:
+  - title: Make an Appointment
+    image: /wp-content/uploads/2024/04/woman-meditating-in-nature-vector.webp
+    body: center center
+  - title: Contact Us
+    form: true
+    actions:
+      - label: WhatsApp
+        url: https://api.whatsapp.com/send?phone=918147584766&text=Hello%2C%20I%20wanted%20to%20enquire%20about%20one%20of%20your%20services.%20
+      - label: Send an Email
+        url: /contact-us/
+    body: Thank you for visiting us! Would you like to book a service appointment? Have a general query? Have feedback? Please use the form below and we’ll get back to you at the earliest.

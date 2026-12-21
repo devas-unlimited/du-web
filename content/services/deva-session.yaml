@@ -1,0 +1,77 @@
+title: Deva Session
+path: /deva-session/
+layout: service
+description: Experience a sacred channeled meeting with the Devas and receive guidance for personal and spiritual transformation.
+image: /wp-content/uploads/2026/03/du-service-images-2.webp
+category: Devic Guidance
+hero:
+  title: Deva Session
+  lead: Experience a sacred channeled meeting with the Devas and receive guidance for personal and spiritual transformation.
+  actions:
+    - label: Register for the Session
+      url: "#register"
+  facts:
+    - label: Duration
+      value: 45 Minutes
+      icon: fa-solid fa-clock
+    - label: Delivery Mode
+      value: Online via Zoom
+      icon: fa-solid fa-video
+    - label: Within India
+      value: ₹2900
+      icon: fa-solid fa-indian-rupee-sign
+    - label: International
+      value: $99
+      icon: fa-solid fa-dollar-sign
+sections:
+  - title: What is a Deva Session?
+    image: /wp-content/uploads/2026/03/du-service-images-2.webp
+    body: |-
+      A Deva session is a channeled meeting with your Devas in which you will have the opportunity to experience the Devic presence for yourself. These sessions are conducted online via Zoom and typically last about 45 minutes to 1 hour.
+
+      Deva sessions are intended to provide guidance for personal and spiritual transformation. The Devas encourage participants to focus less on asking questions and more on listening deeply to the wisdom they share.
+
+      They remind seekers that their role is to fill our lives with Divine love, beauty, and deeper understanding when we are open and receptive.
+  - title: Can Anyone Have a Deva Session?
+    body: |-
+      Not everyone may be ready for a Deva Session. Sometimes individuals come to us who require additional spiritual preparation before connecting with the Devic realm.
+
+      -   Lack of spiritual practice (sadhana)
+      -   Lack of personal clarity
+      -   Extreme stress due to personal issues
+
+      In such cases we may recommend a spiritual detox and certain spiritual practices before scheduling the session.
+
+      A Deva session is not appropriate for desperate situations or questions about purchasing property, financial matters, or marriage arrangements.
+  - title: Preparing for Your Deva Session
+    body: |-
+      -   You must be vegetarian and a teetotaler.
+      -   Avoid excess caffeinated beverages.
+      -   Take a saltwater bath before the session.
+      -   If showering, pour saltwater over the body.
+      -   Soak your feet in warm saltwater for 10–15 minutes.
+      -   Meditate by gazing at a candle flame.
+      -   Ensure you are alone in a quiet place during the session.
+  - title: Questions You May Ask
+    body: |-
+      -   Your personal question.
+      -   How can I experience the Deva’s presence better?
+      -   How can I more easily connect with God and His heavenly realms?
+
+      The Devas do not give prophecies or predictions. They remind us that we create our future through our thoughts, words, and actions.
+  - title: Disclaimer from the Devas
+    body: |-
+      Some people expect the Devas to perform miracles such as healing diseases, solving marital problems, or creating wealth. However, the Devas remind us that true spiritual growth requires us to work through our own life lessons.
+
+      They are here to guide and support us, but we are responsible for our own transformation.
+  - title: After the Deva Session
+    body: |-
+      After the session, spend the rest of the day in quiet reflection on the guidance you received.
+
+      -   Avoid meat, alcohol, or smoking for at least one week.
+      -   Avoid crowded places and overstimulating activities.
+      -   Follow the guidance you received sincerely.
+  - id: register
+    title: Make an Appointment
+    form: true
+    body: Experience the love, wisdom, and guidance of the Devic realm through this sacred session.

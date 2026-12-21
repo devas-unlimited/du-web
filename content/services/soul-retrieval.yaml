@@ -1,0 +1,71 @@
+title: Soul Retrieval
+path: /soul-retrieval/
+layout: service
+description: Restore missing parts of your soul and begin a deep process of healing and integration through this powerful shamanic practice.
+image: /wp-content/uploads/2026/03/du-service-images-16.webp
+category: Devic Guidance
+hero:
+  title: Soul Retrieval with Ruth Harris
+  lead: Restore missing parts of your soul and begin a deep process of healing and integration through this powerful shamanic practice.
+  actions:
+    - label: Register now
+      url: "#register"
+  facts:
+    - label: Session Mode
+      value: Skype / Google Hangout
+      icon: fa-solid fa-video
+    - label: Delivery Mode
+      value: Online
+      icon: fa-solid fa-globe
+    - label: Within India
+      value: ₹5000
+      icon: fa-solid fa-indian-rupee-sign
+    - label: International
+      value: $99
+      icon: fa-solid fa-dollar-sign
+sections:
+  - title: What Is Soul Retrieval?
+    image: /wp-content/uploads/2026/03/du-service-images-16.webp
+    body: |-
+      During times of trauma, fear, or abuse, a part of our soul may leave the body in order to escape the painful experience. These missing soul fragments can remain separated from us and may not continue to grow properly.
+
+      Soul Retrieval is a Native American shamanic practice where these lost soul fragments are located and gently returned in a safe and integrated manner.
+
+      Through this healing process, individuals can reclaim lost parts of themselves and restore wholeness to their being.
+  - title: Symptoms of Soul Loss
+    body: |-
+      -   A feeling of being lost or incomplete
+      -   Inability to move past an issue
+      -   Feeling disconnected from life
+      -   Feeling emotionally numb
+      -   Something important seems missing in life
+      -   Feeling shattered or fragmented internally
+  - title: Benefits of Soul Retrieval
+    body: |-
+      These sessions are powerful healing experiences that require deep spiritual maturity and expertise from the practitioner.
+
+      Ruth Harris has been practicing Soul Retrieval techniques for many years and now offers these sessions through Devas Unlimited.
+
+      The benefits of soul retrieval are often permanent, but the exact effects vary depending on the individual and which soul fragments are restored.
+
+      Clients frequently experience:
+
+      -   Greater ability to make clear decisions
+      -   A deeper sense of presence
+      -   Freedom from long-standing emotional issues
+      -   Renewed hope and optimism
+      -   Increased self-confidence
+      -   The ability to process grief and trauma
+
+      In many cases, the Soul Retrieval completes an ongoing healing process or begins a new path of personal growth and transformation.
+  - title: Contact Information
+    body: |-
+      For further details or to schedule your session, please contact:
+
+      **Ruth Harris**  
+      Email: ruth108@gmail.com  
+      Phone: (828) 837-8383 (USA)
+  - id: register
+    title: Book Your Soul Retrieval Session
+    form: true
+    body: Reconnect with lost parts of your soul and begin a profound journey of healing and wholeness.

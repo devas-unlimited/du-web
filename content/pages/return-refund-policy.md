@@ -2,9 +2,7 @@
 title: Return & Refund Policy
 path: /return-refund-policy/
 layout: legal
-description: Thank you for choosing Devas Unlimited. We appreciate your business
-  and are committed to providing you with high-quality services and excellent
-  customer…
+description: Thank you for choosing Devas Unlimited. We appreciate your business and are committed to providing you with high-quality services and excellent customer…
 ---
 
 Thank you for choosing Devas Unlimited. We appreciate your business and are committed to providing you with high-quality services and excellent customer support. Please read our No Return or Refund Policy carefully before booking our services.

@@ -1,0 +1,427 @@
+title: Shop
+path: /shop_us/
+layout: shop
+description: Recordings of workshops, sadhanas and guided practices from Devas Unlimited — lifetime access on any device.
+hero:
+  eyebrow: Digital Recordings Store
+  title: Transform Your
+  subtitle: Inner World
+  lead: Premium guided recordings for deep clarity, inner alignment, and conscious living — available instantly after purchase, yours for life.
+categories:
+  - label: Letting Go & Emotional Freedom
+    description: Release unhealthy attachments, overcome limiting patterns, and rediscover your inner freedom.
+  - label: Meditation Through Sound
+    description: Experience the transformative power of sacred sounds to deepen your meditation, harmonise your energies, and connect with your higher consciousness.
+  - label: Abundance
+    description: Explore abundance as an inner state of awareness, openness, and a more fulfilling way of living.
+  - label: Conscious Living & Evolution
+    description: Explore spiritual wisdom and planetary insights to navigate life with greater clarity, balance, and purpose.
+  - label: Relationships
+    description: Discover the wisdom of building a fulfilling marriage, becoming a better life partner, and raising children with love, understanding, and spiritual awareness.
+  - label: Self Love
+    description: Learn to embrace who you are, recognise your worth, and build a loving relationship with yourself.
+  - label: Awareness & Self-Mastery
+    description: Discover how to take charge of your thoughts and emotions. Learn to establish healthy boundaries, protect your energy, embrace forgiveness, overcome fear and anxiety.
+  - label: Hooponopono Technique
+    description: Explore the wisdom of Ho'oponopono and its approach. Discover practices for acknowledging past hurts, taking responsibility where appropriate, releasing resentment and restoring harmony.
+products:
+  - id: cttb_relationship_course1
+    title: CTTB The Phyllis Krystal Method – Relationship Cut Course 1
+    category: Letting Go & Emotional Freedom
+    duration: 180 min
+    format: 2-Part Video
+    summary: Discover the power of the Phyllis Krystal Method to release emotional ties, limiting patterns, and subconscious attachments. Learn powerful techniques to experience greater inner freedom, emotional balance, and self-awareness.
+    details: |-
+      Explore the transformative The Phyllis Krystal method, covering Relationship Cuts.  
+      Understand how unconscious emotional bonds, past experiences, and limiting beliefs influence your relationships, choices, and personal growth.  
+      Learn techniques to release unhealthy attachments and subconscious patterns while strengthening your connection with your inner wisdom.  
+      Begin a journey towards emotional freedom, healthier relationships, and a deeper sense of inner peace.
+    price:
+      india: ₹4100
+      international: $90
+  - id: cttb_relationship_course2
+    title: CTTB The Phyllis Krystal Method – Relationship Cut Course 2
+    category: Letting Go & Emotional Freedom
+    duration: 150 min
+    format: 2-Part Video
+    summary: Complete Foundation Course 2 of the Phyllis Krystal Method in 2 recordings. Class 1 teaches non-relationship cuts, and Class 2 is a guided symbol cut with the figure-eight and ritual bath.
+    details: |-
+      This two-part recording set covers Foundation Course 2 of the Phyllis Krystal Method, for those who have completed their relationship cuts.  
+        
+      **Class 1** (about 1 hr 58 min) begins with the Maypole meditation and teaches how childhood programming shapes our fears, beliefs, traumas, habits, roles and self-sabotage. You also do a guided exercise to choose your first cut and draw your symbol.  
+        
+      **Class 2** (about 25 min) is a guided symbol cut, with the figure-eight, separating the circles, destroying the symbol, the ritual bath and new garments.  
+        
+      Together they give you both the understanding and the practice, to replay at your own pace.
+    price:
+      india: ₹3,100
+      international: $65
+  - id: egotrap
+    title: The Ego Trap
+    category: Letting Go & Emotional Freedom
+    duration: 120 min
+    format: Video
+    summary: Understand classical ego traps and everyday ego patterns, with self-inquiry practices to recognise and move beyond them.
+    details: "*Ego, Unmasked: An 8-Trap Awakening* — A deep-dive spiritual workshop unpacking the 8 classical ego traps and 24 everyday ego patterns that quietly run your life, drawing on the wisdom of Ramana Maharishi, Mooji Baba, and Sathya Sai Baba. Walk away with practical self-inquiry tools — including the Soham and Bhadram practices — to recognize, release, and transcend the ego across every relationship in your life."
+    price:
+      india: ₹2100
+      international: $75
+  - id: varahidevi
+    title: Heal with Vārāhī Devī
+    category: Meditation Through Sound
+    duration: 70 min
+    format: Video
+    summary: A guided Vārāhī Devī sadhana using sacred mantras, names and swaras for healing, courage and protection.
+    details: "**Heal with Vārāhī Devī** — A rare, first-of-its-kind guided sadhana invoking the fierce and loving Divine Mother Varahi through sacred mantras, the twelve names of the Goddess, and an immersive chakra-by-chakra journey using the seven swaras. Experience deep inner healing, courage, and protection as you dissolve the ego and merge into the boundless grace of Shakti herself."
+    price:
+      india: ₹450
+      international: $18
+  - id: prasdoshamnaadbrahma
+    title: Prasdosham Naadbrahma
+    category: Meditation Through Sound
+    duration: 60 min
+    format: Video
+    summary: A Pradosham meditation invoking Shiva and the eight Bhairavas for protection, purification and inner transformation.
+    details: Experience a powerful Pradosham meditation invoking Lord Shiva and the eight forms of Bhairava for protection, purification, and inner transformation. Access this sacred digital recording anytime to deepen your devotion, release past karmic burdens, and awaken the Rudra consciousness within.
+    price:
+      india: ₹399
+      international: $14
+  - id: dialdfordevas
+    title: Dial D for Devas – Part 1 & Part 2
+    category: Conscious Living & Evolution
+    duration: 90 min
+    format: 2-part video series
+    summary: Receive guidance from the Navagraha Devas and realign with the shifting planetary energies of the present time.
+    details: Every major outer planet has shifted signs, and the energetic landscape of Earth has been completely reorganised. In this sacred 90-minute recording, receive guidance from the Navagraha Devas and realign yourself with the new planetary frequency now available to us all.
+    price:
+      india: ₹2900
+      international: $39
+  - id: goldenage
+    title: "Golden Age within: How to thrive the world off its meds"
+    category: Conscious Living & Evolution
+    duration: 120 min
+    format: Video
+    summary: A guided session for deep clarity, inner alignment and returning to your centre.
+    details: A guided 120-minute session for deep clarity, inner alignment, and returning to your center — anytime you need.
+    price:
+      india: ₹599
+      international: $29
+  - id: hoponopono
+    title: Heal Relationships & Find Love – Anahata Bloom Ho'oponopono
+    category: Hooponopono Technique
+    duration: 60 min
+    format: Video
+    summary: Use Ho'oponopono for reconciliation, forgiveness, emotional release and greater peace in relationships.
+    details: Discover the ancient Hawaiian Ho'oponopono method of reconciliation and forgiveness — a powerful practice to release negative energy, heal yourself and others, and restore peace in your relationships.
+    price:
+      india: ₹999
+      international: $25
+  - id: advancegayatri
+    title: Advance Gayatri Workshop
+    category: Meditation Through Sound
+    duration: 120 min
+    format: Video
+    summary: Explore Gayatri Mantra origins, correct chanting, Tattwas, Panchamukhi Gayatri, Sthapana and healing practices.
+    details: Discover the power and origins of the Gayatri Mantra in this Advance Gayatri Workshop, including its Vedic history and connection to Rishi Vishwamitra. Master correct chanting, Tattwas, Panchamukhi Gayatri, Gayatri Sthapana, and healing techniques through this sacred mantra.
+    price:
+      india: ₹499
+      international: $21
+  - id: greatmarriage
+    title: How to Have a Great Marriage
+    category: Relationships
+    duration: 120 min
+    format: Video
+    summary: Explore money, intimacy and childhood beliefs that can silently shape and strain a marriage.
+    details: Most couples enter marriage with love but without the tools to sustain it. Dr. Srikanth Sola addresses what silently strains most relationships — money, intimacy, and the childhood beliefs we carry in without realising. A practical, honest session for couples at any stage.
+    price:
+      india: ₹890
+      international: $40
+  - id: anahatabloom
+    title: Anahata Bloom – Workshop on Ho'oponopono
+    category: Hooponopono Technique
+    duration: 60 min
+    format: Video
+    summary: A heart-centred Ho'oponopono workshop for forgiveness, emotional release and inner harmony.
+    details: A 60-minute heart-centered workshop on Ho'oponopono for forgiveness, emotional release, and inner harmony.
+    price:
+      india: ₹999
+      international: $25
+  - id: ajnachakra
+    title: Ajna Chakra Awakening Intensive
+    category: Meditation Through Sound
+    duration: 130 min
+    format: Video
+    summary: A focused Ajna Chakra intensive for inner vision, intuition and deeper spiritual clarity.
+    details: A 130-minute intensive session focused on Ajna Chakra awakening, inner vision, intuition, and deeper spiritual clarity.
+    price:
+      india: ₹999
+      international: $35
+  - id: selflovebootcamp
+    title: Self Love Bootcamp Level 1 Journey
+    category: Self Love
+    duration: 540 min
+    format: 6 classes
+    summary: A complete six-class journey to strengthen self-love, inner connection and emotional healing.
+    details: A complete 6-class self-love journey designed to help you reconnect with yourself, build inner strength, and deepen emotional healing.
+    price:
+      india: ₹3900
+      international: $210
+  - id: findinglight
+    title: Finding Light Beyond Pain – Shadows & Self Saboteur
+    category: Letting Go & Emotional Freedom
+    duration: 130 min
+    format: Video
+    summary: Explore shadow patterns and self-sabotage with greater awareness, clarity and inner strength.
+    details: A 130-minute guided session to help you move through shadow patterns and self-sabotage with clarity and inner strength.
+    price:
+      india: ₹2500
+      international: $99
+  - id: awareness
+    title: When Awareness Speaks, Anxiety Retreats
+    category: Awareness & Self-Mastery
+    duration: 90 min
+    format: Video
+    summary: A guided session to help the mind settle and return to steady, grounded awareness.
+    details: A 90-minute guided session designed to help the mind settle and return to steady, grounded awareness.
+    price:
+      india: ₹799
+      international: $29
+  - id: boundaries
+    title: "Sacred Boundaries: Protecting Your Energy and Spirit"
+    category: Awareness & Self-Mastery
+    duration: 90 min
+    format: Video
+    summary: Learn to create healthier boundaries, protect your energy and cultivate inner steadiness.
+    details: A 90-minute guided session to support healthy boundaries, energetic protection, and deep inner steadiness.
+    price:
+      india: ₹799
+      international: $29
+  - id: forgives
+    title: "When Awareness Forgives: Beyond Blame, Roles and Resistance"
+    category: Awareness & Self-Mastery
+    duration: 100 min
+    format: Video
+    summary: Move beyond blame, release rigid roles and soften deep inner resistance through awareness.
+    details: A 100-minute guided session to move beyond blame, release rigid roles, and soften deep inner resistance.
+    price:
+      india: ₹799
+      international: $29
+  - id: chakraskoshas
+    title: Advance Chakras and Koshas
+    category: Meditation Through Sound
+    duration: 110 min
+    format: Video
+    summary: Explore the subtle layers of the chakras and koshas for deeper energetic balance and inner refinement.
+    details: An in-depth session exploring the subtle layers of the chakras and koshas — guiding you toward deeper energetic balance and inner refinement.
+    price:
+      india: ₹699
+      international: $27
+  - id: dream
+    title: Dream Interpretation
+    category: Letting Go & Emotional Freedom
+    duration: 110 min
+    format: Video
+    summary: Understand dream symbolism and patterns to gain deeper psychological and spiritual insight.
+    details: Understand the language of your dreams, decode symbolic patterns, and gain deeper psychological and spiritual insight.
+    price:
+      india: ₹1800
+      international: $55
+  - id: nataraja
+    title: Nataraja Naadbrahma
+    category: Meditation Through Sound
+    duration: 60 min
+    format: Video
+    summary: Align breath, movement and inner sound with the cosmic rhythm of Nataraja for clarity and balance.
+    details: An immersive session invoking the cosmic rhythm of Nataraja — aligning breath, movement, and inner sound to awaken clarity and balance.
+    price:
+      india: ₹665
+      international: $25
+  - id: innerhouse
+    title: Discover and Empower Your Inner House and Inner Child
+    category: Letting Go & Emotional Freedom
+    duration: 140 min
+    format: Video
+    summary: Explore your inner house, reconnect with your inner child and restore emotional strength.
+    details: A deep inner exploration to understand your inner house structure, reconnect with your inner child, and restore emotional strength.
+    price:
+      india: ₹1200
+      international: $45
+  - id: varahi
+    title: "Varahi Navratri: Secrets of the Divine Commander"
+    category: Meditation Through Sound
+    duration: 60 min
+    format: Video
+    summary: Explore the deeper wisdom of Devi Varahi for protection, strategic clarity and inner command.
+    details: Exploring the deeper wisdom of Devi Varahi — invoking protection, strategic clarity, and powerful inner command.
+    price:
+      india: ₹600
+      international: $25
+  - id: trishakti
+    title: Tri-Shakti Saadhana
+    category: Meditation Through Sound
+    duration: 50 min
+    format: Video
+    summary: A focused practice to connect with inner Shakti, settle the mind and strengthen devotion.
+    details: A focused guided practice to connect with inner Shakti through sadhana, settling the mind and strengthening devotion.
+    price:
+      india: ₹400
+      international: $19
+  - id: abundancecode
+    title: "Devic Secret: Activate the Abundance Code"
+    category: Abundance
+    duration: 110 min
+    format: Video
+    summary: A guided session to activate abundance consciousness and align with your natural prosperity flow.
+    details: A 110-minute guided session to activate abundance consciousness and align with your natural prosperity flow.
+    price:
+      india: ₹799
+      international: $29
+  - id: gayatri
+    title: Gayatri Maha Sadhana Abhyaas
+    category: Meditation Through Sound
+    duration: 110 min
+    format: Video
+    summary: A guided Gayatri sadhana to deepen inner stillness, clarity and devotional strength.
+    details: A guided sadhana practice to deepen inner stillness, clarity, and devotional strength through the sacred Gayatri energy.
+    price:
+      india: ₹699
+      international: $29
+  - id: divineguidance
+    title: Divine Guidance – Part 1 & 2
+    category: Awareness & Self-Mastery
+    duration: 150 min
+    format: Video
+    summary: A deep exploration of divine guidance and intuitive clarity to connect with inner wisdom and direction.
+    details: A deep guided exploration into divine guidance and intuitive clarity, helping you connect with inner wisdom and spiritual direction.
+    price:
+      india: ₹1500
+      international: $55
+  - id: greathusband
+    title: How To Be A Great Husband – Part 1 & 2
+    category: Relationships
+    duration: 180 min
+    format: Video
+    summary: Practical and reflective guidance for greater awareness, emotional maturity and connection in marriage.
+    details: A 180-minute guided recording offering practical and reflective insights to help cultivate awareness, emotional maturity, and deeper connection in marriage.
+    price:
+      india: ₹699
+      international: $45
+  - id: spiritualparenting
+    title: Spiritual Parenting – Part 1 & 2
+    category: Relationships
+    duration: 180 min
+    format: Video
+    summary: Explore conscious parenting to nurture emotional awareness, wisdom and spiritual sensitivity in children.
+    details: A 180-minute deep exploration into conscious parenting, helping you nurture emotional awareness, wisdom, and spiritual sensitivity in children.
+    price:
+      india: ₹750
+      international: $29
+  - id: goldenagekeys
+    title: What Happened to the Golden Age? Discover the Keys to Unlock the Golden Age Within
+    category: Conscious Living & Evolution
+    duration: 120 min
+    format: 3-part video
+    summary: Discover inner keys for clarity, awareness and reconnection with higher consciousness.
+    details: A 120-minute guided exploration — discover the inner keys to realign with clarity, awareness, and higher consciousness. Includes Part 1 · Part 2 · Part 3.
+    price:
+      india: ₹270
+      international: $9
+  - id: turbulenceahead
+    title: "Turbulence Ahead: Surviving and Thriving the year"
+    category: Conscious Living & Evolution
+    duration: 110 min
+    format: Video
+    summary: Navigate periods of change with greater awareness, steadiness and inner resilience.
+    details: A 110-minute guided session to help you navigate the shifts of 2024 with greater awareness, steadiness, and inner resilience.
+    price:
+      india: ₹499
+      international: $25
+  - id: turbulencetriumph
+    title: "Hold on Tight: Turning Turbulence into Triumph"
+    category: Conscious Living & Evolution
+    duration: 120 min
+    format: Video
+    summary: Transform uncertainty and challenge into growth, strength and greater inner stability.
+    details: A 120-minute guided session to help you navigate uncertainty, transform challenges into growth, and move forward with strength and inner stability.
+    price:
+      india: ₹499
+      international: $25
+  - id: cttb_narcissism
+    title: Finding Light Beyond Pain – How to use CTTB to deal with Narcissism
+    category: Letting Go & Emotional Freedom
+    duration: 120 min
+    format: Video
+    summary: Use the CTTB process to build clarity, emotional strength and inner freedom around narcissistic patterns.
+    details: A 120-minute guided session using the CTTB process to create clarity, emotional strength, and inner freedom from narcissistic patterns.
+    price:
+      india: ₹1250
+      international: $75
+  - id: ajnachakra_b
+    title: Ajna Chakra Awakening Intensive
+    category: Meditation Through Sound
+    duration: 130 min
+    format: Video
+    summary: A focused Ajna Chakra intensive for inner vision, intuition and deeper spiritual clarity.
+    details: A 130-minute intensive session focused on Ajna Chakra awakening, inner vision, intuition, and deeper spiritual clarity.
+    price:
+      india: ₹999
+      international: $35
+  - id: divineguidance_b
+    title: Divine Guidance – Part 1 & 2
+    category: Awareness & Self-Mastery
+    duration: 150 min
+    format: Video
+    summary: A deep exploration of divine guidance and intuitive clarity to connect with inner wisdom and direction.
+    details: A deep guided exploration into divine guidance and intuitive clarity, helping you connect with inner wisdom and spiritual direction.
+    price:
+      india: ₹1500
+      international: $55
+  - id: selflovebootcamp_b
+    title: Self Love Bootcamp Level 1 Journey
+    category: Self Love
+    duration: 540 min
+    format: 6 classes
+    summary: A complete six-class journey to strengthen self-love, inner connection and emotional healing.
+    details: A complete 6-class self-love journey designed to help you reconnect with yourself, build inner strength, and deepen emotional healing.
+    price:
+      india: ₹3900
+      international: $210
+  - id: chakraskoshas_b
+    title: Advance Chakras and Koshas
+    category: Meditation Through Sound
+    duration: 110 min
+    format: Video
+    summary: Explore the subtle layers of the chakras and koshas for deeper energetic balance and inner refinement.
+    details: An in-depth session exploring the subtle layers of the chakras and koshas — guiding you toward deeper energetic balance and inner refinement.
+    price:
+      india: ₹699
+      international: $27
+  - id: cttb_narcissism_b
+    title: Finding Light Beyond Pain – How to use CTTB to deal with Narcissism
+    duration: 120 min
+    format: Video
+    summary: Use the CTTB process to build clarity, emotional strength and inner freedom around narcissistic patterns.
+    details: A 120-minute guided session using the CTTB process to create clarity, emotional strength, and inner freedom from narcissistic patterns.
+    price:
+      india: ₹1250
+      international: $75
+  - id: varahidevi_b
+    title: Heal with Vārāhī Devī
+    category: Meditation Through Sound
+    duration: 70 min
+    format: Video
+    summary: A guided Vārāhī Devī sadhana using sacred mantras, names and swaras for healing, courage and protection.
+    details: "**Heal with Vārāhī Devī** — A rare, first-of-its-kind guided sadhana invoking the fierce and loving Divine Mother Varahi through sacred mantras, the twelve names of the Goddess, and an immersive chakra-by-chakra journey using the seven swaras. Experience deep inner healing, courage, and protection as you dissolve the ego and merge into the boundless grace of Shakti herself."
+    price:
+      india: ₹450
+      international: $18
+  - id: spiritualparenting_b
+    title: Spiritual Parenting – Part 1 & 2
+    category: Relationships
+    duration: 180 min
+    format: Video
+    summary: Explore conscious parenting to nurture emotional awareness, wisdom and spiritual sensitivity in children.
+    details: A 180-minute deep exploration into conscious parenting, helping you nurture emotional awareness, wisdom, and spiritual sensitivity in children.
+    price:
+      india: ₹750
+      international: $29

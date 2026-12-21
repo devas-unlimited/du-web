@@ -1,0 +1,127 @@
+title: Meet your Mahadoot Online
+path: /meet-your-mahadoots-online/
+layout: service
+description: Connect with divine Mahadoots — powerful celestial beings who guide and protect humanity on the spiritual journey.
+image: /wp-content/uploads/2026/03/Untitled-design.webp
+category: Attune to the Devas
+hero:
+  title: Meet Your Mahadoot
+  lead: Connect with divine Mahadoots — powerful celestial beings who guide and protect humanity on the spiritual journey.
+  actions:
+    - label: Register for the Session
+      url: "#register"
+sections:
+  - title: Who is a Mahadoot?
+    image: /wp-content/uploads/2026/03/Untitled-design.webp
+    body: There are many orders of Devas and Angels in God’s heavenly team of support. The word **Mahadoot** translates to **Archangel**. They are chief messengers of God. Mahadoots are created in His divine image and oversee life on Earth. They assist humanity in spiritual evolution, soul contracts, life paths, and divine protection.
+  - title: Session Details
+    facts:
+      - label: Duration
+        value: 45 Minutes
+        icon: fa-solid fa-clock
+      - label: Delivery Mode
+        value: Online
+        icon: fa-solid fa-globe
+      - label: Within India
+        value: ₹2500
+        icon: fa-solid fa-indian-rupee-sign
+      - label: International
+        value: $85
+        icon: fa-solid fa-dollar-sign
+  - title: Power of the Mahadoots
+    body: The Mahadoots are immensely powerful celestial beings who manage life on Earth including creation and facilitation of soul contracts, life paths and spiritual development. Each Mahadoot has a specific specialty and area of expertise through which they assist prayers directly through divine gifts bestowed upon them by God. They are extensions of God’s infinite love and their presence can be felt during times of need. Mahadoots never tire and can be present in multiple places at once.
+  - title: How do Mahadoots Assist in Daily Life?
+    body: |-
+      Mahadoots guide and assist humanity in navigating life’s challenges and spiritual journey. They uplift thoughts, inspire faith and support emotional healing.
+
+      -   Uplift your thoughts
+      -   Fill your life with gratitude
+      -   Protect loved ones
+      -   Bring opportunities and inspiration
+      -   Heal emotional or spiritual pain
+  - title: 18 Mahadoots You Can Connect With
+    body: |-
+      Mahadoot
+
+      Specialty
+
+      Jophiel
+
+      Beautifies thoughts and clears clutter
+
+      Gabriel
+
+      Inner child healing
+
+      Uriel
+
+      Intellectual insight
+
+      Chamuel
+
+      Peace and emotional healing
+
+      Michael
+
+      Protection and courage
+
+      Raphael
+
+      Physical healing
+
+      Metatron
+
+      Sacred geometry and universal energy
+
+      Zadkiel
+
+      Memory and divine remembrance
+
+      Haniel
+
+      Mental clarity
+
+      Ariel
+
+      Nature and animals
+
+      Raziel
+
+      Spiritual mysteries
+
+      Sandalphon
+
+      Soul healing
+
+      Jeremiel
+
+      Emotional healing
+
+      Raguel
+
+      Relationship harmony
+
+      Azrael
+
+      Healing grief
+
+      Sarakiel
+
+      Judgement day guide
+
+      Seraphiel
+
+      Focus in prayer
+
+      Halliel
+
+      Karmic healing
+  - title: Payment Information
+    body: |-
+      **For India:** Payment can be made through online bank transfer.  
+        
+      **For International Participants:** Payment can be made via PayPal. Payment instructions will be shared before the session.
+  - id: register
+    title: Register for the Session
+    form: true
+    body: Click the button below and complete the registration form.

@@ -1,0 +1,133 @@
+title: Naada Detox
+path: /naada-detox/
+layout: service
+description: Experience powerful multidimensional sound healing through gongs, sound bowls, chanting, healing ragas and immersive meditation aligned with the Seven Rays.
+image: /wp-content/uploads/2026/03/du-service-images-17.webp
+category: Energy Cleansing
+hero:
+  title: Naada Detox
+  lead: Experience powerful multidimensional sound healing through gongs, sound bowls, chanting, healing ragas and immersive meditation aligned with the Seven Rays.
+  actions:
+    - label: Register now
+      url: "#register"
+  facts:
+    - label: Duration
+      value: 30 Minutes
+      icon: fa-solid fa-clock
+    - label: Delivery Mode
+      value: Online
+      icon: fa-solid fa-globe
+    - label: Within India
+      value: ₹2700
+      icon: fa-solid fa-indian-rupee-sign
+    - label: International
+      value: $55
+      icon: fa-solid fa-dollar-sign
+sections:
+  - actions:
+      - label: Make an Appointment
+        url: /appointment/
+    body: |-
+      Payment Type
+
+      Price
+
+      Within India (₹)
+
+      INR 2700
+
+      International (US $)
+
+      USD 55
+
+      Payment Options
+  - title: About Naada Detox
+    image: /wp-content/uploads/2026/03/du-service-images-17.webp
+    body: |-
+      Naada Detox combines multidimensional sound frequencies with gongs, sound bowls, chanting of beejaksharas, Anaahat Naada, healing ragas and immersive meditation. Each session works with one of the seven cosmic rays that flood the planet from the Creator Source.
+
+      Although all seven rays flow to Earth daily, one ray becomes dominant on each day of the week. Aligning with these rays allows profound purification, healing and energetic balance.
+
+      Working with the seven rays can help you:
+
+      -   Release deep rooted fear and guilt
+      -   Cleanse and strengthen your aura
+      -   Balance the energies of all seven chakras
+      -   Receive divine qualities associated with each cosmic ray
+  - title: The Seven Rays
+    body: |-
+      You may choose a specific day or experience all seven sessions.
+
+      ### Day 1 – Shakti Vishrambha (First Ray)
+
+      **Qualities:** Will of God, Protection, Faith
+
+      **Chakra:** Throat | **Color:** Blue
+
+      **Stones:** Lapis Lazuli, Sapphire, Blue Lace Agate
+
+      **Archangels:** Michael and Faith
+
+      ### Day 2 – Shakti Anujawalan (Second Ray)
+
+      **Qualities:** Illumination, Wisdom, Understanding
+
+      **Chakra:** Crown | **Color:** Yellow
+
+      **Stones:** Tiger’s Eye, Golden Topaz
+
+      **Archangels:** Jophiel and Christine
+
+      ### Day 3 – Shakti Sarvagatvam (Third Ray)
+
+      **Qualities:** Unconditional Love, Compassion
+
+      **Chakra:** Heart | **Color:** Pink
+
+      **Stones:** Rose Quartz, Ruby
+
+      **Archangels:** Chamuel and Charity
+
+      ### Day 4 – Shakti Sattva (Fourth Ray)
+
+      **Qualities:** Purity, Divine Consciousness
+
+      **Chakra:** Base Chakra | **Color:** White
+
+      **Stones:** Snow Quartz, Azurite
+
+      **Archangels:** Gabriel and Hope
+
+      ### Day 5 – Shakti Rogya Nivaaran (Fifth Ray)
+
+      **Qualities:** Healing, Truth, Abundance
+
+      **Chakra:** Third Eye | **Color:** Green
+
+      **Stones:** Emerald, Jade, Chrysoprase
+
+      **Archangels:** Raphael and Mother Mary
+
+      ### Day 6 – Shakti Anuraaga (Sixth Ray)
+
+      **Qualities:** Devotion, Spiritual Service
+
+      **Chakra:** Solar Plexus | **Color:** Purple & Gold
+
+      **Stones:** Citrine, Pyrite, Golden Calcite
+
+      **Archangels:** Uriel and Aurora
+
+      ### Day 7 – Shakti Parinati (Seventh Ray)
+
+      **Qualities:** Transformation, Freedom, Divine Alchemy
+
+      **Chakra:** Seat of the Soul | **Color:** Violet
+
+      **Stones:** Amethyst, Violet Fluorite
+
+      **Archangels:** Zadkiel and Amethyst
+  - id: register
+    title: Book Your Naada Detox Session
+    form: true
+    body: Cleanse your aura, balance your chakras and align with the cosmic rays through sacred sound healing.

@@ -2,9 +2,7 @@
 title: Cancellation Policy
 path: /cancellation-policy/
 layout: legal
-description: Thank you for choosing Devas Unlimited. We appreciate your business
-  and are committed to providing you with high-quality services and excellent
-  customer…
+description: Thank you for choosing Devas Unlimited. We appreciate your business and are committed to providing you with high-quality services and excellent customer…
 ---
 
 ## Return & Refund policy

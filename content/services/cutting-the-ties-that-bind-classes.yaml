@@ -1,0 +1,70 @@
+title: Cutting The Ties That Bind Classes
+path: /cutting-the-ties-that-bind-classes/
+layout: service
+description: Free yourself from the invisible ties that bind you and reconnect with your Higher Consciousness and Real Self.
+image: /wp-content/uploads/2026/03/du-service-images-8.webp
+category: Spiritual Practice
+hero:
+  title: Cutting the Ties that Bind Classes
+  lead: Free yourself from the invisible ties that bind you and reconnect with your Higher Consciousness and Real Self.
+  actions:
+    - label: Register for the Class
+      url: "#register"
+  facts:
+    - label: Duration
+      value: 1 Hour
+      icon: fa-solid fa-clock
+    - label: Delivery Mode
+      value: Online
+      icon: fa-solid fa-video
+    - label: Within India
+      value: ₹2500 per class
+      icon: fa-solid fa-indian-rupee-sign
+    - label: International
+      value: $90 per class
+      icon: fa-solid fa-dollar-sign
+sections:
+  - title: Understanding the Invisible Ties
+    image: /wp-content/uploads/2026/03/du-service-images-8.webp
+    body: |-
+      We are all bound by invisible chains that block us and prevent us from being who we truly are. These ties often originate in childhood through family environment, culture, fears, or reactions to events that took place during those formative years.
+
+      The Cutting Ties Method, developed by Phyllis Krystal, helps individuals identify and sever these invisible connections to people, beliefs, or situations that exert control over them.
+
+      By practicing this method, individuals can gradually free themselves from the patterns and conditioning that restrict their true potential.
+  - title: About the Classes
+    body: |-
+      In the Cutting Ties classes, we teach participants how to practice the symbols from the work and identify the ties that may need to be severed.
+
+      These symbols and techniques are shared across three classes, each lasting approximately 1.5 to 2 hours.
+  - title: The Purpose of the Method
+    body: |-
+      Detachment from controlling ties allows individuals to remove the accumulated layers of conditioning that obscure the inner light of the Higher Consciousness (Hi C) or Real Self.
+
+      The exercises contained within this method help free individuals from everything that prevents the Real Self from expressing itself through the body, mind, personality, and ego.
+  - title: Details of the Classes
+    body: |-
+      ### Basic Course
+
+      -   Class 1: Introduction to the symbols – Part 1
+      -   Class 2: Introduction to the symbols – Part 2
+      -   Class 3: CUT procedure for relationships (3 weeks after Class 1)
+
+      ### Advanced Course I
+
+      -   Class 1: Cutting ties to non-relationships
+      -   Class 2: Early Conditioning
+
+      ### Advanced Course II
+
+      -   Class 1: Roles
+      -   Class 2: Family Atmospheres
+  - title: Sign up for the Cutting Ties Newsletter
+    body: |-
+      The Cutting Ties Newsletter contains articles, suggestions, and additional insights about the Cutting Ties method.
+
+      These writings help you understand how to identify the ties that are binding you and support your continued practice of this transformative work.
+  - id: register
+    title: Register for the Class
+    form: true
+    body: Learn how to identify and sever the invisible ties that limit your freedom and reconnect with your Higher Self.
