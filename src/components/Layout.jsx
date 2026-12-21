@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { PLACEHOLDER_HOSTS, PLACEHOLDER_PATHS } from '../lib/site'
 import Footer from './Footer'
 import Header from './Header'
 import { Button } from './ui'
 import './Layout.css'
 
+/** Payment providers and account/cart flows that are not available on the site yet. */
+const PLACEHOLDER_HOSTS = /(^|\.)(rzp\.io|razorpay\.com|paypal\.com|bookmyshow\.com)$/i
+const PLACEHOLDER_PATHS = /^\/(cart|checkout|my-account|wp-login\.php|wp-admin)(\/|$)/i
 const FILE_EXT = /\.(pdf|png|jpe?g|gif|webp|svg|mp3|mp4|zip|docx?|xlsx?)$/i
 
 const MESSAGES = {
@@ -24,23 +26,34 @@ export default function Layout() {
   }, [pathname, hash])
 
   useEffect(() => {
-    const onClick = (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const anchorOf = (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null
       const anchor = event.target.closest?.('a[href]')
-      if (!anchor || anchor.hasAttribute('download')) return
+      return anchor && !anchor.hasAttribute('download') ? anchor : null
+    }
+    // Capture phase, so it also wins over router <Link>s: features that are not live yet show a notice.
+    const onPlaceholderClick = (event) => {
+      const anchor = anchorOf(event)
+      if (!anchor) return
       const url = new URL(anchor.href, window.location.href)
-      if (PLACEHOLDER_HOSTS.test(url.hostname) || url.searchParams.has('add-to-cart')) {
-        event.preventDefault()
-        setNotice('payment')
-        return
-      }
-      if (url.origin !== window.location.origin) return
-      if (PLACEHOLDER_PATHS.test(url.pathname)) {
-        event.preventDefault()
-        setNotice(/cart|checkout/.test(url.pathname) ? 'payment' : 'account')
-        return
-      }
-      if (anchor.target === '_blank' || FILE_EXT.test(url.pathname) || url.pathname.startsWith('/wp-content/')) return
+      const kind =
+        PLACEHOLDER_HOSTS.test(url.hostname) || url.searchParams.has('add-to-cart')
+          ? 'payment'
+          : url.origin === window.location.origin && PLACEHOLDER_PATHS.test(url.pathname)
+            ? /cart|checkout/.test(url.pathname) ? 'payment' : 'account'
+            : null
+      if (!kind) return
+      event.preventDefault()
+      event.stopPropagation()
+      setNotice(kind)
+    }
+    // Plain anchors inside content HTML (Markdown bodies) navigate client-side.
+    const onContentClick = (event) => {
+      const anchor = anchorOf(event)
+      if (!anchor || event.defaultPrevented) return
+      const url = new URL(anchor.href, window.location.href)
+      if (url.origin !== window.location.origin || anchor.target === '_blank' || FILE_EXT.test(url.pathname)) return
+      if (url.pathname.startsWith('/wp-content/') || url.pathname.startsWith('/vendor/')) return
       if (url.pathname === window.location.pathname && url.hash) return
       event.preventDefault()
       navigate(url.pathname + url.search + url.hash)
@@ -49,10 +62,12 @@ export default function Layout() {
       event.preventDefault()
       setNotice('form')
     }
-    document.addEventListener('click', onClick)
+    document.addEventListener('click', onPlaceholderClick, true)
+    document.addEventListener('click', onContentClick)
     document.addEventListener('submit', onSubmit, true)
     return () => {
-      document.removeEventListener('click', onClick)
+      document.removeEventListener('click', onPlaceholderClick, true)
+      document.removeEventListener('click', onContentClick)
       document.removeEventListener('submit', onSubmit, true)
     }
   }, [navigate])

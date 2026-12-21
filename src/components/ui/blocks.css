@@ -429,3 +429,28 @@
   font-size: var(--du-fs-sm);
   color: var(--du-muted);
 }
+
+.du-fact:not(:has(.du-fact__icon)) {
+  display: block;
+}
+
+.du-fact:not(:has(.du-fact__icon)) dd {
+  margin-top: 2px;
+}
+
+.du-prose :is(video, audio) {
+  display: block;
+  width: 100%;
+  margin: 1.6em 0;
+  border-radius: var(--du-radius);
+}
+
+.du-prose iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 1.6em 0;
+  border: 0;
+  border-radius: var(--du-radius);
+}

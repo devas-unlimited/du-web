@@ -17,7 +17,7 @@ import {
 } from '../components/ui'
 import useDocumentTitle from '../lib/useDocumentTitle'
 
-const IMG = '/wp-content/uploads/2026/03/du-service-images-2.jpg'
+const IMG = '/wp-content/uploads/2026/03/du-service-images-2.webp'
 const COLORS = ['maroon', 'maroon-dark', 'gold', 'gold-dark', 'green', 'ink', 'text', 'muted', 'cream', 'sand']
 
 /** Dev-only overview of the design system (route registered only in development). */

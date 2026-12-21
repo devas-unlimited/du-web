@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devasunlimited.com/sitemap.xml

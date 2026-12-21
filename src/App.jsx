@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import BlogIndex from './pages/BlogIndex'
 import ContentPage from './pages/ContentPage'
+import ServicesIndex from './pages/ServicesIndex'
 
 const Styleguide = import.meta.env.DEV ? lazy(() => import('./pages/Styleguide')) : null
 
@@ -12,6 +13,7 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/category/blog" element={<BlogIndex />} />
+        <Route path="/services" element={<ServicesIndex />} />
         {Styleguide && (
           <Route
             path="/styleguide"

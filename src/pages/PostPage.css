@@ -1,0 +1,35 @@
+.du-post__header {
+  padding-block: clamp(48px, 7vw, 88px) 32px;
+  text-align: center;
+  background:
+    radial-gradient(700px 300px at 15% 0%, rgba(247, 194, 70, 0.18), transparent 65%),
+    var(--du-cream);
+}
+
+.du-post__header time {
+  display: block;
+  margin-top: 24px;
+  font-size: var(--du-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--du-green);
+}
+
+.du-post__header h1 {
+  margin: 12px 0 0;
+  font-family: var(--du-font-display);
+  font-size: var(--du-fs-2xl);
+  color: var(--du-maroon);
+}
+
+.du-post__cover {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  max-height: 560px;
+  margin: -8px auto 0;
+  object-fit: cover;
+  border-radius: var(--du-radius-lg);
+  box-shadow: var(--du-shadow);
+}
