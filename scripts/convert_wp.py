@@ -2,7 +2,8 @@
 """Convert the WordPress/Elementor export in test/ into static content for the React app.
 
 Inputs : test/extracted/*.json (produced from the SQL dump) and test/public_html (uploads, theme assets)
-Outputs: public/content/*.html, public/wp-content/uploads/**, public/vendor/litho/**, src/data/site.json
+Outputs (input for scripts/extract, git-ignored, not shipped): test/legacy/content/*.html,
+         test/legacy/site.json and referenced uploads in test/legacy/wp-content/uploads/**
 """
 import html
 import json
@@ -17,8 +18,9 @@ SRC = os.path.join(ROOT, 'test')
 EXTRACTED = os.path.join(SRC, 'extracted')
 WP = os.path.join(SRC, 'public_html')
 PUBLIC = os.path.join(ROOT, 'public')
-CONTENT_DIR = os.path.join(PUBLIC, 'content')
-DATA_FILE = os.path.join(ROOT, 'src', 'data', 'site.json')
+LEGACY_DIR = os.path.join(SRC, 'legacy')
+CONTENT_DIR = os.path.join(LEGACY_DIR, 'content')
+DATA_FILE = os.path.join(LEGACY_DIR, 'site.json')
 
 HOME_ID = 81214
 HEADER_ID = 6923
@@ -684,7 +686,7 @@ def local_upload(path):
     for candidate in (clean, urllib.parse.unquote(clean)):
         src = os.path.join(WP, candidate.lstrip('/'))
         if os.path.isfile(src):
-            dst = os.path.join(PUBLIC, candidate.lstrip('/'))
+            dst = os.path.join(LEGACY_DIR, candidate.lstrip('/'))
             if candidate not in copied:
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
@@ -805,21 +807,10 @@ def blog_list_html(entries):
     return f'<div class="el-cards">{"".join(cards)}</div>'
 
 
-def copy_vendor():
-    src = os.path.join(WP, 'wp-content/themes/litho/assets')
-    dst = os.path.join(PUBLIC, 'vendor/litho')
-    shutil.copytree(os.path.join(src, 'fonts'), os.path.join(dst, 'fonts'), dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns('icomoon*'))
-    os.makedirs(os.path.join(dst, 'css'), exist_ok=True)
-    shutil.copy2(os.path.join(WP, 'wp-includes/js/jquery/jquery.min.js'), os.path.join(PUBLIC, 'vendor/jquery.min.js'))
-    for css in ('font-awesome.min.css', 'et-line-icons.css', 'feather-icons.css', 'themify-icons.css', 'simple-line-icons.css'):
-        shutil.copy2(os.path.join(src, 'css', css), os.path.join(dst, 'css', css))
-
 
 def main():
     os.makedirs(CONTENT_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
-    copy_vendor()
 
     selected = select_pages()
     routes_by_id = {p['ID']: route_for(p) for p in selected}

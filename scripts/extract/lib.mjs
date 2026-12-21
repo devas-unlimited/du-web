@@ -7,7 +7,10 @@ import { stringify } from 'yaml'
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const CONTENT_DIR = join(ROOT, 'content')
 
-const legacySite = JSON.parse(readFileSync(join(ROOT, 'src/data/site.json'), 'utf8'))
+export const LEGACY_DIR = join(ROOT, 'test/legacy')
+const legacySite = JSON.parse(readFileSync(join(LEGACY_DIR, 'site.json'), 'utf8'))
+
+export const legacyEntries = legacySite.entries
 
 export const legacyEntry = (id) => {
   const entry = legacySite.entries.find((e) => e.id === id)
@@ -15,7 +18,7 @@ export const legacyEntry = (id) => {
   return entry
 }
 
-export const legacyHtml = (id) => readFileSync(join(ROOT, 'public/content', `${id}.html`), 'utf8')
+export const legacyHtml = (id) => readFileSync(join(LEGACY_DIR, 'content', `${id}.html`), 'utf8')
 
 /** Strip page-builder noise (inline styles, Word spans, empty paragraphs) before conversion. */
 export const cleanHtml = (html) =>
@@ -26,8 +29,12 @@ export const cleanHtml = (html) =>
     .replace(/<\/?span\b[^>]*>/gi, '')
     .replace(/&nbsp;|\u00a0/g, ' ')
     .replace(/<p>\s*<\/p>/gi, '')
+    .replace(/(<\/(?:span|small|b|strong|em|i|a|label)>)(<(?:span|small|b|strong|em|a|label)\b)/gi, '$1 $2')
 
 const turndown = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', emDelimiter: '*' })
+
+// Media has no Markdown equivalent; keep it as inline HTML (marked passes it through).
+turndown.keep(['iframe', 'video', 'audio'])
 
 turndown.addRule('boldParagraphHeading', {
   filter: (node) =>
@@ -49,12 +56,14 @@ export const toMarkdown = (html) =>
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 
-export const writeMarkdown = (relativePath, frontmatter, body) => {
-  const file = join(CONTENT_DIR, relativePath)
+export const writeFileEnsured = (file, data) => {
   mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, `---\n${stringify(frontmatter).trim()}\n---\n\n${body}\n`)
+  writeFileSync(file, data)
   return file
 }
+
+export const writeMarkdown = (relativePath, frontmatter, body) =>
+  writeFileEnsured(join(CONTENT_DIR, relativePath), `---\n${stringify(frontmatter, { lineWidth: 0 }).trim()}\n---\n\n${body}\n`)
 
 export const excerpt = (markdown, length = 160) => {
   const text = markdown
