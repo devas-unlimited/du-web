@@ -1,0 +1,2065 @@
+<style>.el-df5486a > .el-con-inner{display: flex; flex-direction: column; max-width: 1140px; margin: 0 auto}.el-ef35f6d .el-spacer{height: 50px}</style><div class="el-root"><section class="el-container el-df5486a"><div class="el-con-inner"><div class="el-widget el-w-spacer el-ef35f6d "><div class="el-spacer"></div></div><div class="el-widget el-w-html el-b9b5b23 "><!--
+=============================================================
+  DEVAS UNLIMITED — HOME PAGE
+  LCP OPTIMISATION CHANGES (v5):
+
+  1. REMOVED @import for Cormorant Garamond from inside <style>
+     — replaced with <link rel="preconnect"> + <link rel="stylesheet">
+     at the very top of the widget. @import is synchronous &
+     render-blocking; <link> loads in parallel and is much faster.
+
+  2. ADDED <link rel="preload"> for the hero images (both mobile
+     and desktop srcsets) at the very top — browser fetches the
+     hero image immediately, not after parsing the full HTML.
+
+  3. Hero <img> already had fetchpriority="high" + decoding="async"
+     — kept as-is (correct).
+
+  4. All other CSS / HTML / JS is identical to v4.
+     Expected LCP improvement: ~1.5–2.5 s reduction on mobile.
+
+  v6 UPDATE: Added "Upcoming Retreat" banner section directly
+  below the hero, above the Sacred Bundles section — promotes
+  the upcoming retreat with a full-width image + CTA. Banner
+  image is lazy-loaded (below the fold, not LCP-critical).
+
+  v7 FIX (mobile hero blank/missing image + text):
+  - Replaced <picture><source media="..."> with a single <img>
+    using srcset/sizes. The old <picture> setup went fully blank
+    on mobile whenever the "-1" (mobile) file 404'd or failed to
+    decode, because browsers do NOT fall back to the default
+    <img src> when a matched <source>'s file itself fails to load
+    — that fallback only triggers if the browser doesn't support
+    <picture> at all. srcset/sizes on a plain <img> is more
+    resilient and simpler to maintain.
+  - Confirmed hero text sits in its own stacking layer (z-index:2,
+    independent of whether the image behind it loads) so a broken
+    image should never take the text down with it. If you still
+    see missing text after this fix, it's very likely a builder/
+    cache issue — see notes below the code.
+=============================================================
+-->
+
+<!-- ═══════════════════════════════════════════════════════
+     ① FONT PRECONNECT — replaces the blocking @import
+     ═══════════════════════════════════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+
+<!-- ═══════════════════════════════════════════════════════
+     ② HERO IMAGE PRELOAD — fires before browser parses HTML
+        mobile  (≤767 px) → herobanner-1.webp
+        desktop (≥768 px) → herobanner.webp
+     ═══════════════════════════════════════════════════════ -->
+<link
+  rel="preload"
+  as="image"
+  href="/wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp"
+  imagesrcset="
+    /wp-content/uploads/2026/03/ChatGPT-Image-herobanner-1.webp 800w,
+    /wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp  1600w"
+  imagesizes="100vw"
+  fetchpriority="high"
+>
+
+<style>
+/* ─────────────────────────────────────────────
+   0. GLOBAL TOKENS
+   ───────────────────────────────────────────── */
+:root {
+  --du-maroon: #9C1A33;
+  --du-gold:   #F7C246;
+  --du-green:  #187248;
+  --du-ink:    #14141a;
+  --du-muted:  rgba(0,0,0,.66);
+  --du-line:   rgba(0,0,0,.10);
+  --du-r:      22px;
+  --du-font:   "Poppins","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   1. SHARED BASE
+   ───────────────────────────────────────────── */
+/* MARKER-V8-VISIBILITY-FIX — search page source for this string
+   to confirm the latest code is actually live on the site */
+.du-home * {
+  box-sizing: border-box;
+  font-family: var(--du-font) !important;
+}
+.du-home a { text-decoration: none !important; }
+
+.du-fw {
+  position: relative;
+  left: 50%; right: 50%;
+  margin-left: -50vw; margin-right: -50vw;
+  width: 100vw;
+}
+
+.du-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  border: 2px solid var(--du-maroon);
+  background: var(--du-maroon);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .2px;
+  transition: background .22s, color .22s, transform .22s, box-shadow .22s;
+}
+.du-btn:hover {
+  background: transparent;
+  color: var(--du-maroon) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(156,26,51,.18);
+}
+
+/* ─────────────────────────────────────────────
+   2. HERO SLIDER
+   ───────────────────────────────────────────── */
+.du-hero {
+  position: relative;
+  min-height: 85vh;
+  min-height: max(560px, 85vh);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.du-hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 100px 10%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease;
+  z-index: 1;
+}
+.du-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* left-fade variant: original hero slide, text sits on a light gradient over the left of the image */
+.du-hero-slide--fade-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,.95) 0%,
+    rgba(255,255,255,.80) 40%,
+    rgba(255,255,255,.18) 70%,
+    rgba(255,255,255,0)  100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* bottom-fade variant: image-led slide (e.g. the retreat banner), caption sits on a dark gradient at the base */
+.du-hero-slide--fade-bottom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0) 40%,
+    rgba(0,0,0,.30) 72%,
+    rgba(0,0,0,.62) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.du-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #fdf3e7, #f7e6d3);
+}
+
+.du-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  display: block;
+}
+.du-hero-slide--fade-bottom .du-hero-media img {
+  object-position: center center;
+}
+
+.du-hero-content {
+  position: relative;
+  z-index: 999;
+  max-width: 650px;
+  /* Defensive override: some themes apply global scroll-reveal
+     animations (opacity:0 by default, revealed via JS on scroll)
+     to bare h1/p/a tags. Our custom hero markup isn't wired into
+     that JS, so it can get stuck invisible. Force it visible. */
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  display: block !important;
+}
+.du-hero-content * {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+}
+.du-hero-content h1  { display: block !important; }
+.du-hero-content p   { display: block !important; }
+.du-hero-content a   { display: inline-flex !important; }
+.du-hero-content .du-hero-eyebrow { display: inline-flex !important; }
+.du-hero-slide--fade-bottom .du-hero-content {
+  max-width: 620px;
+  align-self: flex-end;
+  margin-bottom: 8px;
+}
+.du-hero h1 {
+  font-size: 52px;
+  line-height: 1.08;
+  letter-spacing: -.3px;
+  color: var(--du-maroon);
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+.du-hero h1 span { color: var(--du-green); }
+.du-hero-slide--fade-bottom h1 {
+  color: #fff;
+}
+.du-hero-slide--fade-bottom h1 span { color: var(--du-gold); }
+.du-hero p {
+  font-size: 18px;
+  margin: 0 0 26px;
+  color: rgba(0,0,0,.84);
+  font-weight: 500;
+  line-height: 1.65;
+}
+.du-hero-slide--fade-bottom p {
+  color: rgba(255,255,255,.92);
+}
+
+.du-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(156,26,51,.14);
+  border: 1px solid rgba(156,26,51,.30);
+  color: var(--du-maroon);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.du-hero-slide--fade-bottom .du-hero-eyebrow {
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+  backdrop-filter: blur(2px);
+}
+.du-hero-eyebrow-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--du-gold);
+  flex-shrink: 0;
+}
+
+/* ── slider controls ── */
+.du-hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.5);
+  background: rgba(20,20,26,.28);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.du-hero-arrow:hover { background: rgba(20,20,26,.5); }
+.du-hero-arrow svg { width: 18px; height: 18px; stroke: #fff; }
+.du-hero-arrow--prev { left: 22px; }
+.du-hero-arrow--next { right: 22px; }
+
+.du-hero-dots {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.du-hero-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255,255,255,.55);
+  cursor: pointer;
+  transition: background .2s, transform .2s, width .2s;
+}
+.du-hero-dot.is-active {
+  background: var(--du-gold);
+  width: 26px;
+  border-radius: 999px;
+}
+
+/* ─────────────────────────────────────────────
+   3. OFFERINGS
+   ───────────────────────────────────────────── */
+.du-offerings {
+  padding: 100px 8%;
+  text-align: center;
+}
+.du-offerings h2 {
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.3px !important;
+  color: var(--du-maroon) !important;
+  margin: 0 0 60px !important;
+}
+.du-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.du-card {
+  background: #fff;
+  border-radius: var(--du-r);
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(0,0,0,.08);
+  transition: transform .28s, box-shadow .28s;
+  text-align: left;
+  will-change: transform;
+}
+.du-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 50px rgba(0,0,0,.12);
+}
+.du-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.du-card-body { padding: 26px; }
+.du-card h3 {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--du-green) !important;
+  margin: 0 0 12px !important;
+}
+.du-card p {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+  color: rgba(0,0,0,.72) !important;
+  margin: 0 !important;
+}
+.du-offerings .du-btn { margin-top: 48px; }
+
+/* ─────────────────────────────────────────────
+   4. WHAT'S NEW
+   ───────────────────────────────────────────── */
+.duwn-sec {
+  padding: 80px 0;
+  background:
+    radial-gradient(900px 380px at 12% 18%, rgba(247,194,70,.14), transparent 55%),
+    radial-gradient(860px 420px at 88% 20%, rgba(24,114,72,.10), transparent 58%),
+    linear-gradient(180deg,#fff 0%,#fbf7f3 55%,#fff 100%);
+}
+.duwn-wrap {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.duwn-head { text-align: center; margin-bottom: 28px; }
+.duwn-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(247,194,70,.18);
+  border: 1px solid rgba(247,194,70,.30);
+  color: rgba(0,0,0,.78);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.duwn-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--du-gold);
+  box-shadow: 0 0 0 4px rgba(247,194,70,.20);
+}
+.duwn-title {
+  margin: 0 0 10px;
+  font-size: 36px !important;
+  font-weight: 800 !important;
+  color: var(--du-maroon) !important;
+}
+.duwn-sub {
+  margin: 0 auto;
+  max-width: 820px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(0,0,0,.66);
+}
+.duwn-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.duwn-card {
+  position: relative;
+  background: #fff !important;
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.06);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform .22s, box-shadow .22s;
+  will-change: transform;
+}
+.duwn-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(0,0,0,.10);
+}
+.duwn-arrow {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(156,26,51,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .22s;
+}
+.duwn-arrow svg {
+  width: 15px; height: 15px;
+  stroke: var(--du-maroon);
+  transition: transform .22s, stroke .22s;
+}
+.duwn-card:hover .duwn-arrow { background: var(--du-maroon); }
+.duwn-card:hover .duwn-arrow svg { stroke: #fff; transform: translateX(3px); }
+.duwn-card h4 {
+  margin: 0 0 8px;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: var(--du-green) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.duwn-card p {
+  margin: 0;
+  font-size: 14.5px !important;
+  line-height: 1.7 !important;
+  color: rgba(0,0,0,.66) !important;
+}
+.duwn-cta { display: flex; justify-content: center; margin-top: 28px; }
+
+/* ─────────────────────────────────────────────
+   5. MEET THE FOUNDERS
+   ───────────────────────────────────────────── */
+.dupf-sec {
+  background: #fff;
+  padding: 90px 0;
+}
+.dupf-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.dupf-head { text-align: center; margin-bottom: 32px; }
+.dupf-title {
+  margin: 0 0 10px;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  color: var(--du-maroon) !important;
+}
+.dupf-sub {
+  margin: 0 auto;
+  max-width: 820px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: rgba(0,0,0,.66);
+}
+.dupf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.dupf-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 30px;
+  box-shadow: 0 18px 48px rgba(0,0,0,.08);
+  overflow: hidden;
+  transition: transform .22s, box-shadow .22s;
+}
+.dupf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.12);
+}
+.dupf-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.dupf-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.dupf-media::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,.88));
+  pointer-events: none;
+}
+.dupf-summary {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dupf-name {
+  margin: 0 0 4px;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: rgba(0,0,0,.84) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dupf-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--du-green);
+}
+.dupf-role::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(24,114,72,.45);
+}
+.dupf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--du-maroon);
+  font-weight: 650;
+  font-size: 13px;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.dupf-chevron {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0,0,0,.10);
+  background: #fff;
+  transition: transform .25s;
+}
+.dupf-chevron svg { width: 13px; height: 13px; color: rgba(0,0,0,.55); }
+.dupf-details {
+  padding: 0 22px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease;
+}
+.dupf-details-inner {
+  padding: 0 0 22px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  margin-top: 10px;
+}
+.dupf-bio {
+  margin: 14px 0 0;
+  font-size: 15px !important;
+  line-height: 1.85 !important;
+  color: rgba(0,0,0,.68) !important;
+}
+.dupf-card.is-open .dupf-details { max-height: 900px; }
+.dupf-card.is-open .dupf-chevron { transform: rotate(180deg); }
+
+/* ─────────────────────────────────────────────
+   6. WHY DEVAS UNLIMITED
+   ───────────────────────────────────────────── */
+.duw6-sec {
+  padding: 90px 0;
+  background:
+    radial-gradient(700px 400px at 20% 20%, rgba(247,194,70,.14), transparent 60%),
+    radial-gradient(700px 400px at 80% 15%, rgba(24,114,72,.10), transparent 60%),
+    #fff;
+  overflow: hidden;
+}
+.duw6-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.duw6-head {
+  text-align: center;
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+.duw6-title {
+  margin: 0 0 12px;
+  font-size: 36px !important;
+  font-weight: 800 !important;
+  color: var(--du-maroon) !important;
+}
+.duw6-sub { font-size: 16px; line-height: 1.75; color: var(--du-muted); }
+.duw6-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+.duw6-card {
+  background: #fff;
+  border-radius: 28px;
+  border: 1px solid rgba(0,0,0,.08);
+  padding: 26px 22px 22px;
+  box-shadow: 0 16px 38px rgba(0,0,0,.06);
+  transition: transform .25s, box-shadow .25s;
+  will-change: transform;
+}
+.duw6-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.10);
+}
+.duw6-card::before {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 56px;
+  background: linear-gradient(90deg, var(--du-maroon), var(--du-gold), var(--du-green));
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.duw6-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: rgba(0,0,0,.6);
+}
+.duw6-dot {
+  width: 7px; height: 7px;
+  background: var(--du-gold);
+  border-radius: 50%;
+}
+.duw6-card h3 {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: var(--du-green) !important;
+  margin: 0 0 10px !important;
+  line-height: 1.25 !important;
+}
+.duw6-card p {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: var(--du-muted) !important;
+  margin: 0 !important;
+}
+
+/* ─────────────────────────────────────────────
+   7. TESTIMONIALS
+   ───────────────────────────────────────────── */
+.dut3-sec {
+  padding: 100px 0;
+  background:
+    radial-gradient(900px 420px at 15% 20%, rgba(247,194,70,.08), transparent 60%),
+    radial-gradient(900px 420px at 85% 10%, rgba(24,114,72,.06), transparent 62%),
+    #fff;
+}
+.dut3-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.dut3-head { text-align: center; margin-bottom: 34px; }
+.dut3-title {
+  margin: 0 0 10px;
+  font-size: 36px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.35px !important;
+  color: var(--du-maroon) !important;
+}
+.dut3-sub {
+  margin: 0 auto;
+  max-width: 820px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(0,0,0,.64);
+}
+.dut3-slider {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 2px 16px;
+}
+.dut3-slider::-webkit-scrollbar { height: 6px; }
+.dut3-slider::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.12);
+  border-radius: 999px;
+}
+.dut3-card {
+  scroll-snap-align: start;
+  flex: 0 0 360px;
+  border-radius: 26px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(0,0,0,.07);
+  padding: 28px 24px;
+  position: relative;
+  transition: transform .22s, box-shadow .22s;
+}
+.dut3-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 68px rgba(0,0,0,.11);
+}
+.dut3-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--du-maroon), var(--du-gold), var(--du-green));
+  border-radius: 26px 26px 0 0;
+}
+.dut3-qm {
+  position: absolute;
+  top: 12px; right: 18px;
+  font-size: 52px;
+  font-weight: 900;
+  color: rgba(156,26,51,.10);
+  line-height: 1;
+}
+.dut3-quote {
+  margin: 16px 0 24px;
+  font-size: 15.5px !important;
+  line-height: 1.9 !important;
+  color: rgba(0,0,0,.72) !important;
+}
+.dut3-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,.08);
+  padding-top: 12px;
+}
+.dut3-name { font-size: 14px; font-weight: 750; color: rgba(0,0,0,.82); }
+.dut3-rating { font-size: 13px; font-weight: 700; color: var(--du-gold); }
+
+/* ─────────────────────────────────────────────
+   8. CTA
+   ───────────────────────────────────────────── */
+.ducta-sec {
+  padding: 90px 0;
+  background: #fff;
+}
+.ducta-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.ducta-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(700px 380px at 10% 20%, rgba(247,194,70,.12), transparent 60%),
+    radial-gradient(700px 380px at 90% 30%, rgba(24,114,72,.10), transparent 60%),
+    rgba(255,255,255,.92);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 28px 80px rgba(0,0,0,.08);
+  padding: 60px;
+}
+.ducta-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--du-maroon), var(--du-gold), var(--du-green));
+}
+.ducta-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 40px;
+  align-items: center;
+}
+.ducta-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--du-green);
+  margin-bottom: 14px;
+}
+.ducta-title {
+  margin: 0 0 16px;
+  font-size: 34px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: var(--du-ink) !important;
+}
+.ducta-sub {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--du-muted);
+}
+.ducta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--du-maroon);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid var(--du-maroon);
+  transition: all .25s;
+  box-shadow: 0 16px 36px rgba(156,26,51,.18);
+  white-space: nowrap;
+}
+.ducta-btn:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  color: var(--du-maroon) !important;
+  box-shadow: 0 24px 56px rgba(156,26,51,.14);
+}
+
+/* ─────────────────────────────────────────────
+   9. RESPONSIVE — tablet ≤ 1024px
+   ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .du-card-grid,
+  .duwn-grid { grid-template-columns: 1fr 1fr; }
+  .dupf-grid,
+  .duw6-grid,
+  .ducta-grid { grid-template-columns: 1fr; }
+}
+
+/* ─────────────────────────────────────────────
+   10. RESPONSIVE — mobile ≤ 767px
+   ───────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .du-hero {
+    min-height: 78vh;
+    min-height: max(520px, 78vh);
+  }
+  .du-hero-slide {
+    min-height: 78vh;
+    min-height: max(520px, 78vh);
+    padding: 60px 6% 76px;
+    align-items: flex-end;
+  }
+  .du-hero-slide--fade-left::before {
+    background: linear-gradient(
+      180deg,
+      rgba(255,255,255,.10)  0%,
+      rgba(255,255,255,.55) 35%,
+      rgba(255,255,255,.92) 70%,
+      rgba(255,255,255,1)  100%
+    );
+  }
+  .du-hero-slide--fade-left .du-hero-media img,
+  .du-hero-slide--fade-bottom .du-hero-media img {
+    object-position: center top;
+  }
+  .du-hero h1 { font-size: 30px; }
+  .du-hero p  { font-size: 15.5px; }
+  .du-hero-arrow { width: 36px; height: 36px; }
+  .du-hero-arrow svg { width: 15px; height: 15px; }
+  .du-hero-dots { bottom: 16px; }
+
+  .du-offerings { padding: 70px 5%; }
+  .du-offerings h2 { font-size: 28px !important; margin-bottom: 32px !important; }
+  .du-card-grid { grid-template-columns: 1fr; }
+  .du-card h3 { font-size: 19px !important; }
+  .du-card p  { font-size: 15px !important; }
+
+  .duwn-sec { padding: 60px 0; }
+  .duwn-title { font-size: 26px !important; }
+  .duwn-sub   { font-size: 15px !important; }
+  .duwn-grid  { grid-template-columns: 1fr; gap: 14px; }
+  .duwn-card  { min-height: auto; }
+  .duwn-card h4 { white-space: normal; }
+
+  .dupf-sec { padding: 70px 0; }
+  .dupf-title { font-size: 26px !important; }
+  .dupf-name { white-space: normal !important; font-size: 17px !important; }
+
+  .duw6-sec { padding: 56px 0; }
+  .duw6-title { font-size: 24px !important; }
+  .duw6-sub   { font-size: 14px !important; }
+  .duw6-grid  { gap: 14px; }
+  .duw6-card  { padding: 16px 14px; }
+  .duw6-card h3 { font-size: 15px !important; }
+  .duw6-card p  { font-size: 13.5px !important; }
+
+  .dut3-sec { padding: 70px 0; }
+  .dut3-title { font-size: 26px !important; }
+  .dut3-card  { flex-basis: 86vw; }
+
+  .ducta-card  { padding: 36px 22px; }
+  .ducta-title { font-size: 24px !important; }
+  .ducta-sub   { font-size: 15px; }
+  .ducta-btn   { width: 100%; justify-content: center; }
+}
+</style>
+
+<!-- ══════════════════════════════════════════
+     ROOT WRAPPER
+     ══════════════════════════════════════════ -->
+<div class="du-home">
+
+  <!-- ─────────────────────────────────────────────
+     1. HERO SLIDER — 3 SLIDES
+     ───────────────────────────────────────────── -->
+<div class="du-fw">
+
+  <section
+    class="du-hero"
+    id="du-hero-slider"
+    aria-roledescription="carousel"
+    aria-label="Devas Unlimited highlights"
+  >
+
+    <!-- ═══════════════════════════════════════
+         SLIDE 1 — BRAND HERO
+         ═══════════════════════════════════════ -->
+    <div
+      class="du-hero-slide du-hero-slide--fade-left is-active"
+      data-slide="0"
+      aria-hidden="false"
+    >
+
+      <div class="du-hero-media">
+        <img
+          src="/wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp"
+          srcset="
+            /wp-content/uploads/2026/03/ChatGPT-Image-herobanner-1.webp 800w,
+            /wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp 1600w
+          "
+          sizes="100vw"
+          alt="Peaceful spiritual landscape representing retreats and self discovery at Devas Unlimited"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </div>
+
+      <div class="du-hero-content">
+        <h1>
+          Spiritual Retreats,<br>
+          <span>Self Discovery</span> programs
+        </h1>
+
+        <p>
+          Guided by the wisdom of Devas and Ascended Masters —
+          everything you need to turn inward.
+        </p>
+
+        <a href="#du-offerings" class="du-btn">
+          Explore Our Offerings →
+        </a>
+      </div>
+
+    </div>
+
+
+    
+
+
+    <!-- ═══════════════════════════════════════
+         SLIDE 3 — VIETNAM RETREAT
+         ═══════════════════════════════════════ -->
+    <div
+      class="du-hero-slide du-hero-slide--fade-bottom"
+      data-slide="2"
+      aria-hidden="true"
+    >
+
+      <div class="du-hero-media">
+        <img
+          src="/wp-content/uploads/2026/10/Vietnam-Retreat_-Karst-Bay-Travel-Journal.png"
+          alt="Vietnam Retreat"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+
+      <div class="du-hero-content">
+
+        <div class="du-hero-eyebrow">
+          <span
+            class="du-hero-eyebrow-dot"
+            aria-hidden="true"
+          ></span>
+
+          Vietnam Retreat — 11th–16th Jan 2027
+        </div>
+
+        <p>
+          Experience the beauty of Vietnam through a soulful journey
+          of self-discovery, serenity, and spiritual connection.
+          More details coming soon!
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ═══════════════════════════════════════
+         SLIDER ARROWS
+         ═══════════════════════════════════════ -->
+
+    <button
+      type="button"
+      class="du-hero-arrow du-hero-arrow--prev"
+      aria-label="Previous slide"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+
+    <button
+      type="button"
+      class="du-hero-arrow du-hero-arrow--next"
+      aria-label="Next slide"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+
+
+    <!-- ═══════════════════════════════════════
+         SLIDER DOTS — NOW 3 DOTS
+         ═══════════════════════════════════════ -->
+
+    <div
+      class="du-hero-dots"
+      role="tablist"
+      aria-label="Slide navigation"
+    >
+
+      <button
+        type="button"
+        class="du-hero-dot is-active"
+        data-goto="0"
+        aria-label="Show slide 1"
+        aria-selected="true"
+      ></button>
+
+      <button
+        type="button"
+        class="du-hero-dot"
+        data-goto="1"
+        aria-label="Show slide 2"
+        aria-selected="false"
+      ></button>
+
+      <button
+        type="button"
+        class="du-hero-dot"
+        data-goto="2"
+        aria-label="Show slide 3"
+        aria-selected="false"
+      ></button>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SACRED BUNDLES SECTION v2
+     ══════════════════════════════════════════ -->
+<style>
+/* ── Tokens — site palette ── */
+.dusb2-root {
+  --s-maroon: #9C1A33;
+  --s-gold:   #F7C246;
+  --s-green:  #187248;
+  --s-ink:    #14141a;
+  --s-muted:  rgba(20,20,26,0.62);
+  --s-line:   rgba(156,26,51,0.13);
+  --s-bg:     #fdf8f2;
+  --s-card:   #ffffff;
+  --s-r:      22px;
+  --s-font:   "Poppins","Inter",system-ui,sans-serif;
+}
+
+.dusb2-fw {
+  position: relative;
+  left: 50%; right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+}
+
+.dusb2-root * {
+  box-sizing: border-box;
+  font-family: var(--s-font) !important;
+}
+.dusb2-root a { text-decoration: none !important; }
+
+.dusb2-root {
+  background: var(--s-bg);
+  padding: 96px 0 104px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dusb2-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 500px at 0% 0%,   rgba(247,194,70,0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 700px 450px at 100% 100%, rgba(156,26,51,0.07) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dusb2-root::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--s-gold) 30%, var(--s-maroon) 60%, transparent 100%);
+  z-index: 1;
+}
+
+.dusb2-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.dusb2-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.dusb2-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(247,194,70,0.14);
+  border: 1px solid rgba(247,194,70,0.35);
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #8a6800 !important;
+  margin-bottom: 18px;
+}
+.dusb2-kicker-gem {
+  width: 7px; height: 7px;
+  background: var(--s-gold);
+  clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+  flex-shrink: 0;
+  animation: dusb2-pulse 2.6s ease-in-out infinite;
+}
+@keyframes dusb2-pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.45; transform:scale(0.65); }
+}
+
+.dusb2-title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 54px !important;
+  font-weight: 300 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.4px !important;
+  color: var(--s-maroon) !important;
+  margin: 0 0 8px !important;
+}
+.dusb2-title em {
+  font-style: italic;
+  color: var(--s-green) !important;
+}
+
+.dusb2-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 22px;
+  width: fit-content;
+}
+.dusb2-rule-line {
+  width: 64px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--s-gold), transparent);
+}
+.dusb2-rule-diamond {
+  width: 7px; height: 7px;
+  background: var(--s-gold);
+  clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+}
+
+.dusb2-subtitle {
+  font-size: 16.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.85 !important;
+  color: var(--s-muted) !important;
+  max-width: 600px;
+  margin: 0 auto !important;
+}
+
+.dusb2-badge-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 52px;
+}
+.dusb2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px 10px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(156,26,51,0.18);
+  box-shadow: 0 4px 18px rgba(156,26,51,0.08);
+}
+.dusb2-badge-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--s-maroon);
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.dusb2-badge-text {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--s-ink) !important;
+  line-height: 1.45 !important;
+}
+.dusb2-badge-text strong {
+  font-weight: 600 !important;
+  color: var(--s-maroon) !important;
+}
+
+.dusb2-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.dusb2-card {
+  background: var(--s-card);
+  border-radius: var(--s-r);
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.07);
+  padding: 36px 32px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s, box-shadow 0.28s;
+  will-change: transform;
+}
+.dusb2-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 64px rgba(0,0,0,0.11);
+}
+
+.dusb2-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.dusb2-card:nth-child(1)::before {
+  background: linear-gradient(90deg, var(--s-green), var(--s-gold));
+}
+.dusb2-card:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--s-maroon), var(--s-gold));
+}
+
+.dusb2-card:nth-child(1)::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24,114,72,0.06), transparent 70%);
+  pointer-events: none;
+}
+.dusb2-card:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247,194,70,0.09), transparent 70%);
+  pointer-events: none;
+}
+
+.dusb2-icon {
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+.dusb2-card:nth-child(1) .dusb2-icon {
+  background: rgba(24,114,72,0.10);
+  border: 1px solid rgba(24,114,72,0.18);
+}
+.dusb2-card:nth-child(2) .dusb2-icon {
+  background: rgba(156,26,51,0.08);
+  border: 1px solid rgba(156,26,51,0.16);
+}
+.dusb2-icon svg {
+  width: 24px; height: 24px;
+}
+
+.dusb2-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 26px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: var(--s-ink) !important;
+  margin: 0 0 12px !important;
+}
+
+.dusb2-card-desc {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.8 !important;
+  color: var(--s-muted) !important;
+  margin: 0 0 20px !important;
+}
+
+.dusb2-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.3px;
+}
+.dusb2-card:nth-child(1) .dusb2-tag {
+  background: rgba(24,114,72,0.08);
+  border: 1px solid rgba(24,114,72,0.22);
+  color: var(--s-green) !important;
+}
+.dusb2-card:nth-child(2) .dusb2-tag {
+  background: rgba(247,194,70,0.12);
+  border: 1px solid rgba(247,194,70,0.32);
+  color: #8a6800 !important;
+}
+.dusb2-tag::before {
+  content: "✦";
+  font-size: 9px;
+}
+
+.dusb2-partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.dusb2-partner-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dusb2-partner-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dusb2-partner-dot.m { background: var(--s-maroon); box-shadow: 0 0 8px rgba(156,26,51,0.4); }
+.dusb2-partner-dot.g { background: var(--s-green);  box-shadow: 0 0 8px rgba(24,114,72,0.4); }
+
+.dusb2-partner-name {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  color: var(--s-ink) !important;
+}
+.dusb2-partner-x {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 24px !important;
+  font-weight: 300 !important;
+  color: var(--s-gold) !important;
+  line-height: 1;
+}
+
+.dusb2-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.dusb2-cta-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 15px 36px !important;
+  border-radius: 14px !important;
+  background: var(--s-maroon) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  border: 2px solid var(--s-maroon) !important;
+  box-shadow: 0 12px 32px rgba(156,26,51,0.22) !important;
+  transition: background 0.22s, color 0.22s, transform 0.22s, box-shadow 0.22s !important;
+  position: relative;
+  overflow: hidden;
+}
+.dusb2-cta-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.45s ease;
+}
+.dusb2-cta-btn:hover::before { transform: translateX(100%); }
+.dusb2-cta-btn:hover {
+  background: transparent !important;
+  color: var(--s-maroon) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 20px 44px rgba(156,26,51,0.16) !important;
+}
+.dusb2-cta-btn svg {
+  width: 18px; height: 18px;
+  transition: transform 0.22s;
+  flex-shrink: 0;
+}
+.dusb2-cta-btn:hover svg { transform: translateX(4px); }
+
+.dusb2-cta-note {
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: rgba(20,20,26,0.38) !important;
+  margin: 0 !important;
+}
+
+.dusb2-bottom-rule {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(156,26,51,0.15), transparent);
+}
+
+@media (max-width: 900px) {
+  .dusb2-title { font-size: 42px !important; }
+}
+
+@media (max-width: 767px) {
+  .dusb2-root    { padding: 68px 0 76px; }
+  .dusb2-title   { font-size: 32px !important; }
+  .dusb2-subtitle{ font-size: 15px !important; }
+  .dusb2-cards   { grid-template-columns: 1fr; gap: 16px; }
+  .dusb2-card    { padding: 28px 22px 26px; }
+  .dusb2-card-title { font-size: 22px !important; }
+  .dusb2-badge   { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .dusb2-cta-btn { width: 100%; justify-content: center !important; }
+  .dusb2-wrap    { padding: 0 18px; }
+  .dusb2-partner { gap: 14px; }
+}
+</style>
+
+<div class="dusb2-fw">
+<section class="dusb2-root" id="sacred-bundles" aria-labelledby="dusb2-heading">
+  <div class="dusb2-bottom-rule"></div>
+  <div class="dusb2-wrap">
+
+    <header class="dusb2-header">
+      <div class="dusb2-kicker">
+        <span class="dusb2-kicker-gem" aria-hidden="true"></span>
+        Devas Unlimited &times; LoveRocks
+      </div>
+      <h2 class="dusb2-title" id="dusb2-heading">
+        The <em>Sacred Pairing</em> Collection
+      </h2>
+      <div class="dusb2-rule" aria-hidden="true">
+        <span class="dusb2-rule-line"></span>
+        <span class="dusb2-rule-diamond"></span>
+        <span class="dusb2-rule-line"></span>
+      </div>
+      <p class="dusb2-subtitle">
+        A sacred blend of insight and energy — where each session is supported by a crystal to help you carry the shift into everyday life.
+      </p>
+    </header>
+
+    <div class="dusb2-badge-row">
+      <div class="dusb2-badge" role="note">
+        <span class="dusb2-badge-pill">✦ Exclusive Offer</span>
+        <p class="dusb2-badge-text">
+          Purchase any digital session recording &amp; receive <strong>₹100 off</strong> your paired crystal product on LoveRocks
+        </p>
+      </div>
+    </div>
+
+    <div class="dusb2-cards">
+
+      <div class="dusb2-card">
+        <div class="dusb2-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#187248" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12l4 6-10 13L2 9Z"/>
+            <path d="M11 3 8 9l4 13 4-13-3-6"/>
+            <path d="M2 9h20"/>
+          </svg>
+        </div>
+        <h3 class="dusb2-card-title">Soulfully Matched Crystal Companions</h3>
+        <p class="dusb2-card-desc">Every bundle pairs your healing session with a crystal hand-selected to resonate with that energy work — sourced and curated by LoveRocks with pure intention, so your practice continues long after the session ends.</p>
+        <span class="dusb2-tag">loverocks.in</span>
+      </div>
+
+      <div class="dusb2-card">
+        <div class="dusb2-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9C1A33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c-2-2.5-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.5 6-4Z"/>
+            <path d="M12 12c2 2.5 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.5-6 4Z"/>
+          </svg>
+        </div>
+        <h3 class="dusb2-card-title">Beyond the Session. Into Your Life</h3>
+        <p class="dusb2-card-desc">What you experience in a session is powerful, but what happens after matters even more.
+
+Your crystal becomes a gentle companion, helping you hold the awareness, clarity, and energy you receive… even in the middle of daily life.
+
+A pairing designed not just to heal —
+but to stay.</p>
+        <span class="dusb2-tag">Devas Unlimited + Love Rocks</span>
+      </div>
+
+    </div>
+
+    <div class="dusb2-partner" aria-label="A collaboration between Devas Unlimited and LoveRocks">
+      <div class="dusb2-partner-item">
+        <span class="dusb2-partner-dot m" aria-hidden="true"></span>
+        <span class="dusb2-partner-name">Devas Unlimited</span>
+      </div>
+      <span class="dusb2-partner-x" aria-hidden="true">&times;</span>
+      <div class="dusb2-partner-item">
+        <span class="dusb2-partner-dot g" aria-hidden="true"></span>
+        <span class="dusb2-partner-name">LoveRocks</span>
+      </div>
+    </div>
+
+    <div class="dusb2-cta-wrap">
+      <a
+        href="/shop_us/?tab=sacred-bundles"
+        class="dusb2-cta-btn"
+        aria-label="Explore the Sacred Pairing Collection"
+      >
+        Explore the Collection
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <p class="dusb2-cta-note">All bundles &amp; details available on the collection page</p>
+    </div>
+
+  </div>
+</section>
+</div>
+<!-- ══ END SACRED BUNDLES SECTION v2 ══ -->
+
+  <!-- ── 2. OFFERINGS ── -->
+  <div class="du-fw">
+    <section class="du-offerings" id="du-offerings">
+      <h2>Our Offerings</h2>
+      <div class="du-card-grid">
+
+        <div class="du-card">
+          <img
+            src="/wp-content/uploads/2026/10/Golden-Hour-Lakeside-Meditation.png"
+            alt="Spiritual Retreats"
+            width="800" height="220"
+            loading="lazy" decoding="async">
+          <div class="du-card-body">
+            <h3>Spiritual Retreats</h3>
+            <p>Sacred spaces for deep reflection and inner reconnection.</p>
+          </div>
+        </div>
+
+        <div class="du-card">
+          <img
+            src="/wp-content/uploads/2026/10/Golden-Hour-Boho-Meditation-Retreat.png"
+            alt="Self Discovery Programs"
+            width="800" height="220"
+            loading="lazy" decoding="async">
+          <div class="du-card-body">
+            <h3>Self Discovery Programs</h3>
+            <p>Personalized spiritual support to help you find clarity and direction.</p>
+          </div>
+        </div>
+
+        <div class="du-card">
+          <img
+            src="/wp-content/uploads/2026/10/Sunlit-Ganesha-Crystal-Altar.png"
+            alt="Sacred Crystal Offerings"
+            width="800" height="220"
+            loading="lazy" decoding="async">
+          <div class="du-card-body">
+            <h3>Sacred Crystal Offerings</h3>
+            <p>Crystals selected with pure intention to nurture your spiritual growth.</p>
+          </div>
+        </div>
+
+      </div>
+      <a href="/services/" class="du-btn">Explore All Offerings →</a>
+    </section>
+  </div>
+
+  <!-- ── 3. WHAT'S NEW ── -->
+  <div class="du-fw">
+    <section class="duwn-sec">
+      <div class="duwn-wrap">
+        <div class="duwn-head">
+          <div class="duwn-kicker"><span class="duwn-dot"></span> Fresh updates from Devas Unlimited</div>
+          <h2 class="duwn-title">What's New</h2>
+          <p class="duwn-sub">Discover what's unfolding next at Devas Unlimited</p>
+        </div>
+        <div class="duwn-grid">
+
+          <a class="duwn-card" href="/whats-new/?tab=retreats">
+            <div class="duwn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <h4>New retreats announced</h4>
+            <p>Fresh dates, sacred destinations, and new retreat themes.</p>
+          </a>
+
+          <a class="duwn-card" href="/whats-new/?tab=crystals">
+            <div class="duwn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <h4>New crystal collections</h4>
+            <p>Curated stones with intention — selected for spiritual support.</p>
+          </a>
+
+          <a class="duwn-card" href="/whats-new/?tab=announcements">
+            <div class="duwn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <h4>Announcements</h4>
+            <p>Important updates — stay informed with us.</p>
+          </a>
+
+          <a class="duwn-card" href="/whats-new/?tab=events">
+            <div class="duwn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="M13 5l7 7-7 7"/>
+              </svg>
+            </div>
+            <h4>Special promotions &amp; events</h4>
+            <p>Limited-time offers, bonus sessions, and seasonal announcements.</p>
+          </a>
+
+        </div>
+        <div class="duwn-cta">
+          <a class="du-btn" href="/whats-new/">See What's New →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── 4. MEET THE FOUNDERS ── -->
+  <div class="du-fw">
+    <section class="dupf-sec">
+      <div class="dupf-wrap">
+        <div class="dupf-head">
+          <h2 class="dupf-title">Meet the Founders</h2>
+          <p class="dupf-sub">A sincere journey of devotion, inner balance, and guidance — behind Devas Unlimited.</p>
+        </div>
+        <div class="dupf-grid">
+
+          <article class="dupf-card" data-founder>
+            <div class="dupf-media">
+              <img
+                src="/wp-content/uploads/2026/03/1.webp"
+                alt="Shivani Sinha Sola"
+                width="600" height="400"
+                loading="lazy" decoding="async">
+            </div>
+            <div class="dupf-summary">
+              <div>
+                <h3 class="dupf-name">Shivani Sinha Sola</h3>
+                <div class="dupf-role">Co-Founder</div>
+              </div>
+              <button class="dupf-toggle" type="button" aria-expanded="false" aria-label="Know more about Shivani Sinha Sola">
+                Know more
+                <span class="dupf-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="dupf-details" aria-hidden="true">
+              <div class="dupf-details-inner">
+                <p class="dupf-bio">Shivani Sinha Sola is the Founding Partner at Devas Unlimited. She is a spiritual counsellor who works with the Devic/Angelic, Elemental, and Ascended Master realms. Devas Unlimited was started in 2008 under the guidance of Shivani's Guru when Shivani and her family moved to Bangalore from the USA. Shivani's inner balance and centeredness is what reflects in her interactions with clients and gives them a feeling of upliftment.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="dupf-card" data-founder>
+            <div class="dupf-media">
+              <img
+                src="/wp-content/uploads/2026/03/2.webp"
+                alt="Shaguna Sinha"
+                width="600" height="400"
+                loading="lazy" decoding="async">
+            </div>
+            <div class="dupf-summary">
+              <div>
+                <h3 class="dupf-name">Shaguna Sinha</h3>
+                <div class="dupf-role">Co-Founder</div>
+              </div>
+              <button class="dupf-toggle" type="button" aria-expanded="false" aria-label="Know more about Shaguna Sinha">
+                Know more
+                <span class="dupf-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="dupf-details" aria-hidden="true">
+              <div class="dupf-details-inner">
+                <p class="dupf-bio">Shaguna is the Managing Partner at Devas Unlimited. Like her sister Shivani, she has had strong intuitive capabilities since a young age. She joined Devas Unlimited in 2011 to help more and more people connect with the Devic realm. Shaguna's life was transformed through the Devas, and she excels in helping others to receive Devic guidance for themselves. When clients are with Shaguna, they are often overwhelmed by the pure unconditional love that naturally radiates from her.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── 5. WHY DEVAS UNLIMITED ── -->
+  <div class="du-fw">
+    <section class="duw6-sec">
+      <div class="duw6-wrap">
+        <div class="duw6-head">
+          <h2 class="duw6-title">Why Devas Unlimited</h2>
+          <p class="duw6-sub">A sincere space for inner work — built on integrity, pure intention, and guidance that supports real transformation.</p>
+        </div>
+        <div class="duw6-grid">
+
+          <div class="duw6-card">
+            <div class="duw6-label"><span class="duw6-dot"></span> Sacred Foundation</div>
+            <h3>Authentic Guidance</h3>
+            <p>Rooted in lived spiritual practice and discernment — guidance that feels grounded, clear, and truly trustworthy.</p>
+          </div>
+
+          <div class="duw6-card">
+            <div class="duw6-label"><span class="duw6-dot"></span> Sacred Foundation</div>
+            <h3>Sacred Intentions</h3>
+            <p>Every retreat, program, and offering is created with pure intention — so your journey stays protected and purposeful.</p>
+          </div>
+
+          <div class="duw6-card">
+            <div class="duw6-label"><span class="duw6-dot"></span> Sacred Foundation</div>
+            <h3>True Transformation</h3>
+            <p>Not surface motivation — but real inner shifts through reflection, guidance, and steady spiritual practice.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── 6. TESTIMONIALS ── -->
+  <div class="du-fw">
+    <section class="dut3-sec">
+      <div class="dut3-wrap">
+        <div class="dut3-head">
+          <h2 class="dut3-title">What Our Clients Are Saying</h2>
+          <p class="dut3-sub">Words from people who've walked this path with Devas Unlimited — sincere, grounded, and lived.</p>
+        </div>
+        <div class="dut3-slider">
+
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Sairam, thank you sister Charu, sister Shivani,  Dr Sola for the session today on recognizing our ego traps and how to work on it.  Almost everything shared deeply resonated 🙏🙏</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Subha Nistala</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+          
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Thanks everyone for soul fulfilling satsang.we r carrying back memories n learning  for lifetime.we shall meet again soon for repeat retreat.with full of gratitude🙏</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Ramya Simha and Sindhu</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+          
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Seeing all the revered mountain shrines with renewed energy and the beauty and grandeur of Ganga Mayya in her varied forms.
+Absolutely recharged and definitely because of the spiritual energy from Bhagirathi Upasana. Jai Sai Ram🙌🏼</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Sreelatha Kumar</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+          
+          
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Thank you again everyone for the wonderful retreat and the beautiful moments we spent together 🤗💕</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Mira Sauca</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+          
+          
+          
+          
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Manifesting with the Mahavidyas was a divine experience. It took me into a deep state of peace, calm, and silence. I could feel powerful energy during each day of the Sadhana.</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Subha Nistala</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Sai Ram DU team — a very special thank you from the heart for such a wonderful session. Words cannot express the experience. Immense gratitude to all of you.</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Bhooma Krishnan</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">Thank you all for an absolutely joyful and transformative retreat, where love and wisdom intertwined to create unforgettable memories. Lots of love and gratitude to each one of you.</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Avinash Mishra</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+
+          <article class="dut3-card">
+            <div class="dut3-qm">"</div>
+            <p class="dut3-quote">I greatly appreciate the DU for making the crystal devas reachable to the clients and giving constant guidance on how to use these crystals so that it helps to faster the spiritual process.</p>
+            <div class="dut3-foot">
+              <div class="dut3-name">Hema Mullaguru</div>
+              <div class="dut3-rating">★★★★★ 5.0</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── 7. CTA ── -->
+  <div class="du-fw">
+    <section class="ducta-sec">
+      <div class="ducta-wrap">
+        <div class="ducta-card">
+          <div class="ducta-grid">
+            <div>
+              <div class="ducta-kicker">Begin here</div>
+              <h2 class="ducta-title">New to Devas Unlimited? Begin Your Self Discovery Journey</h2>
+              <p class="ducta-sub">Explore retreats, guided programs, and sacred offerings designed to support your journey inward — with clarity, care, and integrity.</p>
+            </div>
+            <div style="display:flex;justify-content:flex-end;align-items:center;">
+              <a class="ducta-btn" href="/services/">Explore Our Offerings →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div><!-- /.du-home -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var cards = Array.from(document.querySelectorAll('[data-founder]'));
+
+  function closeCard(card) {
+    card.classList.remove('is-open');
+    var btn = card.querySelector('.dupf-toggle');
+    var det = card.querySelector('.dupf-details');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (det) det.setAttribute('aria-hidden', 'true');
+  }
+
+  function openCard(card) {
+    cards.forEach(function(c) { if (c !== card) closeCard(c); });
+    card.classList.add('is-open');
+    var btn = card.querySelector('.dupf-toggle');
+    var det = card.querySelector('.dupf-details');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (det) det.setAttribute('aria-hidden', 'false');
+  }
+
+  cards.forEach(function(card) {
+    var btn = card.querySelector('.dupf-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      card.classList.contains('is-open') ? closeCard(card) : openCard(card);
+    });
+  });
+
+  /* ── Hero slider ── */
+  var hero = document.getElementById('du-hero-slider');
+  if (hero) {
+    var slides = Array.from(hero.querySelectorAll('.du-hero-slide'));
+    var dots   = Array.from(hero.querySelectorAll('.du-hero-dot'));
+    var prevBtn = hero.querySelector('.du-hero-arrow--prev');
+    var nextBtn = hero.querySelector('.du-hero-arrow--next');
+    var current = 0;
+    var timer = null;
+    var AUTOPLAY_MS = 6000;
+
+    function goTo(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, si) {
+        var active = si === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dots.forEach(function (d, di) {
+        var active = di === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startAutoplay() {
+      stopAutoplay();
+      timer = setInterval(next, AUTOPLAY_MS);
+    }
+    function stopAutoplay() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', function () { next(); startAutoplay(); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { prev(); startAutoplay(); });
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () {
+        goTo(parseInt(d.getAttribute('data-goto'), 10) || 0);
+        startAutoplay();
+      });
+    });
+
+    hero.addEventListener('mouseenter', stopAutoplay);
+    hero.addEventListener('mouseleave', startAutoplay);
+
+    /* basic touch swipe for mobile */
+    var touchStartX = null;
+    hero.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+      stopAutoplay();
+    }, { passive: true });
+    hero.addEventListener('touchend', function (e) {
+      if (touchStartX === null) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+      touchStartX = null;
+      startAutoplay();
+    }, { passive: true });
+
+    startAutoplay();
+  }
+});
+</script></div></div></section></div>

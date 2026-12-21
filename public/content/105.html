@@ -1,0 +1,624 @@
+<style>.el-d80a7bd{padding: 0 0 0 0}.el-84c16e5{width: 100%}</style><div class="el-root"><section class="el-section el-d80a7bd"><div class="el-sec-inner"><div class="el-column el-84c16e5"><div class="el-col-inner"><div class="el-widget el-w-html el-254747f "><!-- ============================================================
+     DEVAS UNLIMITED — CONTACT PAGE (UPDATED)
+     Paste this entire block into an Elementor HTML widget.
+     ============================================================ -->
+
+<!-- Load clean Google Fonts — overrides any theme font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ── Reset & Base ───────────────────────────── */
+.dv-wrap, .dv-wrap * { box-sizing: border-box; margin: 0; padding: 0; }
+.dv-wrap {
+  font-family: 'Jost', 'Trebuchet MS', Arial, sans-serif !important;
+  background: #FDFAF5;
+  color: #2C2416;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── FORCE override any theme heading fonts ─── */
+.dv-wrap h1,
+.dv-wrap h2,
+.dv-wrap h3,
+.dv-wrap h4,
+.dv-wrap .dv-h1,
+.dv-wrap .dv-h2,
+.dv-wrap .dv-h3 {
+  font-family: 'Cormorant Garamond', 'Georgia', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+/* ── Typography ─────────────────────────────── */
+.dv-tag {
+  display: inline-block;
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #A07840;
+  font-weight: 400;
+}
+.dv-h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 44px;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  color: #1E1810;
+  line-height: 1.2;
+  margin: 16px 0 18px;
+}
+.dv-h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 30px;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  color: #1E1810;
+  line-height: 1.3;
+  margin: 16px 0 14px;
+}
+.dv-h3 {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 12px;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  color: #1E1810;
+  margin-bottom: 5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.dv-body {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #5A4E3C;
+}
+.dv-muted {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 13px;
+  color: #8A7A68;
+  line-height: 1.75;
+}
+.dv-gold-bar      { width: 44px; height: 1px; background: #C4A55A; margin: 12px auto 28px; }
+.dv-gold-bar-left { width: 36px; height: 1px; background: #C4A55A; margin: 10px 0 20px; }
+
+/* ── Buttons ────────────────────────────────── */
+.dv-btn-dark {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #2C2416;
+  color: #F5ECD8 !important;
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  text-decoration: none !important;
+  transition: background 0.25s;
+}
+.dv-btn-dark:hover { background: #3E3324; color: #F5ECD8 !important; }
+.dv-btn-outline {
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: #A07840 !important;
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border: 1px solid #C4A55A;
+  cursor: pointer;
+  border-radius: 2px;
+  text-decoration: none !important;
+  transition: background 0.25s;
+}
+.dv-btn-outline:hover { background: rgba(196,165,90,0.08); }
+.dv-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 34px;
+  background: #25D366;
+  color: #fff !important;
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  text-decoration: none !important;
+  transition: background 0.25s;
+}
+.dv-btn-wa:hover { background: #1ebe5a; }
+
+/* ── ① HERO ─────────────────────────────────── */
+.dv-hero {
+  padding: 76px 60px 68px;
+  text-align: center;
+  background: #FDFAF5;
+  border-bottom: 1px solid #EAE0CE;
+  position: relative;
+  overflow: hidden;
+}
+.dv-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,165,90,0.12);
+  pointer-events: none;
+}
+.dv-hero::after {
+  content: '';
+  position: absolute;
+  top: 40px; right: -10px;
+  width: 210px; height: 210px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,165,90,0.07);
+  pointer-events: none;
+}
+.dv-hero-sub {
+  max-width: 540px;
+  margin: 0 auto;
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 16px;
+  color: #5A4E3C;
+  line-height: 1.9;
+}
+.dv-hero-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+/* ── ② HELP CARDS ───────────────────────────── */
+.dv-help {
+  padding: 64px 60px;
+  background: #FDFAF5;
+  text-align: center;
+}
+.dv-help-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+}
+.dv-help-card {
+  padding: 28px 22px;
+  border: 1px solid #EAE0CE;
+  border-radius: 3px;
+  background: #FFFDF9;
+  text-align: left;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.dv-help-card:hover { border-color: #C4A55A; transform: translateY(-2px); }
+.dv-help-icon { font-size: 18px; color: #C4A55A; margin-bottom: 14px; line-height: 1; }
+
+/* ── ③ 2-COLUMN CONTACT ─────────────────────── */
+.dv-contact {
+  padding: 64px 60px;
+  background: #F5ECD8;
+}
+.dv-contact-head { text-align: center; margin-bottom: 48px; }
+.dv-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 60px;
+  align-items: start;
+}
+.dv-info-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-bottom: 1px solid #E0D4BC;
+}
+.dv-info-row:last-of-type { border-bottom: none; }
+.dv-info-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid #C4A55A;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  color: #A07840;
+}
+.dv-info-label {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #A07840;
+  margin-bottom: 4px;
+}
+.dv-info-value {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 14px;
+  color: #2C2416;
+  line-height: 1.65;
+}
+.dv-info-value a {
+  color: #2C2416 !important;
+  text-decoration: none !important;
+}
+.dv-info-value a:hover { color: #A07840 !important; }
+.dv-eq-list { margin-top: 28px; }
+.dv-eq-item {
+  padding: 14px 18px;
+  border-left: 2px solid #C4A55A;
+  margin-bottom: 12px;
+  background: rgba(255,253,249,0.6);
+  border-radius: 0 2px 2px 0;
+}
+
+/* Map */
+.dv-map-wrap {
+  margin-top: 22px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #E0D4BC;
+}
+.dv-map-wrap iframe {
+  width: 100%;
+  height: 210px;
+  display: block;
+  border: none;
+  filter: sepia(15%) saturate(0.85);
+}
+
+/* Form box */
+.dv-form-box {
+  background: #FFFDF9;
+  border: 1px solid #EAE0CE;
+  border-radius: 3px;
+  padding: 38px;
+}
+
+/* ── ④ REASSURANCE ──────────────────────────── */
+.dv-reassure {
+  padding: 64px 60px;
+  background: #FDFAF5;
+  text-align: center;
+}
+.dv-reassure-box {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 44px 48px;
+  border: 1px solid #EAE0CE;
+  border-radius: 3px;
+  background: #FFFDF9;
+}
+.dv-quote-mark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 60px;
+  color: #C4A55A;
+  line-height: 0.85;
+  margin-bottom: 18px;
+  font-style: normal !important;
+}
+.dv-reassure-body {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 19px;
+  color: #3C3020;
+  line-height: 1.95;
+}
+
+/* ── ⑤ FAQ ──────────────────────────────────── */
+.dv-faq { padding: 64px 60px; background: #F5ECD8; }
+.dv-faq-inner { max-width: 660px; margin: 0 auto; }
+.dv-faq-head { text-align: center; margin-bottom: 44px; }
+.dv-faq-item { border-bottom: 1px solid #E0D4BC; }
+.dv-faq-q {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 14px;
+  font-weight: 400 !important;
+  color: #2C2416;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  gap: 16px;
+  user-select: none;
+  letter-spacing: 0.2px;
+  transition: color 0.2s;
+}
+.dv-faq-q:hover { color: #A07840; }
+.dv-faq-icon {
+  color: #A07840;
+  font-size: 22px;
+  font-weight: 300 !important;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+  line-height: 1;
+  font-family: 'Jost', Arial, sans-serif !important;
+}
+.dv-faq-a {
+  font-family: 'Jost', Arial, sans-serif !important;
+  font-size: 14px;
+  color: #5A4E3C;
+  line-height: 1.85;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s;
+  padding-bottom: 0;
+}
+.dv-faq-a.open { max-height: 220px; padding-bottom: 20px; }
+
+/* ── ⑥ WHATSAPP ─────────────────────────────── */
+.dv-wa {
+  padding: 60px;
+  background: #FFFDF9;
+  text-align: center;
+  border-top: 1px solid #EAE0CE;
+  border-bottom: 1px solid #EAE0CE;
+}
+.dv-wa-inner { max-width: 460px; margin: 0 auto; }
+
+/* ── ⑦ FOOTER NOTE ──────────────────────────── */
+.dv-footer-note {
+  padding: 48px 60px;
+  background: #2C2416;
+  text-align: center;
+}
+.dv-footer-note .dv-tag { color: #C4A55A; display: block; margin-bottom: 14px; }
+.dv-footer-note p {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 18px;
+  color: #E8DCC8;
+  font-style: italic !important;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 820px) {
+  .dv-contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .dv-help-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+@media (max-width: 600px) {
+  .dv-hero  { padding: 52px 28px 48px; }
+  .dv-h1   { font-size: 32px !important; }
+  .dv-h2   { font-size: 24px !important; }
+  .dv-help, .dv-contact, .dv-reassure, .dv-faq, .dv-wa { padding: 48px 28px; }
+  .dv-footer-note { padding: 40px 28px; }
+  .dv-help-grid { grid-template-columns: 1fr; }
+  .dv-hero-btns { flex-direction: column; align-items: center; }
+  .dv-reassure-box { padding: 28px 24px; }
+  .dv-form-box { padding: 26px 22px; }
+}
+</style>
+
+<div class="dv-wrap">
+
+  <!-- ① HERO ─────────────────────────────────── -->
+  <section class="dv-hero">
+    <span class="dv-tag">Get in Touch</span>
+    <h1 class="dv-h1">We'd Love to Hear From You</h1>
+    <div class="dv-gold-bar"></div>
+    <p class="dv-hero-sub">Whether you have a question, need guidance, or want help choosing the right session, we are here to support you.</p>
+    <div class="dv-hero-btns">
+      <a href="#dv-contact-form" class="dv-btn-dark">Send Us a Message</a>
+      <a href="/services" class="dv-btn-outline">Explore Our Services</a>
+    </div>
+  </section>
+
+  <!-- ② HELP CARDS ───────────────────────────── -->
+  <section class="dv-help">
+    <span class="dv-tag">How can we help you?</span>
+    <h2 class="dv-h2">Find the Right Support</h2>
+    <div class="dv-gold-bar"></div>
+    <div class="dv-help-grid">
+      <div class="dv-help-card">
+        <div class="dv-help-icon">✦</div>
+        <div class="dv-h3">Book a Session</div>
+        <p class="dv-muted">Get guidance on choosing the right offering for your journey.</p>
+      </div>
+      <div class="dv-help-card">
+        <div class="dv-help-icon">◇</div>
+        <div class="dv-h3">Retreat Enquiries</div>
+        <p class="dv-muted">Ask about upcoming retreats, schedules, and registration details.</p>
+      </div>
+      <div class="dv-help-card">
+        <div class="dv-help-icon">○</div>
+        <div class="dv-h3">Customer Support</div>
+        <p class="dv-muted">Need help with an order, recording, or access issue?</p>
+      </div>
+      <div class="dv-help-card">
+        <div class="dv-help-icon">◈</div>
+        <div class="dv-h3">Collaborations</div>
+        <p class="dv-muted">Reach out for partnerships, events, or brand collaborations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 2-COLUMN CONTACT ─────────────────────── -->
+  <section class="dv-contact" id="dv-contact-form">
+    <div class="dv-contact-head">
+      <span class="dv-tag">Connect With Us</span>
+      <h2 class="dv-h2">Reach Out to Our Team</h2>
+      <div class="dv-gold-bar"></div>
+    </div>
+    <div class="dv-contact-grid">
+
+      <!-- LEFT: contact info + address + map -->
+      <div>
+        <p class="dv-body" style="margin-bottom:28px; font-size:14px;">For enquiries related to sessions, retreats, recordings, events, collaborations, or support — fill out the form and we'll get back to you as soon as possible.</p>
+
+        <div class="dv-info-row">
+          <div class="dv-info-icon">✉</div>
+          <div>
+            <div class="dv-info-label">Email</div>
+            <div class="dv-info-value">
+              <a href="mailto:services@devasunlimited.com">services@devasunlimited.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dv-info-row">
+          <div class="dv-info-icon">✆</div>
+          <div>
+            <div class="dv-info-label">Phone / WhatsApp</div>
+            <div class="dv-info-value">
+              <a href="tel:+918147584766">+91 81475 84766</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dv-info-row">
+          <div class="dv-info-icon">◷</div>
+          <div>
+            <div class="dv-info-label">Response Time</div>
+            <div class="dv-info-value">We usually respond within 24–48 hours.</div>
+          </div>
+        </div>
+
+        <div class="dv-info-row">
+          <div class="dv-info-icon">⊙</div>
+          <div>
+            <div class="dv-info-label">Address</div>
+            <div class="dv-info-value">
+              Villa 5, Parkway Tivoli<br>
+              Whitefield – Hoskote Rd<br>
+              Seegehalli, Krishnarajapura<br>
+              Bengaluru, Karnataka 560067
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Map — Parkway Tivoli, Bengaluru -->
+        <div class="dv-map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.603!2d77.7601!3d13.0008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae119fbeb08095%3A0x9f9e7f0b6a9d5a2!2sParkway+Tivoli%2C+Seegehalli%2C+Krishnarajapura%2C+Bengaluru%2C+Karnataka+560067!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Devas Unlimited — Parkway Tivoli, Bengaluru">
+          </iframe>
+        </div>
+
+        <div class="dv-eq-list">
+          <div class="dv-eq-item">
+            <div class="dv-h3">General Enquiries</div>
+            <p class="dv-muted">Questions about our offerings, services, or brand.</p>
+          </div>
+          <div class="dv-eq-item">
+            <div class="dv-h3">Session &amp; Retreat Support</div>
+            <p class="dv-muted">Booking, scheduling, or guidance for sessions and retreats.</p>
+          </div>
+          <div class="dv-eq-item">
+            <div class="dv-h3">Collaborations &amp; Partnerships</div>
+            <p class="dv-muted">Events, brand partnerships, and co-creation enquiries.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Fluent Form -->
+      <div class="dv-form-box">
+        <span class="dv-tag">Send us a message</span>
+        <div class="dv-gold-bar-left"></div>
+        <p class="dv-muted" style="margin-bottom:24px;">Fill in your details below and our team will get back to you shortly.</p>
+        <div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ④ REASSURANCE ──────────────────────────── -->
+  <section class="dv-reassure">
+    <div class="dv-reassure-box">
+      <div class="dv-quote-mark">"</div>
+      <span class="dv-tag">A gentle note</span>
+      <div class="dv-gold-bar" style="margin-top:14px;"></div>
+      <p class="dv-reassure-body">Every enquiry is received with care. Whether you are reaching out for support, guidance, or more clarity about an offering, our team will respond thoughtfully and with full attention.</p>
+    </div>
+  </section>
+
+  <!-- ⑤ FAQ ──────────────────────────────────── -->
+  <section class="dv-faq">
+    <div class="dv-faq-inner">
+      <div class="dv-faq-head">
+        <span class="dv-tag">Questions &amp; Answers</span>
+        <h2 class="dv-h2">Frequently Asked Questions</h2>
+        <div class="dv-gold-bar"></div>
+      </div>
+
+      <div class="dv-faq-item">
+        <div class="dv-faq-q" onclick="dvToggleFaq(this)">How soon will I receive a response?<span class="dv-faq-icon">+</span></div>
+        <div class="dv-faq-a">We usually respond within 24–48 hours. During busy periods or retreat seasons, it may take a little longer, but we always respond to every message.</div>
+      </div>
+
+      <div class="dv-faq-item">
+        <div class="dv-faq-q" onclick="dvToggleFaq(this)">How do I know which session is right for me?<span class="dv-faq-icon">+</span></div>
+        <div class="dv-faq-a">Share a little about yourself and what you are seeking in your message. Our team will review your enquiry and guide you towards the most aligned offering for your journey.</div>
+      </div>
+
+      <div class="dv-faq-item">
+        <div class="dv-faq-q" onclick="dvToggleFaq(this)">Can I enquire about retreats and events here?<span class="dv-faq-icon">+</span></div>
+        <div class="dv-faq-a">Yes, absolutely. Use this form for all retreat-related questions — schedules, availability, registration, and any other details you need to know before joining.</div>
+      </div>
+
+      <div class="dv-faq-item">
+        <div class="dv-faq-q" onclick="dvToggleFaq(this)">Can I contact you for collaborations or partnerships?<span class="dv-faq-icon">+</span></div>
+        <div class="dv-faq-a">Yes. Please select "Collaboration / Partnership" in the enquiry type dropdown and share details about your proposal. We welcome meaningful and aligned collaborations.</div>
+      </div>
+
+      <div class="dv-faq-item">
+        <div class="dv-faq-q" onclick="dvToggleFaq(this)">Do you offer support for digital recordings or orders?<span class="dv-faq-icon">+</span></div>
+        <div class="dv-faq-a">Yes. For any access issues, order queries, or technical support related to our digital products, please select "Order / Technical Support" in your enquiry type and we'll assist you promptly.</div>
+      </div>
+
+      <div class="dv-faq-item">
+        <div class="dv-faq-q" onclick="dvToggleFaq(this)">Can I reach you on WhatsApp for a quick question?<span class="dv-faq-icon">+</span></div>
+        <div class="dv-faq-a">Yes, for simple and quick enquiries, you are welcome to message us on WhatsApp. For detailed session guidance or formal enquiries, we recommend using the contact form above.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ WHATSAPP CTA ────────────────────────── -->
+  <section class="dv-wa">
+    <div class="dv-wa-inner">
+      <span class="dv-tag">Prefer a quicker conversation?</span>
+      <h2 class="dv-h2" style="font-size:26px;">Connect on WhatsApp</h2>
+      <div class="dv-gold-bar"></div>
+      <p class="dv-body" style="font-size:14px; margin-bottom:26px;">For simple enquiries or a quick question, we're just a message away.</p>
+      <a href="https://wa.me/918147584766" target="_blank" rel="noopener" class="dv-btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑦ FOOTER NOTE ──────────────────────────── -->
+  <section class="dv-footer-note">
+    <span class="dv-tag">Devas Unlimited</span>
+    <p>We look forward to connecting with you.</p>
+  </section>
+
+</div>
+
+<script>
+function dvToggleFaq(el) {
+  var answer = el.nextElementSibling;
+  var icon = el.querySelector('.dv-faq-icon');
+  var isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.dv-wrap .dv-faq-a').forEach(function(a){ a.classList.remove('open'); });
+  document.querySelectorAll('.dv-wrap .dv-faq-icon').forEach(function(i){ i.textContent = '+'; i.style.transform = 'rotate(0deg)'; });
+  if (!isOpen) {
+    answer.classList.add('open');
+    icon.textContent = '−';
+    icon.style.transform = 'rotate(180deg)';
+  }
+}
+</script></div></div></div></div></section></div>

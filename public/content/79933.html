@@ -1,0 +1,290 @@
+<style>.el-f932299 > .el-con-inner{display: flex; flex-direction: column; max-width: 1140px; margin: 0 auto}</style><div class="el-root"><section class="el-container el-f932299"><div class="el-con-inner"><div class="el-widget el-w-html el-6c1c812 "><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maharadhana of Shakti – Supreme Worship of the Divine Mother</title>
+  <meta name="description" content="Maharadhana of Shakti: an in-person Navratri preparation session by Devas Unlimited. Align with the Divine Mother for nine powerful nights of sadhana." />
+
+  <!-- Fonts: Fraunces (display) + Inter (high‑readability body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =================== Theme & Tokens =================== */
+    :root{
+      /* Pastels & neutrals */
+      --sky:#eaf3ff;
+      --mint:#e7fff5;
+      --blush:#ffe9f1;
+      --iris:#eee9ff;
+
+      /* Pistachio CTA */
+      --pistachio:#cfeccb;           /* base button bg */
+      --pistachio-strong:#bfe3b8;    /* hover */
+      --pistachio-ring:#8ec08a;      /* focus ring */
+
+      --ink:#1f2330;
+      --ink-soft:#3a4161;
+      --page:#fbfbfe;
+      --card:#ffffff;
+
+      /* Accents for headings */
+      --indigo:#5b7cfa;
+      --cyan:#2ec9d5;
+      --rose:#ff6aa2;
+
+      /* Radius & shadow */
+      --r-lg:22px; --r-md:14px; --r-sm:10px;
+      --shadow-1:0 10px 30px rgba(34,36,58,.08);
+      --shadow-2:0 20px 48px rgba(34,36,58,.12);
+
+      /* Typography (phone-first, then scales up) */
+      --font-display:"Fraunces", ui-serif, Georgia, serif;
+      --font-body:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+
+      /* Phone-friendly base with clamp so it grows on larger screens */
+      --t-0:clamp(1.08rem, 0.96rem + 1.3vw, 1.14rem); /* body */
+      --t-1:clamp(1.24rem, 1.06rem + 1.4vw, 1.44rem);  /* subheads */
+      --t-2:clamp(1.55rem, 1.15rem + 2.6vw, 1.95rem);  /* section titles */
+      --t-3:clamp(2.2rem, 1.25rem + 5.2vw, 3.3rem);    /* hero title */
+    }
+
+    /* Slight bump on very small phones */
+    @media (max-width:400px){
+      :root{ --t-0:1.14rem; --t-1:1.36rem; }
+    }
+
+    /* =================== Base =================== */
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(60% 50% at 12% -10%, rgba(95,137,255,.12), rgba(95,137,255,0) 60%),
+        radial-gradient(60% 50% at 88% -10%, rgba(46,201,213,.10), rgba(46,201,213,0) 60%),
+        var(--page);
+      font-family:var(--font-body);
+      font-size:var(--t-0);
+      line-height:1.72;
+      letter-spacing:0.005em;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    .container{width:min(1200px,92vw);margin:0 auto}
+    a{text-decoration:none;color:inherit}
+
+    /* =================== Hero =================== */
+    header.hero{
+      position:relative;overflow:hidden;isolation:isolate;
+      padding:clamp(28px,5vw,72px) 0 clamp(18px,3vw,40px);
+      background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.95));
+    }
+    header.hero .aurora{
+      position:absolute;inset:-20% -5% auto -5%;height:120%;z-index:-1;
+      filter:blur(30px) saturate(115%);
+      background:
+        radial-gradient(40% 40% at 20% 30%, rgba(91,124,250,.22), rgba(91,124,250,0) 60%),
+        radial-gradient(40% 40% at 70% 40%, rgba(46,201,213,.18), rgba(46,201,213,0) 60%),
+        radial-gradient(42% 42% at 60% 70%, rgba(255,106,162,.22), rgba(255,106,162,0) 68%);
+      animation:drift 26s linear infinite;
+    }
+    @keyframes drift{50%{transform:translateY(-2%) rotate(4deg)}}
+
+    .title{
+      font-family:var(--font-display);font-weight:700;font-size:var(--t-3);
+      letter-spacing:-.01em;margin:0 0 6px;text-align:center;
+      background:linear-gradient(90deg, var(--indigo), var(--cyan), var(--rose));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .tagline{margin:0 0 18px;text-align:center;color:var(--ink-soft);font-size:var(--t-2)}
+
+    .kpi-strip{
+      display:grid;grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:10px;margin:18px auto 0;width:min(900px,95%);
+    }
+    .kpi{
+      background:#fff;border:1px solid rgba(34,36,58,.06);border-radius:999px;
+      padding:12px 16px;text-align:center;font-weight:700;color:#2e345a;box-shadow:var(--shadow-1);
+    }
+    @media (max-width:820px){.kpi-strip{grid-template-columns:1fr 1fr}}
+
+    /* =================== Buttons (pistachio + black text) =================== */
+    .cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 22px;border-radius:14px;font-weight:700;border:1px solid rgba(0,0,0,.08);
+      box-shadow:var(--shadow-1);transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+      touch-action:manipulation;font-family:var(--font-body);
+    }
+    .btn.primary{
+      background:var(--pistachio);
+      color:#0e140e; /* near-black for strong contrast */
+    }
+    .btn.primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);background:var(--pistachio-strong)}
+    .btn.primary:focus-visible{outline:3px solid var(--pistachio-ring);outline-offset:2px}
+
+    /* =================== Sections =================== */
+    main{padding:clamp(28px,5vw,72px) 0;position:relative;z-index:1}
+    .slice{
+      position:relative;padding:clamp(22px,3vw,36px);
+      border-radius:var(--r-lg);background:var(--card);
+      border:1px solid rgba(34,36,58,.06);box-shadow:var(--shadow-1)
+    }
+    .slice + .slice{margin-top:clamp(18px,2.4vw,30px)}
+    .slice.sky{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--sky),#fff) border-box}
+    .slice.mint{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--mint),#fff) border-box}
+    .slice.blush{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--blush),#fff) border-box}
+    .slice.iris{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,var(--iris),#fff) border-box}
+
+    h2.section-title{font-family:var(--font-display);font-size:var(--t-2);margin:0 0 10px;color:#1a2141;letter-spacing:-.01em}
+    p,li{color:var(--ink)}
+    p.lead{color:var(--ink-soft);margin-top:6px}
+
+    /* Decorative bullets */
+    ul.pretty{list-style:none;padding-left:0;margin:12px 0 0}
+    ul.pretty li{position:relative;padding-left:28px;margin:10px 0}
+    ul.pretty li::before{
+      content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, var(--rose), var(--cyan));
+      box-shadow:0 0 0 6px rgba(122,108,242,.20), 0 2px 8px rgba(31,40,80,.14)
+    }
+
+    /* Event details */
+    .event-card{display:grid;gap:12px;grid-template-columns:1.2fr 1.8fr;align-items:start}
+    @media (max-width:900px){.event-card{grid-template-columns:1fr}}
+    .event-side,.event-main{
+      background:#fff;border:1px solid rgba(34,36,58,.06);border-radius:var(--r-md);
+      padding:14px 16px;box-shadow:var(--shadow-1)
+    }
+    .event-side h3,.event-main h3{margin:0 0 6px;font-family:var(--font-display)}
+    .fee{
+      display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+      background:linear-gradient(90deg,#eaf3ff,#ffe9f1);border:1px solid rgba(34,36,58,.06);
+      padding:12px 14px;border-radius:var(--r-md);font-weight:700;color:#1e243d
+    }
+
+    /* Bottom ambient glow (behind everything) */
+    .bottom-glow{
+      position:fixed;left:0;right:0;bottom:-8vh;height:36vh;pointer-events:none;z-index:0;
+      background:
+        radial-gradient(1000px 220px at 50% 10%, rgba(255,255,255,.6), rgba(255,255,255,0) 60%),
+        radial-gradient(800px 200px at 50% 16%, rgba(122,108,242,.18), rgba(122,108,242,0) 70%),
+        conic-gradient(from 200deg at 50% 0%, rgba(255,255,255,.18), rgba(255,255,255,0) 25%, rgba(255,255,255,.15) 45%, rgba(255,255,255,0) 60%);
+      filter:blur(10px) saturate(115%)
+    }
+
+    footer{text-align:center;color:#66709b;padding:40px 0 64px}
+  </style>
+</head>
+<body>
+  <div class="bottom-glow" aria-hidden="true"></div>
+
+  <!-- =================== HERO =================== -->
+  <header class="hero" role="banner">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="container">
+      <h1 class="title">Maharadhana of Shakti</h1>
+      <p class="tagline">Supreme Worship of the Divine Mother</p>
+
+      <div class="kpi-strip" aria-label="At a glance">
+        <div class="kpi">In-Person Session</div>
+        <div class="kpi">Navratri Preparation</div>
+        <div class="kpi">Guided Practices</div>
+        <div class="kpi">Satvik Lunch</div>
+      </div>
+
+      <div class="cta-row" style="margin-top:16px">
+        <a class="btn primary" href="https://pages.razorpay.com/pl_RFRnxOrslIWeqn/view" target="_blank" rel="noopener" aria-label="Register Now">Register Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== MAIN =================== -->
+  <main class="container" role="main">
+
+    <!-- Opening -->
+    <section class="slice sky" aria-labelledby="intro">
+      <h2 id="intro" class="section-title">Navratri is not just a festival of rituals — it is a sacred time when the cosmos itself supports your inner journey.</h2>
+      <p class="lead">For nine nights, the energy of the Divine Mother descends to uplift, guide, and transform. Each day carries a specific vibration, and when approached with awareness, these nine days can bring profound shifts in your life.</p>
+      <p>Yet, to truly benefit, one must enter Navratri prepared. Maharadhana of Shakti is a unique in-person session created to help you align with the Goddess before the nine nights begin. It is your starting point for conscious, empowered sadhana.</p>
+    </section>
+
+    <!-- Why Preparation Matters -->
+    <section class="slice mint" aria-labelledby="why">
+      <h2 id="why" class="section-title">Why Preparation Matters:</h2>
+      <p>When you consciously prepare before Navratri, your body, mind, and energy field are attuned to receive these blessings. Without preparation, the nine days often remain external celebrations. With preparation, they become a living spiritual practice.</p>
+    </section>
+
+    <!-- What You Will Learn & Experience -->
+    <section class="slice blush" aria-labelledby="learn">
+      <h2 id="learn" class="section-title">What You Will Learn & Experience</h2>
+      <ul class="pretty">
+        <li>✅ Sacred Alignment for the Nine Nights<br><span class="lead">Understand the inner significance of each day and how to tune your thoughts, actions, and devotion accordingly.</span></li>
+        <li>✅ Invoking the Devas for Support<br><span class="lead">Learn practical invocations to call upon higher beings who can protect and empower your sadhana, ensuring you are not walking this path alone.</span></li>
+        <li>✅ Daily Practices for Transformation<br><span class="lead">Receive guidance on mantras, meditations, and offerings that can be continued each day of Navratri, making your practice consistent and powerful.</span></li>
+        <li>✅ Collective Invocation of Shakti<br><span class="lead">Experience the strength of group worship, where the energy of many seekers unites and creates a field of divine presence.</span></li>
+        <li>✅ Integration through Sacred Food<br><span class="lead">The session will conclude with a nourishing satvik lunch, allowing the experience to settle deeply.</span></li>
+      </ul>
+    </section>
+
+    <!-- Why This Gathering is Special -->
+    <section class="slice iris" aria-labelledby="special">
+      <h2 id="special" class="section-title">Why This Gathering is Special</h2>
+      <p>At Devas Unlimited, we believe that spiritual practices are not about following rituals blindly — they are about experiencing transformation directly.</p>
+      <p>This session is designed to give you:</p>
+      <ul class="pretty">
+        <li>Clarity – so you understand the deeper meaning of what you are doing.</li>
+        <li>Support – so devas and the collective energy walk with you.</li>
+        <li>Practicality – so you can carry these teachings into your daily life during Navratri.</li>
+        <li>Sacred Presence – so you begin your nine days in the living company of the Divine Mother.</li>
+      </ul>
+      <p>This is not just about preparing for a festival — it is about preparing your soul for a time of accelerated growth.</p>
+    </section>
+
+    <!-- Event Details -->
+    <section class="slice sky" aria-labelledby="details">
+      <h2 id="details" class="section-title">📅 Event Details</h2>
+      <div class="event-card">
+        <div class="event-side">
+          <h3>Date</h3>
+          <p>Sunday, 21st September 2025</p>
+          <h3 style="margin-top:10px">Time</h3>
+          <p>11:00 AM – 1:00 PM (followed by satvik lunch)</p>
+        </div>
+        <div class="event-main">
+          <h3>Venue</h3>
+          <p>Devas Unlimited, S15 - 902, Smondoville, Neotown, Electronic City Phase 1, Bangalore – 560100, Karnataka</p>
+          <div class="fee" style="margin-top:10px">
+            <span>💰 Session Fees <strong>₹4,999</strong> (In-Person Participation)</span>
+            <span>Seats are limited</span>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row" style="margin-top:16px">
+        <a class="btn primary" href="https://pages.razorpay.com/pl_RFRnxOrslIWeqn/view" target="_blank" rel="noopener" aria-label="Register Now">Register Now</a>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="slice mint" aria-labelledby="closing">
+      <h2 id="closing" class="section-title">Step Into Navratri with Strength and Devotion</h2>
+      <p>Navratri is a rare opportunity — a time when divine energies naturally rise. How you step into these nine days will decide what you receive from them.</p>
+      <p>This is your invitation to begin consciously, to invoke Shakti with clarity and devotion, and to allow this Navratri to be the most transformative one of your life.</p>
+      <div class="cta-row" style="margin-top:6px">
+        <a class="btn primary" href="https://pages.razorpay.com/pl_RFRnxOrslIWeqn/view" target="_blank" rel="noopener" aria-label="Register Now">Register Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p style="text-align:center;color:#66709b;margin:34px 0 64px;">© <span id="year"></span> Devas Unlimited · Maharadhana of Shakti</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+</div></div></section></div>

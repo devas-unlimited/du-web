@@ -1,0 +1,2978 @@
+{
+ "name": "Devas Unlimited",
+ "tagline": "Personal and Spiritual Transformation Through Divine Guidance",
+ "logo": "/wp-content/uploads/2020/03/Devas-Unlimited-Logo.png",
+ "homeId": 81214,
+ "menu": [
+  {
+   "id": 81313,
+   "title": "Home",
+   "url": "/",
+   "children": []
+  },
+  {
+   "id": 77167,
+   "title": "Who We Are",
+   "url": "/who-we-are/",
+   "children": []
+  },
+  {
+   "id": 76213,
+   "title": "What We Offer",
+   "url": "/services/",
+   "children": [
+    {
+     "id": 80174,
+     "title": "Attune to the Devas",
+     "url": "/services/",
+     "children": [
+      {
+       "id": 81852,
+       "title": "Goddess Tara Healing - Purification with the 21 Taras",
+       "url": "/healing-with-mahavidya-tara/",
+       "children": []
+      },
+      {
+       "id": 77419,
+       "title": "Meet your Mahadoot Online",
+       "url": "/meet-your-mahadoots-online/",
+       "children": []
+      },
+      {
+       "id": 80175,
+       "title": "Speak to your Body Deva",
+       "url": "/speak-to-your-body-deva/",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": 77414,
+     "title": "Devic Guidance",
+     "url": "/services/#devic-guidance-service",
+     "children": [
+      {
+       "id": 77415,
+       "title": "Foundational Akashic Records Reading",
+       "url": "/akashic-records-reading/",
+       "children": []
+      },
+      {
+       "id": 82776,
+       "title": "Advanced Akashic Record Reading Session",
+       "url": "/advanced-akashic-record-reading-session/",
+       "children": []
+      },
+      {
+       "id": 82960,
+       "title": "Akashic Records Support Session",
+       "url": "/akashic-records-support-session/",
+       "children": []
+      },
+      {
+       "id": 77418,
+       "title": "Devas Academy Session",
+       "url": "/devas-academy-session/",
+       "children": []
+      },
+      {
+       "id": 77416,
+       "title": "Deva Session",
+       "url": "/deva-session/",
+       "children": []
+      },
+      {
+       "id": 77417,
+       "title": "Deva Session For Children",
+       "url": "/deva-session-for-children/",
+       "children": []
+      },
+      {
+       "id": 77425,
+       "title": "Aura Reading Session",
+       "url": "/aura-reading-session/",
+       "children": []
+      },
+      {
+       "id": 77435,
+       "title": "Soul Retrieval",
+       "url": "/soul-retrieval/",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": 77420,
+     "title": "Spiritual Practice",
+     "url": "/services/#spiritual-practice-services",
+     "children": [
+      {
+       "id": 77424,
+       "title": "Divine Guidance Classes",
+       "url": "/divine-guidance-classes-2/",
+       "children": []
+      },
+      {
+       "id": 77423,
+       "title": "Naad Sadhana Classes",
+       "url": "/naad-sadhana-classes/",
+       "children": []
+      },
+      {
+       "id": 77422,
+       "title": "Cutting The Ties That Bind Classes",
+       "url": "/cutting-the-ties-that-bind-classes/",
+       "children": []
+      },
+      {
+       "id": 77421,
+       "title": "Sadhana Classes",
+       "url": "/sadhana-classes/",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": 77432,
+     "title": "Energy Cleansing",
+     "url": "/services/#energy-cleansing-services",
+     "children": [
+      {
+       "id": 83743,
+       "title": "Devas detox beginner🆕",
+       "url": "/devas-detox-beginner/",
+       "children": []
+      },
+      {
+       "id": 83744,
+       "title": "Devas detox Advanced🆕",
+       "url": "/devas-detox-advanced/",
+       "children": []
+      },
+      {
+       "id": 77440,
+       "title": "Devi Chakra Healing",
+       "url": "/devi-chakra-healing-2/",
+       "children": []
+      },
+      {
+       "id": 77439,
+       "title": "Aura and Chakra Detox",
+       "url": "/aura-and-chakra-detox/",
+       "children": []
+      },
+      {
+       "id": 77438,
+       "title": "Advanced Spiritual Detox",
+       "url": "/advanced-spiritual-detox/",
+       "children": []
+      },
+      {
+       "id": 77436,
+       "title": "Special Devic Healing Class",
+       "url": "/special-devic-healing-class/",
+       "children": []
+      },
+      {
+       "id": 77433,
+       "title": "Naada Detox",
+       "url": "/naada-detox/",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": 77443,
+     "title": "Spaces Cleansing",
+     "url": "/services/#spaces-cleansing-services",
+     "children": [
+      {
+       "id": 77441,
+       "title": "Home Clearings",
+       "url": "/home-clearings/",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 81431,
+   "title": "What's new",
+   "url": "/whats-new/",
+   "children": []
+  },
+  {
+   "id": 76214,
+   "title": "Events",
+   "url": "/events-page/",
+   "children": []
+  },
+  {
+   "id": 80958,
+   "title": "Shop",
+   "url": "/shop_us/",
+   "children": []
+  },
+  {
+   "id": 76216,
+   "title": "Blog",
+   "url": "/blog/",
+   "children": []
+  },
+  {
+   "id": 84390,
+   "title": "Download App",
+   "url": "/app-installation-guidelines/",
+   "children": []
+  },
+  {
+   "id": 77850,
+   "title": "Gallery",
+   "url": "/gallery/",
+   "children": []
+  },
+  {
+   "id": 77019,
+   "title": "Contact Us",
+   "url": "/contact-us/",
+   "children": []
+  }
+ ],
+ "aliases": {
+  "/home-page-new/": "/",
+  "/category/blog/": "/blog/"
+ },
+ "entries": [
+  {
+   "id": 81214,
+   "type": "page",
+   "path": "/",
+   "title": "Home Page New",
+   "date": "2026-02-20",
+   "excerpt": "Spiritual Retreats, Self Discovery programs Guided by the wisdom of Devas and Ascended Masters — everything you need to turn inward. Explore Our Offerings → Vietnam Retreat — 11th–",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81785,
+   "type": "page",
+   "path": "/21_day_maypole_meditation/",
+   "title": "21-Day Maypole Meditation",
+   "date": "2026-03-16",
+   "excerpt": "✦ Free Practice · Open to All A 21-Day Journey of Conscious Love Share Love with a World in Pain Maypole Meditation · Phyllis Krystal Method Practice Begins In 00 Days 00 Hours 00 ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78184,
+   "type": "page",
+   "path": "/a-gupt-navratri-celebration/",
+   "title": "A Gupt Navratri celebration",
+   "date": "2024-04-17",
+   "excerpt": "A Gupt Navratri celebration bottom center Event Overview: Join us for a profound spiritual gathering in honor of Shyamala Navratri, a time dedicated to the Divine Feminine. Our eve",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80706,
+   "type": "page",
+   "path": "/account/",
+   "title": "Account",
+   "date": "2026-01-21",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 81547,
+   "type": "page",
+   "path": "/advance-chakras-and-koshas-video/",
+   "title": "Advance chakras and koshas video",
+   "date": "2026-03-05",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81549,
+   "type": "page",
+   "path": "/advance-chakras-and-koshas-video_formpage/",
+   "title": "Advance chakras and koshas video_formpage",
+   "date": "2026-03-05",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79916,
+   "type": "page",
+   "path": "/advanced-akashic-record-reading-session/",
+   "title": "Advanced Akashic Record Reading Session with Dr. Srikanth Sola",
+   "date": "2025-09-08",
+   "excerpt": "Advanced Akashic Record Reading Session with Dr. Srikanth Sola Connect with your highest wisdom and receive deeper life guidance through a powerful Akashic Records session with you",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77378,
+   "type": "page",
+   "path": "/advanced-spiritual-detox/",
+   "title": "Advanced Spiritual Detox",
+   "date": "2024-04-13",
+   "excerpt": "Advanced Spiritual Detoxification Experience deeper purification and elevated states of bliss through this advanced Devic detox process designed for those who have already complete",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78897,
+   "type": "page",
+   "path": "/ajna-chakra-awakening-intensive/",
+   "title": "Ajna Chakra Awakening Intensive",
+   "date": "2024-12-02",
+   "excerpt": "Unveiling the Portals of Perception and Intuitive Wisdom Event Overview: A transformative journey into the depths of consciousness, inviting spiritual seekers to explore the hidden",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77348,
+   "type": "page",
+   "path": "/akashic-records-reading/",
+   "title": "Foundational Akashic Records Reading",
+   "date": "2024-04-13",
+   "excerpt": "Foundational Akashic Records Reading with Dr. Srikanth Sola Gain deep insight into the karmic lessons, patterns, and experiences that shape your life through a guided visit to the ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82950,
+   "type": "page",
+   "path": "/akashic-records-support-session/",
+   "title": "Akashic Records Support Session",
+   "date": "2026-05-26",
+   "excerpt": "Akashic Records Support Session Helping you implement the guidance from your Akashic Records with clarity and confidence Book Your Session Duration 30 Minutes Mode Online India ₹40",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84371,
+   "type": "page",
+   "path": "/app-installation-guidelines/",
+   "title": "app installation guidelines",
+   "date": "2026-11-03",
+   "excerpt": "DEVAS UNLIMITED MOBILE APP Your Devas journey, always with you. Sessions, meditation, upcoming events, retreats, announcements, your personal journey and the Devas Sanctuary — thou",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77320,
+   "type": "page",
+   "path": "/appointment/",
+   "title": "Appointment",
+   "date": "2024-04-13",
+   "excerpt": "Make an Appointment center center Thank you for visiting us! Would you like to book a service appointment? Have a general query? Have feedback? Please use the form below and we’ll ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79144,
+   "type": "page",
+   "path": "/ati-rudra-maha-yajnam/",
+   "title": "Ati Rudra Maha Yajnam",
+   "date": "2025-02-13",
+   "excerpt": "Ati Rudra Maha Yajnam at Prashanthi Nilayam Participate (online or in-person) & Experience the Highest Form of Sacred Chanting & Divine Blessings The Ati Rudra Maha Yajnam is a rar",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77379,
+   "type": "page",
+   "path": "/aura-and-chakra-detox/",
+   "title": "Aura and Chakra Detox",
+   "date": "2024-04-13",
+   "excerpt": "Aura and Chakra Detox Cleanse your energetic field and restore harmony to your aura and chakras through a powerful Devic detox process. Make an Appointment Duration 40 Minutes Deli",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77357,
+   "type": "page",
+   "path": "/aura-reading-session/",
+   "title": "Aura Reading Session",
+   "date": "2024-04-13",
+   "excerpt": "Aura Reading Session Understand your emotional, mental and spiritual state through a detailed evaluation of your aura, chakras, and subtle energy systems. Register for the Session ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80527,
+   "type": "page",
+   "path": "/bhagirathi-upasna-journey-to-devprayag/",
+   "title": "Bhagirathi Upasna Journey to Devprayag",
+   "date": "2026-01-06",
+   "excerpt": "Sacred Renewal in Devprayag – The Birthplace of the Gang a 18–22 February 202 6 I Banyan by the Ganges, Uttarakhand A HOMECOMING FOR THE SOUL Have you been waiting for a retreat to",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83970,
+   "type": "page",
+   "path": "/black-white-and-wrong-five-thought-traps-that-distort-what-really-happened/",
+   "title": "Black, White, and Wrong: Five Thought Traps That Distort What Really Happened",
+   "date": "2026-09-23",
+   "excerpt": "Black, White, and Wrong: Five Thought Traps That Distort What Really Happened Nine people told you they loved your presentation. One person glanced at their phone. Which moment are",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82797,
+   "type": "page",
+   "path": "/buddha-sangha-full-moon-naadbrahma-video/",
+   "title": "Buddha Sangha Full Moon Naadbrahma video",
+   "date": "2026-05-13",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82798,
+   "type": "page",
+   "path": "/buddha-sangha-full-moon-naadbrahma-video_formpage/",
+   "title": "Buddha Sangha Full Moon Naadbrahma video_formpage",
+   "date": "2026-05-13",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82427,
+   "type": "page",
+   "path": "/buddha-sangha-full-moon-naadbrahma/",
+   "title": "Buddha Sangha – Full Moon Naadbrahma",
+   "date": "2026-04-14",
+   "excerpt": "🌕 Buddha Sangha Full Moon Naadbrahma Tune In. Drop In.Wake Up. Sit · Listen · Dissolve ✦ ✦ ✦ 📅 1st May 2026 🕕 6:00 PM – 6:45 PM IST 💻 Online 🌿 Open to All Register Now Learn More S",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78291,
+   "type": "page",
+   "path": "/cancellation-policy/",
+   "title": "Cancellation Policy",
+   "date": "2024-05-17",
+   "excerpt": "Return & Refund policy Thank you for choosing Devas Unlimited. We appreciate your business and are committed to providing you with high-quality services and excellent customer supp",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 31663,
+   "type": "page",
+   "path": "/cart/",
+   "title": "Cart",
+   "date": "2021-01-12",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 31664,
+   "type": "page",
+   "path": "/checkout/",
+   "title": "Checkout",
+   "date": "2021-01-12",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 105,
+   "type": "page",
+   "path": "/contact-us/",
+   "title": "Contact Us",
+   "date": "2020-02-06",
+   "excerpt": "Get in Touch We'd Love to Hear From You Whether you have a question, need guidance, or want help choosing the right session, we are here to support you. Send Us a Message Explore O",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83324,
+   "type": "page",
+   "path": "/cttb-foundation-course-1-class-2-video/",
+   "title": "CTTB Foundation Course  - 1  (Class 2) video",
+   "date": "2026-06-29",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83326,
+   "type": "page",
+   "path": "/cttb-foundation-course-1-class-2-video_formpage/",
+   "title": "CTTB Foundation Course  - 1  (Class 2) video_formpage",
+   "date": "2026-06-29",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82920,
+   "type": "page",
+   "path": "/cttb-foundation-course-1-relationship-cut-the-phyllis-krystal-method/",
+   "title": "CTTB Foundation Course 1 - Relationship cut (The Phyllis Krystal Method)",
+   "date": "2026-05-22",
+   "excerpt": "Relationship Cut – CTTB Foundation Course 1 Live Online · June 2026 · The Phyllis Krystal Method CTTB Foundation Register Now Course 1 Relationship Cut The Phyllis Krystal Method F",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83191,
+   "type": "page",
+   "path": "/cttb-foundation-course-1-relationship-cut-video/",
+   "title": "CTTB Foundation Course 1 - Relationship Cut video",
+   "date": "2026-06-08",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83193,
+   "type": "page",
+   "path": "/cttb-foundation-course-1-relationship-cut-video_formpage/",
+   "title": "CTTB Foundation Course 1 - Relationship Cut video_formpage",
+   "date": "2026-06-08",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82569,
+   "type": "page",
+   "path": "/cttb-foundation-course-2-class-1-video/",
+   "title": "CTTB Foundation Course  - 2  (Class 1) video",
+   "date": "2026-04-20",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82570,
+   "type": "page",
+   "path": "/cttb-foundation-course-2-class-1-video_formpage/",
+   "title": "CTTB Foundation Course  - 2  (Class 1) video_formpage",
+   "date": "2026-04-20",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82266,
+   "type": "page",
+   "path": "/cttb-foundation-course-2/",
+   "title": "CTTB Foundation Course 2",
+   "date": "2026-04-08",
+   "excerpt": "Finding Light Beyond Pain Live Online Sessions ✨ CTTB Foundation Course 2 Learn to Cut Ties from Controlling Influences Working with Subconscious Aspects using the Phyllis Krystal ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84318,
+   "type": "page",
+   "path": "/cttb-the-phyllis-krystal-method-annual-2-day-retreat/",
+   "title": "Cttb The Phyllis Krystal Method annual 2 day retreat",
+   "date": "2026-10-30",
+   "excerpt": "DEVAS UNLIMITED PRESENTS ✧ ● EXCLUSIVELY IN PERSON · OFFLINE RETREAT 2 Day Annual CTTB · The Phyllis Krystal Method Retreat Understanding Karmic Debts An Edgar Cayce-Inspired Sessi",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78762,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-2/",
+   "title": "Cutting the Ties That Bind",
+   "date": "2024-11-15",
+   "excerpt": "Cutting the Ties That Bind Learn how to Cut Ties with Unhealthy Relationships We are all bound by invisible chains that bind us, block us and keep us from being who we really are. ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80115,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-annual-retreat-2025/",
+   "title": "Cutting the Ties that Bind: Annual Retreat - 2025",
+   "date": "2025-11-10",
+   "excerpt": "Annual Deep Dive: Cutting the Ties That Bind & Naadbrahma — Nov 30–Dec 2, 2025 🧘‍♀️ Annual Deep Dive: Cutting the Ties That Bind & Naadbrahma The Ultimate Release: Finding Unshakea",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77383,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-classes/",
+   "title": "Cutting The Ties That Bind Classes",
+   "date": "2024-04-13",
+   "excerpt": "Cutting the Ties that Bind Classes Free yourself from the invisible ties that bind you and reconnect with your Higher Consciousness and Real Self. Register for the Class Duration 1",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83807,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-foundation-course-2-class-2-syymbol-cut-procedure-video/",
+   "title": "Cutting the Ties that Bind Foundation Course 2,  Class 2 Syymbol CUT Procedure video",
+   "date": "2026-08-13",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83808,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-foundation-course-2-class-2-syymbol-cut-procedure-video_formpage/",
+   "title": "Cutting the Ties that Bind Foundation Course 2,  Class 2 Syymbol CUT Procedure video_formpage",
+   "date": "2026-08-13",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79878,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-intermediate-workshop-2-module-intensive/",
+   "title": "Cutting the Ties that Bind - Intermediate Workshop (2 Module Intensive)",
+   "date": "2025-08-14",
+   "excerpt": "Cutting the Ties That Bind - Intermediate Workshop Cutting the Ties That Bind Intermediate Workshop (2-Module Intensive) Free Yourself—Update the Childhood Script Still Running the",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79961,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-the-phyllis-krystal-method-foundation-course-2025/",
+   "title": "Cutting the Ties that Bind: The Phyllis Krystal Method - Foundation Course 2025",
+   "date": "2025-09-24",
+   "excerpt": "Cutting the Ties that Bind: The Phyllis Krystal Method – Foundation Course 2025 Cutting the Ties that Bind: The Phyllis Krystal Method – Foundation Course 2025 Event Overview: Tire",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79631,
+   "type": "page",
+   "path": "/cutting-the-ties-that-bind-the-phyllis-krystal-method-foundation-course/",
+   "title": "Sacred Boundaries: Protecting Your Energy and Spirit.",
+   "date": "2025-07-06",
+   "excerpt": "Cutting the Ties that Bind: The Phyllis Krystal Method - Foundation Course Event Overview: Tired of feeling Binded? We are all bound by invisible chains that bind us, block us and ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77386,
+   "type": "page",
+   "path": "/deva-session-for-children/",
+   "title": "Deva Session For Children",
+   "date": "2024-04-13",
+   "excerpt": "Deva Session for Children A special Devic guidance session designed to support children in understanding higher spiritual concepts and growing with love, kindness, and awareness. R",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77347,
+   "type": "page",
+   "path": "/deva-session/",
+   "title": "Deva Session",
+   "date": "2024-04-13",
+   "excerpt": "Deva Session Experience a sacred channeled meeting with the Devas and receive guidance for personal and spiritual transformation. Register for the Session Duration 45 Minutes Deliv",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77353,
+   "type": "page",
+   "path": "/devas-academy-session/",
+   "title": "Devas Academy Session",
+   "date": "2024-04-13",
+   "excerpt": "Devas Academy Session Access the sacred Devas Academy and receive guidance, healing, and spiritual learning from higher realms. Register for the Session Duration 1 Hour Delivery Mo",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83737,
+   "type": "page",
+   "path": "/devas-detox-advanced/",
+   "title": "Devas detox advanced",
+   "date": "2026-08-11",
+   "excerpt": "Devas Detox Session — Advanced Our sun is entering an evolutionary leap — and so is your Inner Sun, the solar plexus. This advanced session gives you extended healing time to go de",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83726,
+   "type": "page",
+   "path": "/devas-detox-beginner/",
+   "title": "Devas detox beginner",
+   "date": "2026-08-11",
+   "excerpt": "Devas Detox Session — Beginner Our sun is entering an evolutionary leap — and so is your Inner Sun, the solar plexus. Join this group, in-person session to release what's blocking ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 23,
+   "type": "page",
+   "path": "/devas-unlimited/",
+   "title": "Devas Unlimited",
+   "date": "2020-02-06",
+   "excerpt": "Inner Wellbeing Through Devic Guidance Gentle divine support for clarity, peace, and inner alignment through loving devic presence. Explore Services Our Offerings Services Explore ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77380,
+   "type": "page",
+   "path": "/devi-chakra-healing-2/",
+   "title": "Devi Chakra Healing",
+   "date": "2024-04-13",
+   "excerpt": "Devi Chakra Healing Recalibrate your inner energy and awaken the divine Shakti within through sacred sounds, beejaksharas and the ancient SriVidya tradition. Register Now Duration ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79274,
+   "type": "page",
+   "path": "/devic-secret-activate-the-abundance-code/",
+   "title": "Devic Secret: Activate the Abundance Code",
+   "date": "2025-03-26",
+   "excerpt": "Event Overview: Experience a powerful fusion of ancient wisdom and energy activation techniques that will transform your relationship with abundance. This sacred workshop reveals t",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81201,
+   "type": "page",
+   "path": "/devic-secretactivate-the-abundance-code-video/",
+   "title": "Devic Secret:Activate the Abundance Code video",
+   "date": "2026-02-17",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81206,
+   "type": "page",
+   "path": "/devic-secretactivate-the-abundance-code-video_formpage/",
+   "title": "Devic Secret:Activate the Abundance Code video_formpage",
+   "date": "2026-02-17",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84394,
+   "type": "page",
+   "path": "/dhyana-marga-the-art-of-sitting-with-the-goddess-within/",
+   "title": "Dhyana Marga: The Art of Sitting With the Goddess Within",
+   "date": "2026-11-05",
+   "excerpt": "Diwali · SHREEM Sadhana Dhyana Marga: The Art of Sitting With the Goddess Within ✦ ✦ ✦ Meditation is often described as a technique, but it is closer to a homecoming. Dhyana, in th",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78936,
+   "type": "page",
+   "path": "/dhyana-with-siddhas/",
+   "title": "Dhyana with Siddhas",
+   "date": "2024-12-06",
+   "excerpt": "Dhyana with Siddhas: Communion with Girnar's Saints 4 Days of Sacred Ascension in Girnar, the Nirvana Bhumi Join us on a transformative Journey to Girnar, a sacred mountain revered",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83123,
+   "type": "page",
+   "path": "/dial-d-for-devas-glide-into-a-new-planetary-frequency/",
+   "title": "Dial D for Devas: Glide into a new planetary frequency",
+   "date": "2026-06-05",
+   "excerpt": "Dial D for Devas — Glide into a New Planetary Frequency A Sacred Invocation for Our Times ॐ नवग्रह देवताभ्यो नमः Dial D for Devas Glide into a new planetary frequency 20 June · 11:",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83364,
+   "type": "page",
+   "path": "/dial-d-for-devas-part-1-and-2-video/",
+   "title": "Dial D for Devas Part 1 and 2 video",
+   "date": "2026-07-09",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83365,
+   "type": "page",
+   "path": "/dial-d-for-devas-part-1-and-2-video_formpage/",
+   "title": "Dial D for Devas Part 1 and 2 video_formpage",
+   "date": "2026-07-09",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77399,
+   "type": "page",
+   "path": "/digital-content/",
+   "title": "Digital Content",
+   "date": "2024-04-16",
+   "excerpt": "Digital Content center center Videos Divine Guidance ₹ 295.00 Add to basket Videos Golden Age ₹ 250.00 Add to basket",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81507,
+   "type": "page",
+   "path": "/discover-and-empower-your-inner-house-and-inner-child-video/",
+   "title": "Discover and Empower your inner house and inner child video",
+   "date": "2026-03-05",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81512,
+   "type": "page",
+   "path": "/discover-and-empower-your-inner-house-and-inner-child-video_formpage/",
+   "title": "Discover and Empower your inner house and inner child video_formpage",
+   "date": "2026-03-05",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77385,
+   "type": "page",
+   "path": "/divine-guidance-classes-2/",
+   "title": "Divine Guidance Classes",
+   "date": "2024-04-13",
+   "excerpt": "Divine Guidance Classes Learn how to connect with God’s Devas and receive Divine Guidance in your daily life. Register for the Class Duration 1 Hour Delivery Mode Online Within Ind",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83303,
+   "type": "page",
+   "path": "/divine-guidance-part-1-and-2-video/",
+   "title": "Divine Guidance Part 1 and 2 video",
+   "date": "2026-06-22",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83305,
+   "type": "page",
+   "path": "/divine-guidance-part-1-and-2-video_formpage/",
+   "title": "Divine Guidance Part 1 and 2 video_formpage",
+   "date": "2026-06-22",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81537,
+   "type": "page",
+   "path": "/dream-interpretation-video/",
+   "title": "Dream Interpretation video",
+   "date": "2026-03-05",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81538,
+   "type": "page",
+   "path": "/dream-interpretation-video_formpage/",
+   "title": "Dream Interpretation video_formpage",
+   "date": "2026-03-05",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84175,
+   "type": "page",
+   "path": "/durga-mahasiddhi-event-video/",
+   "title": "Durga MahaSiddhi Event video",
+   "date": "2026-10-21",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84176,
+   "type": "page",
+   "path": "/durga-mahasiddhi-event-video_formpage/",
+   "title": "Durga MahaSiddhi Event video_formpage",
+   "date": "2026-10-21",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84058,
+   "type": "page",
+   "path": "/durga-mahasiddhi-the-invincible-within-awakening-the-shakti-to-rise-beyond-fear/",
+   "title": "Durga MahaSiddhi— THE INVINCIBLE WITHIN Awakening the Shakti to Rise Beyond Fear",
+   "date": "2026-10-07",
+   "excerpt": "NAVRATRI ONLINE EXPERIENCE Durga MahaSiddhi— THE INVINCIBLE WITHIN Awakening the Shakti to Rise Beyond Fear DATE 17th October TIME 6:00 PM – 6:45 PM IST MODE Online SILENCE → DISSO",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84278,
+   "type": "page",
+   "path": "/dvaita-se-advaita-dissolving-the-distance-between-you-and-the-goddess/",
+   "title": "Dvaita se Advaita: Dissolving the Distance Between You and the Goddess",
+   "date": "2026-10-26",
+   "excerpt": "Diwali · SHREEM Sadhana Dvaita se Advaita: Dissolving the Distance Between You and the Goddess ✦ ✦ ✦ There is a quiet gap in most prayer. On one side stands the devotee, small and ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80553,
+   "type": "page",
+   "path": "/elementor-80553/",
+   "title": "Phyllis Account UPI",
+   "date": "2026-01-06",
+   "excerpt": "QR Code UPI ID: 9901150396-4@ibl Copy UPI ID Download QR Click here after completing payment",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80791,
+   "type": "page",
+   "path": "/events-page/",
+   "title": "events page",
+   "date": "2026-01-27",
+   "excerpt": "Upcoming Events Discover New Insights. Experience Deeper Transformation. ‹ In person Bengaluru Satsang with Dr Srikanth Sola 19th December 2026 - Saturday Join us this Saturday for",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81014,
+   "type": "page",
+   "path": "/finding-light-beyond-pain-video/",
+   "title": "Finding Light Beyond Pain video",
+   "date": "2026-02-12",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80992,
+   "type": "page",
+   "path": "/finding-light-beyond-pain_formpage/",
+   "title": "Finding Light Beyond Pain_formpage",
+   "date": "2026-02-12",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80631,
+   "type": "page",
+   "path": "/fluentform_registration/",
+   "title": "fluentform_registration",
+   "date": "2026-01-12",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77400,
+   "type": "page",
+   "path": "/gallery/",
+   "title": "Gallery",
+   "date": "2024-04-15",
+   "excerpt": "Gallery Gallery – Devas Unlimited ✦ ✦ ✦ Our Sacred Gallery Moments of healing, community & divine grace — captured in time. Devas Unlimited ← swipe to explore → ✦ Healing Sessions ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78374,
+   "type": "page",
+   "path": "/ganga-tattva/",
+   "title": "GANGA TATTVA",
+   "date": "2024-09-07",
+   "excerpt": "Ganga Tattva Retreat 4 Days of Spiritual Ecstasy in Kashi, the Spiritual Heart of India Join us on a transformative pilgrimage to Varanasi, one of the oldest cities in the world's ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81418,
+   "type": "page",
+   "path": "/gayatri-maha-sadhana-abhyaas-2024-video_formpage/",
+   "title": "Gayatri Maha Sadhana Abhyaas 2024 video_formpage",
+   "date": "2026-03-02",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81413,
+   "type": "page",
+   "path": "/gayatri-maha-sadhana-abhyaas-video/",
+   "title": "Gayatri Maha Sadhana Abhyaas video",
+   "date": "2026-03-02",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78832,
+   "type": "page",
+   "path": "/gayatri-maha-sadhana/",
+   "title": "Gayatri Maha-Sadhana Abhyaas",
+   "date": "2024-11-20",
+   "excerpt": "\"In silence, Gayatri Maa reveals her deepest mysteries.\" Event Overview: The Gayatri Mantra , a sacred hymn from the Rig Veda, encapsulates the essence of the four Mahavakyas of Sa",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80640,
+   "type": "page",
+   "path": "/golden-age-within-how-to-thrive-when-the-worlds-off-its-meds-registration/",
+   "title": "Golden Age Within: How to Thrive When the World’s Off Its Meds registration",
+   "date": "2026-01-12",
+   "excerpt": "Golden Age Within: How to Thrive When the World’s Off Its Meds A 1.5-hour online event for spiritual seekers navigating intense times with the guidance of the inner light and the D",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80341,
+   "type": "page",
+   "path": "/golden-age-within-how-to-thrive-when-the-worlds-off-its-meds/",
+   "title": "Golden Age Within: How to Thrive When the World’s Off Its Meds",
+   "date": "2026-01-01",
+   "excerpt": "Golden Age Within: How to Thrive When the World’s Off Its Meds A 1.5-hour online event for spiritual seekers navigating intense times with the guidance of the inner light and the D",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80778,
+   "type": "page",
+   "path": "/goldenage-event-video/",
+   "title": "Goldenage event video",
+   "date": "2026-01-27",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80833,
+   "type": "page",
+   "path": "/goldenage_formpage/",
+   "title": "goldenage_formpage",
+   "date": "2026-01-27",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77995,
+   "type": "page",
+   "path": "/guidance-for-parents-to-be/",
+   "title": "Guidance For Parents To Be",
+   "date": "2024-04-17",
+   "excerpt": "Devic Guidance For Parents To Be Receive angelic guidance to prepare yourself and your family for welcoming evolved souls into a nurturing and spiritually supportive home. Register",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81837,
+   "type": "page",
+   "path": "/healing-with-mahavidya-tara/",
+   "title": "Healing with Mahavidya Tara",
+   "date": "2026-03-17",
+   "excerpt": "Goddess Tara Healing - Purification with the 21 Taras A sacred practice of compassion, protection, and inner transformation Register Now Duration 45 Minutes Mode Online India ₹3200",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79002,
+   "type": "page",
+   "path": "/hold-on-tight-turning-turbulence-into-triumph/",
+   "title": "Hold on Tight: Turning Turbulence into Triumph",
+   "date": "2024-12-18",
+   "excerpt": "Event Overview: What does the year 2025 hold for us? Will it be a year of profound transformation, or a time of unprecedented challenge? Will the external widespread disturbances i",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77401,
+   "type": "page",
+   "path": "/home-clearings/",
+   "title": "Home Clearings",
+   "date": "2024-04-13",
+   "excerpt": "House Clearing Restore harmony and positive energy in your home, office or property through powerful Devic energy clearing. Register now Duration 3–6 Hours Delivery Mode In Person ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83045,
+   "type": "page",
+   "path": "/how-to-have-a-great-marriage-video/",
+   "title": "How to have a Great Marriage video",
+   "date": "2026-06-01",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83046,
+   "type": "page",
+   "path": "/how-to-have-a-great-marriage-video_formpage/",
+   "title": "how to have a great marriage video_formpage",
+   "date": "2026-06-01",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82303,
+   "type": "page",
+   "path": "/how-to-use-cttb-to-deal-with-narcissism-video/",
+   "title": "How to Use CTTB to deal with Narcissism video",
+   "date": "2026-04-08",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82305,
+   "type": "page",
+   "path": "/how-to-use-cttb-to-deal-with-narcissism-video_formpage/",
+   "title": "How to Use CTTB to deal with Narcissism video_formpage",
+   "date": "2026-04-08",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81864,
+   "type": "page",
+   "path": "/how-to-use-cttb-to-deal-with-narcissism/",
+   "title": "How to Use CTTB to deal with Narcissism Event",
+   "date": "2026-03-18",
+   "excerpt": "Live Online Session Finding light - Beyond pain How to Use CTTB to deal with Narcissism Clarity · Boundaries · Healing ✦ ✦ ✦ 📅 Saturday, 4th April 2026 🕕 6:00 PM – 8:00 PM IST ⏱️ 2",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84557,
+   "type": "page",
+   "path": "/is-karma-written-in-stone-the-power-of-awareness-and-conscious-choice/",
+   "title": "Is Karma Written in Stone? The Power of Awareness and Conscious Choice",
+   "date": "2026-12-02",
+   "excerpt": "Karmic Debts · Annual CTTB Retreat Is Karma Written in Stone? The Power of Awareness and Conscious Choice ✦ ✦ ✦ We cannot always choose the circumstances that arise in our lives. B",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84116,
+   "type": "page",
+   "path": "/kaali-is-kaala-why-the-goddess-of-time-is-the-goddess-of-freedom/",
+   "title": "Kaali Is Kaala: Why the Goddess of Time Is the Goddess of Freedom",
+   "date": "2026-10-13",
+   "excerpt": "Navratri · Kaali Kaali Is Kaala: Why the Goddess of Time Is the Goddess of Freedom Kaali's name comes from Kaala, meaning Time. Understanding that connection changes how we see her",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84439,
+   "type": "page",
+   "path": "/karma-a-debt-to-repay-or-a-lesson-to-learn/",
+   "title": "Karma: A Debt to Repay or a Lesson to Learn?",
+   "date": "2026-11-16",
+   "excerpt": "Karmic Debts · Annual CTTB Retreat Karma: A Debt to Repay or a Lesson to Learn? ✦ ✦ ✦ Few words carry as much weight as karma. For many, it sounds like a ledger: good deeds rewarde",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84461,
+   "type": "page",
+   "path": "/karma-yoga-where-awareness-meets-action/",
+   "title": "Karma Yoga: Where Awareness Meets Action",
+   "date": "2026-11-20",
+   "excerpt": "Karmic Debts · Annual CTTB Retreat Karma Yoga: Where Awareness Meets Action ✦ ✦ ✦ Understanding karma is only the beginning. The deeper question is what we do with that understandi",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83678,
+   "type": "page",
+   "path": "/kedarnath-rudraprayag-retreat-early-bird-stage-2-only-camp-option/",
+   "title": "Kedarnath rudraprayag retreat early bird stage 2 only camp option",
+   "date": "2026-08-07",
+   "excerpt": "A Sacred Himalayan Odyssey Are you ready to open into an inner expansiveness like never before? Discover it at the Kedarnath–Rudraprayag Retreat Complete Journey 6th – 13th Septemb",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83585,
+   "type": "page",
+   "path": "/kedarnath-rudraprayag-retreat-earlybird-stage2/",
+   "title": "Kedarnath – Rudraprayag Retreat-earlybird-stage2",
+   "date": "2026-08-06",
+   "excerpt": "A Sacred Himalayan Odyssey Are you ready to open into an inner expansiveness like never before? Discover it at the Kedarnath–Rudraprayag Retreat Complete Journey 6th – 13th Septemb",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83589,
+   "type": "page",
+   "path": "/kedarnath-rudraprayag-retreat-final/",
+   "title": "Kedarnath – Rudraprayag Retreat-final",
+   "date": "2026-08-06",
+   "excerpt": "A Sacred Himalayan Odyssey Are you ready to open into an inner expansiveness like never before? Discover it at the Kedarnath–Rudraprayag Retreat Complete Journey 6th – 13th Septemb",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83674,
+   "type": "page",
+   "path": "/kedarnath-rudraprayag-retreat-only-camp-page/",
+   "title": "kedarnath rudraprayag retreat only camp page",
+   "date": "2026-08-07",
+   "excerpt": "A Sacred Himalayan Odyssey Are you ready to open into an inner expansiveness like never before? Discover it at the Kedarnath–Rudraprayag Retreat Complete Journey 6th – 13th Septemb",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83567,
+   "type": "page",
+   "path": "/kedarnath-rudraprayag-retreat/",
+   "title": "Kedarnath – Rudraprayag Retreat",
+   "date": "2026-08-06",
+   "excerpt": "A Sacred Himalayan Odyssey Are you ready to open into an inner expansiveness like never before? Discover it at the Kedarnath–Rudraprayag Retreat Complete Journey 6th – 13th Septemb",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84470,
+   "type": "page",
+   "path": "/kirtan-vibing-event-hyd-2027-jan/",
+   "title": "Kirtan Vibing Event HYD 2027 JAN",
+   "date": "2026-11-23",
+   "excerpt": "DEVAS UNLIMITED · HYDERABAD · LIVE IN PERSON Kirtan Vibing Come for the music. Stay for the energy. Leave with a calmer heart. Free Entry Everyone Welcome Live Musicians 6:00–7:30 ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83491,
+   "type": "page",
+   "path": "/kirtan-vibing-event/",
+   "title": "Kirtan Vibing Event",
+   "date": "2026-07-27",
+   "excerpt": "LIVE IN BENGALURU MUSIC • MANTRA • MEDITATION Kirtan Vibing Come for the music. Stay for the energy. Leave with a calmer heart. Sun, 9 Aug 2026 5:00 PM Bloom Creative Zone, Whitefi",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80703,
+   "type": "page",
+   "path": "/log-in/",
+   "title": "Log In",
+   "date": "2026-01-21",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 79933,
+   "type": "page",
+   "path": "/maharadhana-of-shakti-supreme-worship-of-the-divine-mother/",
+   "title": "Maharadhana of Shakti: Supreme worship of the divine mother",
+   "date": "2025-09-09",
+   "excerpt": "Maharadhana of Shakti – Supreme Worship of the Divine Mother Maharadhana of Shakti Supreme Worship of the Divine Mother In-Person Session Navratri Preparation Guided Practices Satv",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84285,
+   "type": "page",
+   "path": "/mantra-shakti-why-sacred-sound-changes-the-way-we-feel/",
+   "title": "Mantra Shakti: Why Sacred Sound Changes the Way We Feel",
+   "date": "2026-10-26",
+   "excerpt": "Diwali · SHREEM Sadhana Mantra Shakti: Why Sacred Sound Changes the Way We Feel ✦ ✦ ✦ Sound reaches us before thought does. A lullaby calms a child who understands no words. A fami",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77211,
+   "type": "page",
+   "path": "/meet-your-mahadoots-online/",
+   "title": "Meet your Mahadoot Online",
+   "date": "2024-04-12",
+   "excerpt": "Meet Your Mahadoot Connect with divine Mahadoots — powerful celestial beings who guide and protect humanity on the spiritual journey. Register for the Session Who is a Mahadoot? Th",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 31665,
+   "type": "page",
+   "path": "/my-account/",
+   "title": "My account",
+   "date": "2021-01-12",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 83022,
+   "type": "page",
+   "path": "/mystic-kannur-retreat-eb-stage2/",
+   "title": "Mystic Kannur Retreat eb stage2",
+   "date": "2026-05-29",
+   "excerpt": "What if four days of a Spiritual Retreat change your life forever? Mystic Kannur Retreat The Goddess, the Monsoon & You 2 July – 5 July 2026 4 Days & 3 Nights Vaidekam Resorts, Kan",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83038,
+   "type": "page",
+   "path": "/mystic-kannur-retreat-final/",
+   "title": "Mystic Kannur Retreat final",
+   "date": "2026-05-29",
+   "excerpt": "What if four days of a Spiritual Retreat change your life forever? Mystic Kannur Retreat The Goddess, the Monsoon & You 2 July – 5 July 2026 4 Days & 3 Nights Vaidekam Resorts, Kan",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77384,
+   "type": "page",
+   "path": "/naad-sadhana-classes/",
+   "title": "Naad Sadhana Classes",
+   "date": "2024-04-13",
+   "excerpt": "Naad Sadhana Classes Explore music as a sacred spiritual practice and discover the transformative power of creativity through meditation and classical singing. Register for the Cla",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83218,
+   "type": "page",
+   "path": "/naad-sadhana-course/",
+   "title": "Naad Sadhana course",
+   "date": "2026-06-16",
+   "excerpt": "♩ ♪ ♫ ♬ Naad Sadhana Now Enrolling · Sacred Course Launch 🪘 🎵 🎶 🪗 🎼 ✦ Sacred Course Launch ✦ Naad Sadhana नाद साधना Naad Sadhana begins where music becomes more than conventional l",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77403,
+   "type": "page",
+   "path": "/naada-detox/",
+   "title": "Naada Detox",
+   "date": "2024-04-13",
+   "excerpt": "Payment Type Price Within India (₹) INR 2700 International (US $) USD 55 Make an Appointment Payment Options Naada Detox Experience powerful multidimensional sound healing through ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81521,
+   "type": "page",
+   "path": "/nataraja-naadbrahma-video/",
+   "title": "Nataraja Naadbrahma video",
+   "date": "2026-03-05",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81523,
+   "type": "page",
+   "path": "/nataraja-naadbrahma-video_formpage/",
+   "title": "Nataraja Naadbrahma video_formpage",
+   "date": "2026-03-05",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80704,
+   "type": "page",
+   "path": "/password-reset/",
+   "title": "Password Reset",
+   "date": "2026-01-21",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 80603,
+   "type": "page",
+   "path": "/payment_successful/",
+   "title": "Payment_successful",
+   "date": "2026-01-12",
+   "excerpt": "Thank you for registering Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 3,
+   "type": "page",
+   "path": "/privacy-policy/",
+   "title": "Privacy policy",
+   "date": "2020-02-06",
+   "excerpt": "What We Collect You will be required to provide us with your name and other details, including but not limited to, e-mail, contact address, and phone number. We may collect the fol",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80707,
+   "type": "page",
+   "path": "/profile/",
+   "title": "Profile",
+   "date": "2026-01-21",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 84271,
+   "type": "page",
+   "path": "/purnatvam-the-fullness-you-were-never-missing/",
+   "title": "Purnatvam: The Fullness You Were Never Missing",
+   "date": "2026-10-26",
+   "excerpt": "Diwali · Lakshmi Tattva Purnatvam: The Fullness You Were Never Missing ✦ ✦ ✦ Think of the last time you felt completely at ease. Perhaps it was a quiet morning with a cup of tea, a",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80645,
+   "type": "page",
+   "path": "/qr_verification/",
+   "title": "qr_verification",
+   "date": "2026-01-12",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80705,
+   "type": "page",
+   "path": "/register/",
+   "title": "Register",
+   "date": "2026-01-21",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 77358,
+   "type": "page",
+   "path": "/restoration-detox/",
+   "title": "Restoration Detox",
+   "date": "2024-04-13",
+   "excerpt": "Restoration Detoxification Experience powerful energetic rejuvenation through the Devic Restoration Detoxification that restores balance to the emotional, mental and spiritual bodi",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77359,
+   "type": "page",
+   "path": "/restoration-session/",
+   "title": "Restoration Session",
+   "date": "2024-04-13",
+   "excerpt": "Devic Makeover Session Restore your original Divine splendor through guided meditation and Devic restoration sessions. Register now Duration 25 Minutes Delivery Mode Online Within ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78282,
+   "type": "page",
+   "path": "/return-refund-policy/",
+   "title": "Return & Refund policy",
+   "date": "2024-05-17",
+   "excerpt": "Return & Refund policy Thank you for choosing Devas Unlimited. We appreciate your business and are committed to providing you with high-quality services and excellent customer supp",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81169,
+   "type": "page",
+   "path": "/sacred-boundaries-protecting-your-energy-and-spirit-video/",
+   "title": "Sacred Boundaries Protecting your Energy and Spirit video",
+   "date": "2026-02-17",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79521,
+   "type": "page",
+   "path": "/sacred-boundaries-protecting-your-energy-and-spirit/",
+   "title": "Sacred Boundaries: Protecting Your Energy and Spirit.",
+   "date": "2025-06-16",
+   "excerpt": "Sacred Boundaries: Protecting Your Energy and Spirit Event Overview: Tired of feeling drained? Learn to shield your spirit, space, and loved ones. In today's fast-paced world, prot",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81174,
+   "type": "page",
+   "path": "/sacred-boundaries-protecting-your-energy-and-spirit_formpage/",
+   "title": "Sacred Boundaries Protecting your Energy and Spirit_formpage",
+   "date": "2026-02-17",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77382,
+   "type": "page",
+   "path": "/sadhana-classes/",
+   "title": "Sadhana Classes",
+   "date": "2024-04-13",
+   "excerpt": "Sadhana Classes Deepen your spiritual discipline and strengthen your connection to the source through structured practices and guided meditations. Register for the Class Duration 1",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82779,
+   "type": "page",
+   "path": "/self-love-bootcamp-6-video_formpage-2/",
+   "title": "Self love bootcamp 6 video_formpage",
+   "date": "2026-05-12",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81938,
+   "type": "page",
+   "path": "/self-love-bootcamp-l1-c5-video_formpage-2/",
+   "title": "Self love bootcamp level1 - class5 video_formpage",
+   "date": "2026-03-26",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81939,
+   "type": "page",
+   "path": "/self-love-bootcamp-l1-c5/",
+   "title": "Self love bootcamp l1 - class5 video",
+   "date": "2026-03-26",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82020,
+   "type": "page",
+   "path": "/self-love-bootcamp-l1-class1-video/",
+   "title": "Self love bootcamp l1 - class1 video",
+   "date": "2026-03-27",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82004,
+   "type": "page",
+   "path": "/self-love-bootcamp-l1-class2-video/",
+   "title": "Self love bootcamp l1 - class2 video",
+   "date": "2026-03-27",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81989,
+   "type": "page",
+   "path": "/self-love-bootcamp-l1-class3-video/",
+   "title": "Self love bootcamp l1 - class3 video",
+   "date": "2026-03-27",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81976,
+   "type": "page",
+   "path": "/self-love-bootcamp-l1-class4-video/",
+   "title": "Self love bootcamp l1 - class4 video",
+   "date": "2026-03-27",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82778,
+   "type": "page",
+   "path": "/self-love-bootcamp-level-6-video/",
+   "title": "Self love bootcamp level 6 video",
+   "date": "2026-05-12",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82022,
+   "type": "page",
+   "path": "/self-love-bootcamp-level1-class1-video_formpage/",
+   "title": "Self love bootcamp level1 - class1 video_formpage",
+   "date": "2026-03-27",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 82009,
+   "type": "page",
+   "path": "/self-love-bootcamp-level1-class2-video_formpage/",
+   "title": "Self love bootcamp level1 - class2 video_formpage",
+   "date": "2026-03-27",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81994,
+   "type": "page",
+   "path": "/self-love-bootcamp-level1-class3-video_formpage/",
+   "title": "Self love bootcamp level1 - class3 video_formpage",
+   "date": "2026-03-27",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81981,
+   "type": "page",
+   "path": "/self-love-bootcamp-level1-class4-video_formpage/",
+   "title": "Self love bootcamp level1 - class4 video_formpage",
+   "date": "2026-03-27",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80089,
+   "type": "page",
+   "path": "/self-love-bootcamp-mirror-mirror-on-the-wall-i-am-divine-afterall-2/",
+   "title": "Self-Love Bootcamp: Mirror Mirror on the Wall, I am Divine Afterall...",
+   "date": "2025-11-05",
+   "excerpt": "Self-Love Bootcamp — Level 1: Foundations of Self-Love Self-Love Bootcamp Mirror Mirror on the Wall, I am Divine Afterall Level 1: Foundations of Self-Love (Basic) Duration: 3 mont",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79976,
+   "type": "page",
+   "path": "/self-love-bootcamp-mirror-mirror-on-the-wall-i-am-divine-afterall/",
+   "title": "Self Love Bootcamp: Mirror Mirror on the Wall, I am Divine Afterall",
+   "date": "2025-09-26",
+   "excerpt": "Self Love Bootcamp – Mirror Mirror on the Wall, I am Divine Afterall Self Love Bootcamp Mirror Mirror on the Wall, I am Divine Afterall Level 1: Foundations Level 2: Deepening Leve",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81823,
+   "type": "page",
+   "path": "/self-love-bootcamp/",
+   "title": "self love bootcamp",
+   "date": "2026-03-16",
+   "excerpt": "Self-Love Bootcamp Mirror Mirror on the Wall, I am Divine Afterall Level 1: Foundations of Self-Love (Basic) Duration: 3 months (2 sessions/month), 60–75 mins per session Audience:",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77398,
+   "type": "page",
+   "path": "/services/",
+   "title": "Services",
+   "date": "2024-04-16",
+   "excerpt": "Explore Our Services Discover offerings across guidance, spiritual practice, and cleansing work.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 31662,
+   "type": "page",
+   "path": "/shop/",
+   "title": "Shop",
+   "date": "2021-01-12",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": true
+  },
+  {
+   "id": 80950,
+   "type": "page",
+   "path": "/shop_us/",
+   "title": "shop us",
+   "date": "2026-02-03",
+   "excerpt": "Digital Recordings Store Transform Your Inner World Premium guided recordings for deep clarity, inner alignment, and conscious living — available instantly after purchase, yours fo",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84410,
+   "type": "page",
+   "path": "/shreem-embody-the-lakshmi-tattva-event-video/",
+   "title": "Shreem Embody the Lakshmi Tattva Event video",
+   "date": "2026-11-13",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84411,
+   "type": "page",
+   "path": "/shreem-embody-the-lakshmi-tattva-event-video_formpage/",
+   "title": "Shreem Embody the Lakshmi Tattva Event video_formpage",
+   "date": "2026-11-13",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84210,
+   "type": "page",
+   "path": "/shreem-embody-the-lakshmi-tattva/",
+   "title": "SHREEM: Embody the Lakshmi Tattva",
+   "date": "2026-10-22",
+   "excerpt": "❀ Devas Unlimited · Diwali Special Sadhana A Sacred Invitation to the Heart SHREEM: Embody the Lakshmi Tattva Beyond Duality. Into Awareness. What if your prayers and chants could ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80069,
+   "type": "page",
+   "path": "/shreem-upasana-downloads/",
+   "title": "Shreem Upasana Downloads",
+   "date": "2025-10-17",
+   "excerpt": "Shreem Upāsanā — Video Downloads Shreem Upāsanā — Video Downloads You can now watch or download the recording below. Note: The event is copyrighted by Devas Unlimited. Kindly do no",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80039,
+   "type": "page",
+   "path": "/shreem-upasana-the-thread-of-divine-abundance/",
+   "title": "Shreem Upāsanā: The Thread of Divine Abundance",
+   "date": "2025-10-14",
+   "excerpt": "Shreem Upāsanā — The Thread of Divine Abundance Shreem Upāsanā: The Thread of Divine Abundance Weave Her sacred vibration through your thoughts, home, and heart. The annual festiva",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84123,
+   "type": "page",
+   "path": "/silence-dissolution-expansion-integration-a-walk-through-the-four-stages/",
+   "title": "Silence, Dissolution, Expansion, Integration: A Walk Through the Four Stages",
+   "date": "2026-10-13",
+   "excerpt": "Navratri · Kaali Silence, Dissolution, Expansion, Integration: A Walk Through the Four Stages The KAALI Navratri experience moves through four stages. Here is what each one means a",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77405,
+   "type": "page",
+   "path": "/soul-retrieval/",
+   "title": "Soul Retrieval",
+   "date": "2024-04-13",
+   "excerpt": "Soul Retrieval with Ruth Harris Restore missing parts of your soul and begin a deep process of healing and integration through this powerful shamanic practice. Register now Session",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79944,
+   "type": "page",
+   "path": "/speak-to-your-body-deva/",
+   "title": "Speak to Your Body Deva",
+   "date": "2025-09-11",
+   "excerpt": "Speak to Your Body Deva Your body is far more than a physical vessel — it holds profound intelligence and wisdom about what it needs to thrive. Register for the Session Duration 45",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77406,
+   "type": "page",
+   "path": "/special-devic-healing-class/",
+   "title": "Special Devic Healing Class",
+   "date": "2024-04-13",
+   "excerpt": "Special Devic Healing Classes Learn powerful spiritual techniques to release trauma, forgive deeply, and remove energetic blocks that prevent connection with the divine realm. Regi",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78092,
+   "type": "page",
+   "path": "/temp-gc/",
+   "title": "temp-gc",
+   "date": "2024-04-17",
+   "excerpt": "Inner Wellbeing Through Devic Guidance Services Visit Store",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77746,
+   "type": "page",
+   "path": "/terms-conditions/",
+   "title": "Terms & Conditions",
+   "date": "2024-04-14",
+   "excerpt": "Terms And Conditions (Products) Please read these terms of use of Devasunlimited.com carefully before using the website. These terms and conditions apply to the use of Devasunlimit",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81576,
+   "type": "page",
+   "path": "/testing-page/",
+   "title": "testing page",
+   "date": "2026-03-06",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83412,
+   "type": "page",
+   "path": "/the-12-sacred-names-of-goddess-varahi/",
+   "title": "The 12 Sacred Names of Goddess Vārāhī",
+   "date": "2026-07-16",
+   "excerpt": "The 12 Sacred Names of Goddess Vārāhī – Devas Unlimited Devas Unlimited · Śakti Sādhanā The 12 Sacred Names of Goddess Vārāhī A Spiritual Shield of Courage, Protection, and Divine ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83941,
+   "type": "page",
+   "path": "/the-4-step-reset-a-simple-way-to-stop-a-spiral-in-its-tracks/",
+   "title": "The 4-Step Reset: A Simple Way to Stop a Spiral in Its Tracks",
+   "date": "2026-09-21",
+   "excerpt": "The 4-Step Reset: A Simple Way to Stop a Spiral in Its Tracks It usually begins with a single sentence: \"I failed one exam, so I will never succeed.\" Within seconds, that sentence ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83483,
+   "type": "page",
+   "path": "/the-ego-trap-in-relationships-why-peace-keeps-depending-on-someone-else-changing/",
+   "title": "The Ego Trap in Relationships: Why Peace Keeps Depending on Someone Else Changing",
+   "date": "2026-07-23",
+   "excerpt": "The Ego Trap in Relationships – Devas Unlimited Devas Unlimited · Inner Work The Ego Trap in Relationships Why Peace Keeps Depending on Someone Else Changing Noticing the quiet con",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83502,
+   "type": "page",
+   "path": "/the-ego-trap-video/",
+   "title": "The Ego Trap video",
+   "date": "2026-07-27",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83503,
+   "type": "page",
+   "path": "/the-ego-trap-video_formpage/",
+   "title": "The Ego Trap video_formpage",
+   "date": "2026-07-27",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83475,
+   "type": "page",
+   "path": "/the-ego-trap-when-old-pain-becomes-who-you-think-you-are/",
+   "title": "The Ego Trap: When Old Pain Becomes Who You Think You Are",
+   "date": "2026-07-23",
+   "excerpt": "The Ego Trap – Devas Unlimited Devas Unlimited · Inner Work The Ego Trap When Old Pain Becomes Who You Think You Are What if the wound isn't the problem — the identity built around",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83388,
+   "type": "page",
+   "path": "/the-ego-trap/",
+   "title": "The Ego Trap",
+   "date": "2026-07-14",
+   "excerpt": "An Online Workshop The Ego Trap Finding Light Beyond Pain — The Phyllis Krystal Method Recognize the hidden ego patterns that keep emotional pain alive — and identify the ties to c",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84426,
+   "type": "page",
+   "path": "/the-same-story-different-faces-why-life-keeps-repeating-its-lessons/",
+   "title": "the same story different faces why life keeps repeating its lessons",
+   "date": "2026-11-13",
+   "excerpt": "Karmic Debts · Annual CTTB Retreat The Same Story, Different Faces: Why Life Keeps Repeating Its Lessons ✦ ✦ ✦ Why do certain relationships seem to bring the same difficulties, eve",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84453,
+   "type": "page",
+   "path": "/the-six-faces-of-karmic-debt/",
+   "title": "The Six Faces of Karmic Debt",
+   "date": "2026-11-18",
+   "excerpt": "Karmic Debts · Annual CTTB Retreat The Six Faces of Karmic Debt ✦ ✦ ✦ Not all karmic debts take the same form. A relationship that keeps repeating, a fear that arrives unannounced,",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83884,
+   "type": "page",
+   "path": "/the-thought-traps-destroy-them-and-balance-the-mind/",
+   "title": "the-thought-traps-destroy-them-and-balance-the-mind",
+   "date": "2026-09-17",
+   "excerpt": "Devas Unlimited Live Online Workshop Finding Light Beyond Pain: The Phyllis Krystal Method The Thought Traps Destroy them and balance the mind 10 Cognitive Distortions & 20 Cogniti",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83989,
+   "type": "page",
+   "path": "/the-thought-traps-event-video/",
+   "title": "The Thought Traps Event video",
+   "date": "2026-09-28",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83990,
+   "type": "page",
+   "path": "/the-thought-traps-event-video_formpage/",
+   "title": "The Thought Traps Event video_formpage",
+   "date": "2026-09-28",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83934,
+   "type": "page",
+   "path": "/the-thought-traps-why-your-mind-plays-tricks-on-you/",
+   "title": "The Thought Traps: Why Your Mind Plays Tricks on You",
+   "date": "2026-09-21",
+   "excerpt": "The Thought Traps: Why Your Mind Plays Tricks on You (And Where to Start) You made one small mistake this morning. By evening, your mind had turned it into a verdict on your entire",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81478,
+   "type": "page",
+   "path": "/tri-shakti-saadhana-video/",
+   "title": "Tri-Shakti Saadhana video",
+   "date": "2026-03-05",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81483,
+   "type": "page",
+   "path": "/tri-shakti-saadhana-video_formpage/",
+   "title": "Tri-Shakti Saadhana video_formpage",
+   "date": "2026-03-05",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 78675,
+   "type": "page",
+   "path": "/tri-shakti-sadhana/",
+   "title": "Tri-Shakti Sadhana",
+   "date": "2024-09-25",
+   "excerpt": "Event Overview: Unlock the divine feminine energies of Durga, Lakshmi, and Saraswati in this transformative spiritual journey. Through the powerful combination of Nyasa, meditation",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83533,
+   "type": "page",
+   "path": "/vaikuntha-vasa-day-retreat/",
+   "title": "Vaikuntha vasa day retreat",
+   "date": "2026-07-30",
+   "excerpt": "Dial D for Devas Vaikuntha Vasa One Day with Vishnu on Ekadashi 📅 Sunday, 23 August 2026 🕒 10:30 AM – 3:30 PM 📍 Mangalya Farmhouse, Krishnagiri Reserve Your Place Come, Dwell in Va",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83423,
+   "type": "page",
+   "path": "/varahi-kavacham-the-divine-armor-of-the-mother/",
+   "title": "Vārāhī Kavacham: The Divine Armor of the Mother",
+   "date": "2026-07-17",
+   "excerpt": "Vārāhī Kavacham – Devas Unlimited Devas Unlimited · Śakti Sādhanā Vārāhī Kavacham The Divine Armor of the Mother Every seeker needs protection. Not only from outer challenges, but ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83404,
+   "type": "page",
+   "path": "/varahi-navaratri-blog/",
+   "title": "Varahi Navaratri Blog",
+   "date": "2026-07-15",
+   "excerpt": "Vārāhī Navarātri – Devas Unlimited Devas Unlimited · Śakti Sādhanā Vārāhī Navarātri The Fierce Grace of the Boar-Faced Mother Her Blessings 🔥 She brings courage during fear and ste",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83449,
+   "type": "page",
+   "path": "/varahi-navaratri-video/",
+   "title": "Varahi Navaratri video",
+   "date": "2026-07-22",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83450,
+   "type": "page",
+   "path": "/varahi-navaratri-video_formpage/",
+   "title": "Varahi Navaratri video_formpage",
+   "date": "2026-07-22",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83350,
+   "type": "page",
+   "path": "/varahi-navaratri/",
+   "title": "varahi navaratri",
+   "date": "2026-07-08",
+   "excerpt": "Heal with Vārāhī Devī — Registration ĀṢĀḌHA · GUPTA NAVARĀTRI Heal with Vārāhī Devī Awaken Inner Strength, Courage & Divine Protection Online Session July 18th · 6 – 7 PM IST Regis",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81491,
+   "type": "page",
+   "path": "/varahi-navratri-secrets-of-the-divine-commander-video/",
+   "title": "Varahi Navratri : Secrets of the Divine Commander video",
+   "date": "2026-03-05",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81493,
+   "type": "page",
+   "path": "/varahi-navratri-secrets-of-the-divine-commander-video_formpage/",
+   "title": "Varahi Navratri : Secrets of the Divine Commander video_formpage",
+   "date": "2026-03-05",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84401,
+   "type": "page",
+   "path": "/vietnam-retreat-early-bird-stage-1/",
+   "title": "Vietnam Retreat early bird stage 1",
+   "date": "2026-11-26",
+   "excerpt": "Devas Unlimited Your stay Itinerary Gallery Register ↗ A spiritual retreat in Phu Quoc, Vietnam Uttarayan A New Beginning Six days of culture, celebration, spiritual connection and",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84524,
+   "type": "page",
+   "path": "/vietnam-retreat-early-bird-stage-2/",
+   "title": "Vietnam Retreat early bird stage 2",
+   "date": "2026-11-26",
+   "excerpt": "Devas Unlimited Your stay Itinerary Gallery Register ↗ A spiritual retreat in Phu Quoc, Vietnam Uttarayan A New Beginning Six days of culture, celebration, spiritual connection and",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84529,
+   "type": "page",
+   "path": "/vietnam-retreat-final-stage/",
+   "title": "Vietnam Retreat final stage",
+   "date": "2026-11-26",
+   "excerpt": "Devas Unlimited Your stay Itinerary Gallery Register ↗ A spiritual retreat in Phu Quoc, Vietnam Uttarayan A New Beginning Six days of culture, celebration, spiritual connection and",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81275,
+   "type": "page",
+   "path": "/whats-new/",
+   "title": "Whats new",
+   "date": "2026-02-20",
+   "excerpt": "What’s New New retreats, events, crystal collections, and important announcements — curated in one place so you can check in anytime. Retreats Events Crystals Announcements Retreat",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81186,
+   "type": "page",
+   "path": "/when-awareness-forgives-a-space-beyond-blame-roles-and-resistance-video/",
+   "title": "When Awareness Forgives: A space beyond Blame, Roles and Resistance video",
+   "date": "2026-02-17",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81191,
+   "type": "page",
+   "path": "/when-awareness-forgives-a-space-beyond-blame-roles-and-resistance_formpage/",
+   "title": "When Awareness Forgives: A space beyond Blame, Roles and Resistance_formpage",
+   "date": "2026-02-17",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79314,
+   "type": "page",
+   "path": "/when-awareness-forgives-a-space-beyond-blame-roles-resistance/",
+   "title": "When Awareness Forgives: A Space Beyond Blame, Roles and Resistance",
+   "date": "2025-05-09",
+   "excerpt": "When Awareness Forgives....A Space Beyond Blame, Roles, and Resistance. Event Overview: This Forgiveness Workshop is a sacred space of healing, remembrance, and inner reunion. It i",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81156,
+   "type": "page",
+   "path": "/when-awareness-speaks-anxiety-retreats-video/",
+   "title": "When Awareness speaks, Anxiety Retreats video",
+   "date": "2026-02-17",
+   "excerpt": "",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79731,
+   "type": "page",
+   "path": "/when-awareness-speaks-anxiety-retreats/",
+   "title": "When Awareness Speaks, Anxiety Retreat",
+   "date": "2025-07-14",
+   "excerpt": "When Awareness Speaks, Anxiety Retreats 🌿 When Awareness Speaks, Anxiety Retreats Have you ever wondered why, despite your best efforts, life still brings pain, chaos, and heartbre",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 81154,
+   "type": "page",
+   "path": "/when-awareness-speaks-anxiety-retreats_formpage/",
+   "title": "When Awareness speaks, Anxiety Retreats_formpage",
+   "date": "2026-02-17",
+   "excerpt": "Form unavailable in this preview Registration and contact forms are disabled in the static version of the site.",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 83978,
+   "type": "page",
+   "path": "/when-feelings-become-facts-five-thought-traps-that-shape-how-you-see-yourself/",
+   "title": "When Feelings Become Facts: Five Thought Traps That Shape How You See Yourself",
+   "date": "2026-09-23",
+   "excerpt": "When Feelings Become Facts: Five Thought Traps That Shape How You See Yourself \"I feel like a failure, so I must be one.\" It is one of the most convincing sentences the mind ever p",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 84108,
+   "type": "page",
+   "path": "/who-do-you-think-you-are-the-identities-we-carry-without-noticing/",
+   "title": "Who Do You Think You Are? The Identities We Carry Without Noticing",
+   "date": "2026-10-13",
+   "excerpt": "Navratri · Kaali Who Do You Think You Are? The Identities We Carry Without Noticing We spend our lives collecting roles, stories and beliefs and calling them \"me.\" This Navratri, K",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77152,
+   "type": "page",
+   "path": "/who-we-are/",
+   "title": "Who We Are",
+   "date": "2024-04-09",
+   "excerpt": "Who we are A sincere path inward Devas Unlimited is a space for inner work — rooted in integrity, pure intention, and guidance that supports real transformation. Our Story We start",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 77109,
+   "type": "post",
+   "path": "/2024/04/02/january-22-2024-devas-unlimited-by-devas-unlimited-from-ayodhya-to-today-life-lessons-with-lord-rama/",
+   "title": "From Ayodhya to Today: Life Lessons with Lord Rama",
+   "date": "2024-04-02",
+   "excerpt": "As we delve into “Rama Katha Rasavahini,” we discover Lord Rama’s profound approach to conflict and inner peace. His journey offers vital insights into resolving conflicts and main",
+   "thumb": "/wp-content/uploads/2024/04/DALL·E-2024-01-19-12.31.55-Envision-an-image-that-captures-Lord-Ramas-wisdom-and-inner-peace-amidst-conflict.-In-the-center-depict-Rama-in-a-serene-and-composed-posture-symbo-1.webp",
+   "placeholder": false
+  },
+  {
+   "id": 77103,
+   "type": "post",
+   "path": "/2024/04/02/unlocking-the-mysteries-of-dreams-a-journey-to-self-discovery/",
+   "title": "Unlocking the Mysteries of Dreams: A Journey to Self-Discovery",
+   "date": "2024-04-02",
+   "excerpt": " Closing the Chapter: Your Dream Interpretation Journey As we reach the conclusion of our series, “Unlocking the Mysteries of Dreams: A Journey to Self-Discovery,” it’s time to ref",
+   "thumb": "/wp-content/uploads/2024/04/DALL·E-2024-01-31-13.18.53-Design-an-image-that-symbolizes-the-closing-of-a-chapter-in-the-dream-interpretation-journey.-The-central-focus-is-an-open-book-or-journal-signifying-1.webp",
+   "placeholder": false
+  },
+  {
+   "id": 79091,
+   "type": "post",
+   "path": "/2025/01/22/hold-on-tight/",
+   "title": "Hold on Tight: Turning Turbulence into Triumph",
+   "date": "2025-01-22",
+   "excerpt": "Life is a rollercoaster, filled with twists, turns, and moments when everything feels out of control. But what if you could navigate these challenges with clarity, resilience, and ",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79226,
+   "type": "post",
+   "path": "/2025/03/18/devic-secret-codes-for-abundance/",
+   "title": "Devic Secret Codes for Abundance",
+   "date": "2025-03-18",
+   "excerpt": "Abundance is not just about material wealth; it is a state of being, a way of engaging with the world that allows us to experience fulfillment, generosity, and joy.",
+   "thumb": "/wp-content/uploads/2025/03/photo_2025-03-18_16-51-25.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 79243,
+   "type": "post",
+   "path": "/2025/03/19/the-power-of-asking-for-help/",
+   "title": "The Power of Asking for Help",
+   "date": "2025-03-19",
+   "excerpt": "In a world that often glorifies self-sufficiency, many people hesitate to ask for help. We are taught that independence is a sign of strength and that needing assistance somehow di",
+   "thumb": "/wp-content/uploads/2025/03/photo_2025-03-18_16-51-25.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 79256,
+   "type": "post",
+   "path": "/2025/03/21/the-how-is-upto-god/",
+   "title": "The How is upto God",
+   "date": "2025-03-21",
+   "excerpt": "One of the greatest struggles we face is the urge to control everything—constantly planning, analyzing, and worrying about how things will unfold.",
+   "thumb": "/wp-content/uploads/2025/03/photo_2025-03-18_16-51-25.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 79276,
+   "type": "post",
+   "path": "/2025/03/24/high-energy-creates-positive-outcome/",
+   "title": "High Energy Creates Positive Outcome",
+   "date": "2025-03-24",
+   "excerpt": "Energy is everything. It’s not just a spiritual concept—it’s a fundamental truth of the",
+   "thumb": "/wp-content/uploads/2025/03/photo_2025-03-18_16-51-25.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 79292,
+   "type": "post",
+   "path": "/2025/03/25/develop-an-abundance-mindset/",
+   "title": "Develop an Abundance Mindset",
+   "date": "2025-03-25",
+   "excerpt": "At the heart of every fulfilled, content, and prosperous life lies a powerful perspective",
+   "thumb": "/wp-content/uploads/2025/03/photo_2025-03-18_16-51-25.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 79287,
+   "type": "post",
+   "path": "/2025/03/25/embrace-the-power-of-deservingness/",
+   "title": "Embrace the Power of Deservingness",
+   "date": "2025-03-25",
+   "excerpt": "In the journey toward living a rich and fulfilled life—whether spiritually, emotionally, or materially",
+   "thumb": "/wp-content/uploads/2025/03/photo_2025-03-18_16-51-25.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 79486,
+   "type": "post",
+   "path": "/2025/05/29/beyond-the-personal-forgiving-life-dispelling-forgiveness-myths/",
+   "title": "Beyond the Personality: Forgiving Life & Dispelling Forgiveness Myths",
+   "date": "2025-05-29",
+   "excerpt": "At the heart of every fulfilled, content, and prosperous life lies a powerful perspective.\n\n",
+   "thumb": "/wp-content/uploads/2025/05/ChatGPT-Image-May-29-2025-12_22_51-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79475,
+   "type": "post",
+   "path": "/2025/05/29/forgiving-yourself-others-releasing-the-chains-of-the-past/",
+   "title": "Forgiving Yourself & Others: Releasing the Chains of the Past",
+   "date": "2025-05-29",
+   "excerpt": "True freedom begins when we forgive ourselves and others—not to forget, but to reclaim peace.\n\n",
+   "thumb": "/wp-content/uploads/2025/05/ChatGPT-Image-May-28-2025-02_50_17-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79469,
+   "type": "post",
+   "path": "/2025/05/29/the-transformative-journey-of-forgiveness-understanding-its-forms/",
+   "title": "The Transformative Journey of Forgiveness: Understanding Its Forms",
+   "date": "2025-05-29",
+   "excerpt": "At the heart of every fulfilled, content, and prosperous life lies a powerful perspective",
+   "thumb": "/wp-content/uploads/2025/05/Blog-Images.png",
+   "placeholder": false
+  },
+  {
+   "id": 79500,
+   "type": "post",
+   "path": "/2025/05/30/the-heavy-cost-of-unforgiveness-embracing-freedom/",
+   "title": "The Heavy Cost of Unforgiveness & Embracing Freedom",
+   "date": "2025-05-30",
+   "excerpt": "At the heart of every peaceful, healthy, and joyful life lies the choice to forgive—and let go of what no longer serves you.\n\n",
+   "thumb": "/wp-content/uploads/2025/05/ChatGPT-Image-May-30-2025-12_27_30-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79526,
+   "type": "post",
+   "path": "/2025/06/14/beyond-bad-vibes-unpacking-the-spiritual-roots-of-negative-energy/",
+   "title": "Beyond Bad Vibes: Unpacking the Spiritual Roots of Negative Energy",
+   "date": "2025-06-14",
+   "excerpt": "At the root of every vibrant, aligned, and energetically balanced life lies the awareness to notice subtle shifts—and the power to release what dims your light.\n\n",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-14-2025-03_16_31-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79549,
+   "type": "post",
+   "path": "/2025/06/16/say-goodbye-to-spiritual-fatigue-5-powerful-ways-to-recharge-your-inner-light/",
+   "title": "Say Goodbye to Spiritual Fatigue: 5 Powerful Ways to Recharge Your Inner Light",
+   "date": "2025-06-16",
+   "excerpt": "This warm, uplifting, and reflective guide gently helps you recognize spiritual exhaustion and recharge your inner light through five accessible, sacred self-care practices. Embrac",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-16-2025-03_15_22-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79576,
+   "type": "post",
+   "path": "/2025/06/18/stop-the-drain-recognizing-energetic-intrusions-protecting-your-vibration/",
+   "title": "Stop the Drain: Recognizing Energetic Intrusions & Protecting Your Vibration",
+   "date": "2025-06-18",
+   "excerpt": "This grounded yet empowering guide reveals how external energetic intrusions silently affect your mood, clarity, and well-being—and offers powerful spiritual techniques to protect,",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-18-2025-11_51_23-AM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79586,
+   "type": "post",
+   "path": "/2025/06/20/your-energy-your-rules-how-to-set-spiritual-boundaries/",
+   "title": "Deflect the Negativity: Your Blueprint for Unbreakable Boundaries and Spiritual Sovereignty",
+   "date": "2025-06-20",
+   "excerpt": "This grounded yet empowering guide helps you reclaim your energetic sovereignty by teaching you how to recognize when your boundaries are being crossed, trust your inner voice, and",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-20-2025-01_23_51-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79594,
+   "type": "post",
+   "path": "/2025/06/22/stay-strong-how-to-master-deflecting-unwanted-influences-in-your-energetic-interactions/",
+   "title": "Stay Strong: How to Master Deflecting Unwanted Influences in Your Energetic Interactions",
+   "date": "2025-06-22",
+   "excerpt": "This practical and empowering guide helps you strengthen your energetic sovereignty by teaching you how to stay grounded during interactions, recognize draining influences in real ",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-20-2025-03_41_56-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79606,
+   "type": "post",
+   "path": "/2025/06/24/home-sweet-sanctuary-cleansing-your-space-for-spiritual-harmony/",
+   "title": "Home Sweet Sanctuary: Cleansing Your Space for Spiritual Harmony",
+   "date": "2025-06-24",
+   "excerpt": "Discover how to stay grounded in challenging conversations, recognize when your energy is being drained, and gracefully deflect unwanted vibes — without guilt or conflict.\nIt’s tim",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-24-2025-03_51_33-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79614,
+   "type": "post",
+   "path": "/2025/06/26/breathe-easy-attuning-your-environment-to-foster-spiritual-peace/",
+   "title": "Breathe Easy: Attuning Your Environment to Foster Spiritual Peace",
+   "date": "2025-06-26",
+   "excerpt": "Discover how to infuse your home and surroundings with high-vibration energy. Learn practical ways to arrange your space, use living elements, crystals, and daily intentions to cre",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-26-2025-01_54_05-PM-e1750927466659.png",
+   "placeholder": false
+  },
+  {
+   "id": 79621,
+   "type": "post",
+   "path": "/2025/06/27/pawsitive-energy-protecting-your-beloved-pets-from-bad-vibes/",
+   "title": "Pawsitive Energy: Protecting Your Beloved Pets from Bad Vibes",
+   "date": "2025-06-27",
+   "excerpt": "Your furry friends absorb your energy! Learn simple ways to shield them from negativity and boost their well-being.",
+   "thumb": "/wp-content/uploads/2025/06/ChatGPT-Image-Jun-27-2025-04_29_50-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79692,
+   "type": "post",
+   "path": "/2025/07/08/are-you-carrying-invisible-baggage/",
+   "title": "Are You Carrying Invisible Baggage?",
+   "date": "2025-07-08",
+   "excerpt": "Your furry friends absorb your energy! Learn simple ways to shield them from negativity and boost their well-being.",
+   "thumb": "/wp-content/uploads/2025/07/ChatGPT-Image-Jul-8-2025-04_20_20-PM-1.png",
+   "placeholder": false
+  },
+  {
+   "id": 79698,
+   "type": "post",
+   "path": "/2025/07/09/relationship-patterns/",
+   "title": "Relationship Patterns",
+   "date": "2025-07-09",
+   "excerpt": "Infographic: Unraveling Relationship Patterns 🔗 Relationship Patterns 🔗 Unveiling Control, Attachment, & Dependency 🤔 Ever Feel Like Your Relationships Follow a Script? We all carr",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79713,
+   "type": "post",
+   "path": "/2025/07/11/79713-2/",
+   "title": "The Grip of Control",
+   "date": "2025-07-11",
+   "excerpt": "How It Shapes Your Relationships and How to Break Free",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79753,
+   "type": "post",
+   "path": "/2025/07/15/feeling-overwhelmed-discover-ancient-wisdom-for-todays-stress/",
+   "title": "Feeling Overwhelmed? Discover Ancient Wisdom for Today's Stress",
+   "date": "2025-07-15",
+   "excerpt": "Are you constantly running on empty, feeling a knot of worry in your stomach? Do endless to-do lists, social media comparisons, the relentless news cycle, or even just daily commut",
+   "thumb": "/wp-content/uploads/2025/07/ChatGPT-Image-Jul-15-2025-12_20_25-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 79760,
+   "type": "post",
+   "path": "/2025/07/16/elementor-79760/",
+   "title": "The Bonds of Attachment — Navigating Healthy vs. Unhealthy Connection",
+   "date": "2025-07-16",
+   "excerpt": "Having explored the dynamics of Control in relationships in the previous post, this section now turns to the powerful force of Attachment in relationships. While attachment reflect",
+   "thumb": "https://placehold.co/800x260/00796b/fdfaf6?text=The+Bonds+of+Attachment",
+   "placeholder": false
+  },
+  {
+   "id": 79774,
+   "type": "post",
+   "path": "/2025/07/17/why-me-unpacking-the-pain-when-youre-doing-everything-right/",
+   "title": "Why Me?",
+   "date": "2025-07-17",
+   "excerpt": "You do everything by the book. You pay your bills on time, you show up for your friends, you pour your energy into your work, you treat people with kindness. You follow the unwritt",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79783,
+   "type": "post",
+   "path": "/2025/07/18/tired-of-the-cycle/",
+   "title": "Tired of the Cycle?",
+   "date": "2025-07-18",
+   "excerpt": "Eastern Wisdom: Breaking Free from Pain and Worry Tired of the Cycle? Eastern Wisdom on Breaking Free from Pain and Worry The Buddhist View: Understanding Dukkha Buddhism begins wi",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79801,
+   "type": "post",
+   "path": "/2025/07/21/finding-strength-when-life-hits-hard/",
+   "title": "Finding Strength When Life Hits Hard",
+   "date": "2025-07-21",
+   "excerpt": "When stress, anxiety, and helplessness overwhelm, ancient wisdom offers powerful frameworks for navigating adversity. This guide explores four traditions that transform suffering i",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79822,
+   "type": "post",
+   "path": "/2025/07/29/what-if-your-hardest-times-are-your-greatest-teachers/",
+   "title": "What If Your Hardest Times Are Your Greatest Teachers?",
+   "date": "2025-07-29",
+   "excerpt": "The Crucible of Growth: What If Your Hardest Times Are Your Greatest Teachers? What If Your Hardest Times Are Your Greatest Teachers? We've seen how different traditions explain su",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 79829,
+   "type": "post",
+   "path": "/2025/07/30/stop-reacting-start-responding/",
+   "title": "Stop Reacting, Start Responding",
+   "date": "2025-07-30",
+   "excerpt": "Stop Reacting, Start Responding 🧘‍♀️ Stop Reacting, Start Responding: How to Find Unshakable Calm in Chaos Having explored timeless practices for inner peace, we now delve into the",
+   "thumb": "https://sdmntprwestus.oaiusercontent.com/files/00000000-481c-6230-9974-8b39efef2542/raw?se=2025-07-30T11%3A53%3A54Z&sp=r&sv=2024-08-04&sr=b&scid=1511ec7c-908c-5bf8-94f3-da70f835bd49&skoid=b0fd38cc-3d33-418f-920e-4798de4acdd1&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-07-29T18%3A53%3A15Z&ske=2025-07-30T18%3A53%3A15Z&sks=b&skv=2024-08-04&sig=q0hjUwPb4ZQalzNQU2SAdIzhBYBssfsdbb8WYuYq/vU%3D",
+   "placeholder": false
+  },
+  {
+   "id": 79838,
+   "type": "post",
+   "path": "/2025/07/31/youre-not-alone-finding-your-story-in-the-wisdom-of-ages/",
+   "title": "You’re Not Alone: Finding Your Story in the Wisdom of Ages",
+   "date": "2025-07-31",
+   "excerpt": "We've journeyed through understanding suffering, finding strength, cultivating peace, and discovering purpose. Now, let's address a common feeling that often accompanies these stru",
+   "thumb": "https://sdmntprwestus2.oaiusercontent.com/files/00000000-5914-61f8-9eea-7327df1ae4f6/raw?se=2025-07-31T11%3A39%3A07Z&sp=r&sv=2024-08-04&sr=b&scid=d884e771-313d-5a34-b7b7-441085db1f58&skoid=7399a3a4-0259-4d43-bcd6-a56ceeb4c28b&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-07-31T08%3A37%3A26Z&ske=2025-08-01T08%3A37%3A26Z&sks=b&skv=2024-08-04&sig=Jr8IUmf4EQYmA9QTO0w2rWVLPGdYNNbGrd6WmWNJ6ws%3D",
+   "placeholder": false
+  },
+  {
+   "id": 79850,
+   "type": "post",
+   "path": "/2025/08/01/ready-for-a-deeper-peace/",
+   "title": "Ready for a Deeper Peace?",
+   "date": "2025-08-01",
+   "excerpt": "Through our blog series, we've journeyed together, exploring the nature of suffering and its purpose. We've uncovered timeless practices for inner peace, equanimity, and meaning. W",
+   "thumb": null,
+   "placeholder": false
+  },
+  {
+   "id": 80025,
+   "type": "post",
+   "path": "/2025/10/13/dhanteras-worshipping-the-divine-trinity-of-abundance/",
+   "title": "Dhanteras: Worshipping the Divine Trinity of Abundance",
+   "date": "2025-10-13",
+   "excerpt": "Shreem: The Energy of Goddess Lakshmi Shreem is the vibration or primordial sound of Goddess Lakshmi, symbolizing the natural harmony, beauty, and abundance of existence. Lakshmi i",
+   "thumb": "/wp-content/uploads/2025/10/Gemini_Generated_Image_vlioblvlioblvlio.png",
+   "placeholder": false
+  },
+  {
+   "id": 80033,
+   "type": "post",
+   "path": "/2025/10/14/inner-fire-outer-radiance-the-choti-diwali-sadhana-of-lord-krishna/",
+   "title": "Inner Fire & Outer Radiance: The Choti Diwali Sadhana of Lord Krishna",
+   "date": "2025-10-14",
+   "excerpt": "The spiritual acceleration of the Shreem Upāsanā moves powerfully from Dhanteras into its second, crucial phase: Choti Diwali , also known as Narak Chaturdashi . If Dhanteras was a",
+   "thumb": "/wp-content/uploads/2025/10/krish.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80063,
+   "type": "post",
+   "path": "/2025/10/15/lakshmis-11-days-the-power-of-beejaksharas-and-divine-oneness/",
+   "title": "Lakshmi's 11 Days: The Power of Beejaksharas and Divine Oneness",
+   "date": "2025-10-15",
+   "excerpt": "Having purified our inner and outer selves on Choti Diwali, we now stand at the threshold of the most potent phase of the Shreem Upāsanā: the ten-day intensive dedication to Goddes",
+   "thumb": "/wp-content/uploads/2025/10/ChatGPT-Image-Oct-15-2025-05_10_59-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80131,
+   "type": "post",
+   "path": "/2025/11/11/1111-make-a-wish-your-journey-to-radical-self-love-starts-now/",
+   "title": "11:11 Make a Wish: Your Journey to Radical Self-Love Starts Now",
+   "date": "2025-11-11",
+   "excerpt": "A Divine Invitation: Your Self-Worth is Non-Negotiable Look at the clock right now. If it’s near 11:11 , you know what that moment feels like—a little nudge, a pause, and the silen",
+   "thumb": "/wp-content/uploads/2025/11/ChatGPT-Image-Nov-11-2025-03_33_21-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80137,
+   "type": "post",
+   "path": "/2025/11/12/the-invisible-saboteur-why-your-inner-critic-isnt-the-problem-and-how-to-change-it/",
+   "title": "The Invisible Saboteur: Why Your Inner Critic Isn't the Problem (And How to Change It)",
+   "date": "2025-11-12",
+   "excerpt": "Mirror, Mirror: The Most Damaging Dialogue You Have How often have you caught yourself thinking: “I shouldn’t have said that,” “Why am I so behind?” or “I’m just not good enough?” ",
+   "thumb": "/wp-content/uploads/2025/11/ChatGPT-Image-Nov-12-2025-05_09_46-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80149,
+   "type": "post",
+   "path": "/2025/11/14/start-your-self-love-journey-tomorrow-the-final-countdown/",
+   "title": "Start Your Self-Love Journey Tomorrow: The Final Countdown",
+   "date": "2025-11-14",
+   "excerpt": "Sunday is the Day: Are You Ready to Claim Your Divinity? The moment has arrived. Tomorrow, Sunday, November 16th , the Self-Love Bootcamp: Level 1 officially begins! If you’ve been",
+   "thumb": "/wp-content/uploads/2025/11/ChatGPT-Image-Nov-14-2025-05_31_48-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80143,
+   "type": "post",
+   "path": "/2025/11/14/the-final-wall-why-you-resist-the-self-love-you-deserve-and-how-to-break-through/",
+   "title": "The Final Wall: Why You Resist the Self-Love You Deserve (and How to Break Through)",
+   "date": "2025-11-14",
+   "excerpt": "The Comfort of the Struggle You know you need change. You've read the books, listened to the podcasts, and seen the clear outcomes of the Self-Love Bootcamp. Yet, if you haven't re",
+   "thumb": "/wp-content/uploads/2025/11/ChatGPT-Image-Nov-14-2025-11_32_58-AM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80186,
+   "type": "post",
+   "path": "/2025/11/19/when-self-love-remains-out-of-reach-uncovering-the-hidden-tethers/",
+   "title": "When Self-Love Remains Out of Reach: Uncovering the Hidden Tethers",
+   "date": "2025-11-19",
+   "excerpt": "Self-love is a widely celebrated ideal, but embodying it—living it authentically—often feels elusive . Many struggle in isolation with stress, anxiety, and patterns of overthinking",
+   "thumb": "/wp-content/uploads/2025/11/ChatGPT-Image-Nov-19-2025-02_22_26-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80193,
+   "type": "post",
+   "path": "/2025/11/21/catch-the-wave-self-love-bootcamp-kicks-off-module-1-recording-available-now/",
+   "title": "Catch the Wave! Self-Love Bootcamp Kicks Off —Module 1 Recording Available Now",
+   "date": "2025-11-21",
+   "excerpt": "🌟 Week 1 Reflection: The Walls Are Softening The Self-Love Bootcamp officially launched on November 16th, and the energy from Session 1 was incredible. We set a strong, profound fo",
+   "thumb": "/wp-content/uploads/2025/11/ChatGPT-Image-Nov-21-2025-03_14_03-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80210,
+   "type": "post",
+   "path": "/2025/11/28/finding-light-beyond-the-pain-unlocking-freedom-with-the-phyllis-krystal-method-naadbrahma/",
+   "title": "Finding Light Beyond the Pain: Unlocking Freedom with the Phyllis Krystal Method & Naadbrahma",
+   "date": "2025-11-28",
+   "excerpt": "In a world that constantly demands our attention, our energy, and often our peace, it's easy to feel overwhelmed. Stress, anxiety, and that relentless mental chatter known as \"over",
+   "thumb": "/wp-content/uploads/2025/11/BANNER.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80217,
+   "type": "post",
+   "path": "/2025/12/10/the-invisible-ceiling-why-you-keep-sabotaging-your-own-success/",
+   "title": "The Invisible Ceiling: Why You Keep Sabotaging Your Own Success.",
+   "date": "2025-12-10",
+   "excerpt": "Do you ever feel like you are standing in your own way? You set clear, exciting goals for your career, health, or relationships, and yet, when you get close to success, an unseen f",
+   "thumb": "/wp-content/uploads/2025/12/SHADOW.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80223,
+   "type": "post",
+   "path": "/2025/12/11/the-shadow-that-directs-your-life-unpacking-jungs-unseen-influence/",
+   "title": "The Shadow That Directs Your Life: Unpacking Jung’s Unseen Influence",
+   "date": "2025-12-11",
+   "excerpt": "One of the most famous and profound quotes attributed to the founder of Analytical Psychology, Carl Jung, cuts right to the heart of what blocks us from true freedom: “Until you ma",
+   "thumb": "/wp-content/uploads/2025/12/SHADOW.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80240,
+   "type": "post",
+   "path": "/2025/12/12/the-master-strategist-how-the-judge-saboteur-uses-shame-to-keep-you-small/",
+   "title": "The Master Strategist: How The Judge Saboteur Uses Shame to Keep You Small",
+   "date": "2025-12-12",
+   "excerpt": "Yesterday, we discussed the deep, unconscious influence of the Psychological Shadow. Today, we are going to expose the most destructive force within that Shadow: The Judge Saboteur",
+   "thumb": "/wp-content/uploads/2025/12/Mo.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80249,
+   "type": "post",
+   "path": "/2025/12/16/boundary-breakdown-the-pleaser-saboteur-and-the-cost-of-emotional-self-neglect/",
+   "title": "Boundary Breakdown: The Pleaser Saboteur and the Cost of Emotional Self-Neglect",
+   "date": "2025-12-16",
+   "excerpt": "An Invitation to Honest Self-Inquiry Before you read further, pause and notice what's happening in your body right now. Are you reading this because you genuinely want to, or becau",
+   "thumb": "/wp-content/uploads/2025/12/blog-13.png",
+   "placeholder": false
+  },
+  {
+   "id": 80302,
+   "type": "post",
+   "path": "/2025/12/18/the-price-of-achievement-the-hyper-achievers-self-sabotaging-road-to-burnout/",
+   "title": "The Price of Achievement: The Hyper-Achiever’s Self-Sabotaging Road to Burnout",
+   "date": "2025-12-18",
+   "excerpt": "The Price of Achievement: The Hyper-Achiever’s Self-Sabotaging Road to Burnout If you’ve ever felt that familiar knot in your chest when you finish a project—not relief, but immedi",
+   "thumb": "/wp-content/uploads/2025/12/blog18.2.png",
+   "placeholder": false
+  },
+  {
+   "id": 80319,
+   "type": "post",
+   "path": "/2025/12/19/seminar-on-self-saboteurs-and-shadows/",
+   "title": "Seminar on Self Saboteurs and Shadows",
+   "date": "2025-12-19",
+   "excerpt": "Seminar on Self-Saboteurs and Shadows Why This Inner Work Requires Dedicated Time — and Why Join Us LIVE on December 21st We’ve convinced ourselves that growth can happen in the ma",
+   "thumb": "/wp-content/uploads/2025/12/blog-19.2.png",
+   "placeholder": false
+  },
+  {
+   "id": 80327,
+   "type": "post",
+   "path": "/2025/12/19/your-final-decision-dont-let-inner-resistance-block-your-seminar-seat/",
+   "title": "Your Final Decision: Don't Let Inner Resistance Block Your Seminar Seat.",
+   "date": "2025-12-19",
+   "excerpt": "Your Final Decision: Don't Let Inner Resistance Block Your Seminar Seat. Right now, as you read this, something inside you is crafting reasons to wait. “I'm too busy. Maybe next ti",
+   "thumb": "/wp-content/uploads/2025/12/blog-20.png",
+   "placeholder": false
+  },
+  {
+   "id": 80587,
+   "type": "post",
+   "path": "/2026/01/08/mini-dark-ages-when-the-light-feels-far-away/",
+   "title": "Mini Dark Ages: When the Light Feels Far Away",
+   "date": "2026-01-08",
+   "excerpt": "Mini Dark Ages: When the Light Feels Far Away Every spiritual path has moments when the light feels distant. Life feels heavier, more confusing, and strangely “off.” These phases a",
+   "thumb": "/wp-content/uploads/2026/01/ChatGPT-Image-Jan-8-2026-05_17_17-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80596,
+   "type": "post",
+   "path": "/2026/01/10/ai-the-akashic-records-and-the-devas-a-new-kind-of-mirror/",
+   "title": "AI, the Akashic Records, and the Devas: A New Kind of Mirror",
+   "date": "2026-01-10",
+   "excerpt": "AI, the Akashic Records, and the Devas: A New Kind of Mirror AI, the Akashic Records, and the Devas: A New Kind of Mirror What if the “ cloud ” that stores your data was only a tin",
+   "thumb": "/wp-content/uploads/2026/01/b397882d-a4c4-4eff-bbb9-97c56d1a0c90.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80662,
+   "type": "post",
+   "path": "/2026/01/12/common-mistakes-sai-devotees-are-making-and-how-to-shift/",
+   "title": "Common Mistakes Sai Devotees Are Making (And How to Shift)",
+   "date": "2026-01-12",
+   "excerpt": "Common Mistakes Sai Devotees Are Making (And How to Shift) Many Sai devotees are deeply sincere. The love is real. The faith is strong. And yet, something quietly holds them back f",
+   "thumb": "/wp-content/uploads/2026/01/ChatGPT-Image-Jan-12-2026-05_25_57-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 80657,
+   "type": "post",
+   "path": "/2026/01/12/supporting-your-children-in-these-times/",
+   "title": "Supporting Your Children in These Times",
+   "date": "2026-01-12",
+   "excerpt": "Supporting Your Children in These Times Children today are not just “ younger versions of us .” They are arriving with nervous systems, sensitivities, and purposes shaped for a ver",
+   "thumb": "/wp-content/uploads/2026/01/ChatGPT-Image-Jan-12-2026-05_43_27-PM.png",
+   "placeholder": false
+  },
+  {
+   "id": 81027,
+   "type": "post",
+   "path": "/2026/02/12/importance-of-doing-abhishekam-on-shivratri/",
+   "title": "Abhishekam on Shivratri: The Inner Science of Stillness and Awakening",
+   "date": "2026-02-12",
+   "excerpt": "The Importance of Doing Abhishekam on Shivratri: The Inner Science of Offering and Awakening Shivratri is not just a night of fasting or chanting. It is a shift in the inner atmosp",
+   "thumb": "/wp-content/uploads/2026/02/The_Importance_of_Doing_Abhishekam_on_Shivratri_The_Inner_Science.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 81064,
+   "type": "post",
+   "path": "/2026/02/13/powerful-mantras-for-abhishekam/",
+   "title": "Most Powerful Chants for Abhishekam: Mantras That Deepen Stillness",
+   "date": "2026-02-13",
+   "excerpt": "Looking for the most powerful chants for Rudra Abhishekam? The right mantra does more than accompany the ritual. It stabilizes the mind, regulates breath, and transforms Abhishekam",
+   "thumb": "/wp-content/uploads/2026/02/Which-Chant-Is-Most-Powerful-for-Abhishekam.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 80999,
+   "type": "post",
+   "path": "/2026/02/16/benefits-of-bringing-a-shivlingam-home/",
+   "title": "Benefits of Bringing a Shivlingam Home: Creating Stillness",
+   "date": "2026-02-16",
+   "excerpt": "Bringing a Shivlingam into your home is not a decorative decision. It is a deliberate step toward inviting stillness into daily life. Unlike sacred symbols that represent form, Shi",
+   "thumb": "/wp-content/uploads/2026/02/Shiva-lingam-with-flowers-and-oil-lamps-man-meditating-at-home.jpg.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 81924,
+   "type": "post",
+   "path": "/2026/03/26/narcissistic-patterns-self-trust-doubt/",
+   "title": "The Distortion of Self-Trust: How Narcissistic Patterns Make You Doubt Your Own Reality",
+   "date": "2026-03-26",
+   "excerpt": "The Distortion of Self-Trust: How Narcissistic Patterns Make You Doubt Your Own Reality The Distortion of Self-Trust: How Narcissistic Patterns Make You Doubt Your Own Reality Have",
+   "thumb": "/wp-content/uploads/2026/03/Untitled-1792-x-1024-px.png",
+   "placeholder": false
+  },
+  {
+   "id": 81956,
+   "type": "post",
+   "path": "/2026/03/27/narcissistic-patterns-vs-diagnosis/",
+   "title": "Beyond Labels: Understanding Narcissistic Patterns Without Diagnosis",
+   "date": "2026-03-27",
+   "excerpt": "Beyond Labels: Understanding Narcissistic Patterns Without Diagnosis Beyond Labels: Understanding Narcissistic Patterns Without Diagnosis Do You Really Need a Label to Understand W",
+   "thumb": "/wp-content/uploads/2026/03/Untitled-design.png",
+   "placeholder": false
+  },
+  {
+   "id": 82072,
+   "type": "post",
+   "path": "/2026/03/29/when-clarity-fails-relationships/",
+   "title": "When Clarity Fails: Why Logic Stops Working in Emotionally Manipulative Dynamics",
+   "date": "2026-03-29",
+   "excerpt": "When Clarity Fails: Why Logic Stops Working in Emotionally Manipulative Dynamics When conversations stop making sense In most situations, clarity helps resolve things. When somethi",
+   "thumb": "/wp-content/uploads/2026/03/Untitled-design-1.png",
+   "placeholder": false
+  },
+  {
+   "id": 82082,
+   "type": "post",
+   "path": "/2026/03/31/spiritual-bypass-trap-emotional-manipulation/",
+   "title": "The Spiritual Bypass Trap: Staying Loving While Ending Emotional Manipulation",
+   "date": "2026-03-31",
+   "excerpt": "The Spiritual Bypass Trap: Staying Loving While Ending Emotional Manipulation When being understanding starts to create confusion You keep trying to stay understanding… but somethi",
+   "thumb": "/wp-content/uploads/2026/03/The_Spiritual_Bypass_Trap_Staying_Loving_While_Ending_Emotional.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82110,
+   "type": "post",
+   "path": "/2026/04/01/emotional-whiplash-push-pull-relationships-2/",
+   "title": "Emotional Whiplash: Understanding the Push - Pull Cycle in Narcissistic Dynamics",
+   "date": "2026-04-01",
+   "excerpt": "Emotional Whiplash: Understanding the Push–Pull Cycle in Narcissistic Dynamics When things suddenly change in the relationship Everything feels good… and then suddenly, it doesn’t.",
+   "thumb": "/wp-content/uploads/2026/03/Emotional_Whiplash_Understanding_the_Push–Pull_Cycle_in_Narcissistic.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82154,
+   "type": "post",
+   "path": "/2026/04/02/narcissistic-patterns-develop-over-time/",
+   "title": "Understanding How Narcissistic Patterns Develop Over Time",
+   "date": "2026-04-02",
+   "excerpt": "Understanding How Narcissistic Patterns Develop Over Time It rarely starts the way it ends Most people don’t enter a relationship expecting confusion, self-doubt, or emotional stra",
+   "thumb": "/wp-content/uploads/2026/04/Understanding_How_Narcissistic_Patterns_Develop_Over_Time_It_rarely.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82200,
+   "type": "post",
+   "path": "/2026/04/06/akshay-tritiya-meaning-wealth-new-beginnings/",
+   "title": "Akshay Tritiya: Why This Day Is Considered Timeless for Wealth, Energy, and New Beginnings",
+   "date": "2026-04-06",
+   "excerpt": "Akshay Tritiya: Why This Day Is Considered Timeless for Wealth, Energy, and New Beginnings A Day That Is Believed to Multiply What You Begin Akshay Tritiya is widely known as an au",
+   "thumb": "/wp-content/uploads/2026/04/Akshay_Tritiya_Why_This_Day_Is_Considered_Timeless_for_Wealth_Energy.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82278,
+   "type": "post",
+   "path": "/2026/04/08/subconscious-influences-awareness-2/",
+   "title": "Beyond Awareness: Why Subconscious Influences Still Shape Your Responses",
+   "date": "2026-04-08",
+   "excerpt": "Beyond Awareness: Why Subconscious Influences Still Shape Your Responses When understanding doesn’t change your response In many situations, awareness is expected to create change.",
+   "thumb": "/wp-content/uploads/2026/04/Beyond-Awareness-Why-Subconscious-Influences-Still-Shape-Your-Responses.png",
+   "placeholder": false
+  },
+  {
+   "id": 82339,
+   "type": "post",
+   "path": "/2026/04/13/subconscious-conditioning-response/",
+   "title": "When Response Overrides Intention: The Influence of Subconscious Conditioning",
+   "date": "2026-04-13",
+   "excerpt": "Add Your Heading Text Here When Response Overrides Intention: The Influence of Subconscious Conditioning When your response doesn’t match your intention Subconscious conditioning o",
+   "thumb": "/wp-content/uploads/2026/04/Beyond-Awareness-Why-Subconscious-Influences-Still-Shape-Your-Responses-1.png",
+   "placeholder": false
+  },
+  {
+   "id": 82388,
+   "type": "post",
+   "path": "/2026/04/14/akshay-tritiya-what-to-buy/",
+   "title": "Akshay Tritiya What to Buy: A Guide to Inviting Wealth, Clarity, and Prosperity",
+   "date": "2026-04-14",
+   "excerpt": "Akshay Tritiya What to Buy: A Guide to Inviting Wealth, Clarity, and Prosperity Why Akshay Tritiya is considered a powerful day Akshay Tritiya what to buy is a common question when",
+   "thumb": "/wp-content/uploads/2026/04/Akshay_Tritiya_Essentials_What_to_Do_What_to_Buy_and_How_to_Align.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82477,
+   "type": "post",
+   "path": "/2026/04/17/why-experiences-repeat/",
+   "title": "Repetition Without Resolution: Why Certain Experiences Keep Repeating",
+   "date": "2026-04-17",
+   "excerpt": "Repetition Without Resolution: Why Experiences Repeat When the same experience keeps returning Why experiences repeat is something many people begin to notice after a point. You mo",
+   "thumb": "/wp-content/uploads/2026/04/REPETITION-WITHOUT-RESOLUTION-3.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82554,
+   "type": "post",
+   "path": "/2026/04/20/buddha-sangha-naadbrahma/",
+   "title": "Buddha Sangha | Full Moon Naadbrahma: Tune In. Drop In. Wake Up.",
+   "date": "2026-04-20",
+   "excerpt": "Buddha Sangha | Full Moon Naadbrahma: Tune In. Drop In. Wake Up. Full moon naadbrahma and what really happens when you sit Full moon naadbrahma begins with something very simple. Y",
+   "thumb": "/wp-content/uploads/2026/04/Buddha-Sangha-Full-Moon-Naadbrahma-Tune-In.-Drop-In.Wake-Up.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82719,
+   "type": "post",
+   "path": "/2026/04/24/full-moon-naadbrahma-guided-inner-journey/",
+   "title": "Full Moon Naadbrahma: A Guided Inner Journey Through Breath and Sound",
+   "date": "2026-04-24",
+   "excerpt": "Full Moon Naadbrahma: A Guided Inner Journey Through Breath and Sound Full Moon Naadbrahma is a structured, guided inner process that helps you understand what is happening within ",
+   "thumb": "/wp-content/uploads/2026/04/Full-Moon-Naadbrahma-A-Guided-Inner-Journey-Through-Breath-and-Sound.png",
+   "placeholder": false
+  },
+  {
+   "id": 82869,
+   "type": "post",
+   "path": "/2026/05/19/how-to-be-a-great-spouse-deep-marriage-guide/",
+   "title": "How to Be a Great Spouse: The Road to a Deep and Fulfilling Marriage",
+   "date": "2026-05-19",
+   "excerpt": "How to Be a Great Spouse: The Road to a Deep and Fulfilling Marriage Most people enter marriage with love, but very few truly understand what it takes to create a healthy and lasti",
+   "thumb": "/wp-content/uploads/2026/05/How_to_Be_a_Great_Spouse_The_Road_to_a_Deep_and_Fulfilling_Marriage.jpg",
+   "placeholder": false
+  },
+  {
+   "id": 82903,
+   "type": "post",
+   "path": "/2026/05/22/marriage-is-a-mirror/",
+   "title": "Marriage Is a Mirror: What Your Relationship Is Trying to Teach You",
+   "date": "2026-05-22",
+   "excerpt": "Marriage Is a Mirror: What Your Relationship Is Trying to Teach You We’ve all been there. The honeymoon phase winds down, the rose-colored glasses come off, and real life begins. S",
+   "thumb": "/wp-content/uploads/2026/05/Marriage_Is_a_Mirror_What_Your_Relationship_Is_Trying_to_Teach_You.png",
+   "placeholder": false
+  },
+  {
+   "id": 82926,
+   "type": "post",
+   "path": "/2026/05/26/marriage-spiritual-path-realisation/",
+   "title": "From Relationship to Realisation: How Married Life Becomes a Spiritual Path",
+   "date": "2026-05-26",
+   "excerpt": "From Relationship to Realisation: How Married Life Becomes a Spiritual Path Marriage as a Spiritual Path begins when we realise that relationships are not just about love, but abou",
+   "thumb": "/wp-content/uploads/2026/05/BLOG-IMAGES-2.png",
+   "placeholder": false
+  },
+  {
+   "id": 82962,
+   "type": "post",
+   "path": "/2026/05/28/parental-archetype-within-adult-life-patterns/",
+   "title": "The Parental Archetype Within: How a Parent’s Patterns Continue to Shape Adult Life",
+   "date": "2026-05-28",
+   "excerpt": "The Parental Archetype Within: How a Parent’s Patterns Continue to Shape Adult Life At some point in adulthood, we begin to notice something subtle yet powerful - many of our emoti",
+   "thumb": "/wp-content/uploads/2026/05/Gemini_Generated_Image_6ocky96ocky96ock.png",
+   "placeholder": false
+  },
+  {
+   "id": 83075,
+   "type": "post",
+   "path": "/2026/06/04/relationship-attachments-when-love-becomes-a-leash/",
+   "title": "When Love Becomes a Leash: Understanding the Binding Power of Parental, Sibling, and Romantic Bonds",
+   "date": "2026-06-04",
+   "excerpt": "When Love Becomes a Leash: Understanding the Binding Power of Parental, Sibling, and Romantic Bonds Love is often seen as one of life's greatest strengths. It gives us connection, ",
+   "thumb": "/wp-content/uploads/2026/06/ChatGPT-Image-Jun-2-2026-10_57_31-AM.png",
+   "placeholder": false
+  },
+  {
+   "id": 83235,
+   "type": "post",
+   "path": "/2026/06/16/shaligram-stone-lord-vishnu/",
+   "title": "What is a Shaligram Stone? Meaning, Origin, and Sacred Connection to Lord Vishnu",
+   "date": "2026-06-16",
+   "excerpt": "What is a Shaligram Stone? Meaning, Origin, and Sacred Connection to Lord Vishnu For thousands of years, the Shaligram Shila has been revered as one of the most sacred, powerful, a",
+   "thumb": "/wp-content/uploads/2026/06/What-is-a-Shaligram-Stone-2.png",
+   "placeholder": false
+  },
+  {
+   "id": 83287,
+   "type": "post",
+   "path": "/2026/06/19/the-nine-cosmic-guardians/",
+   "title": "The Nine Cosmic Guardians",
+   "date": "2026-06-19",
+   "excerpt": "The Nine Cosmic Guardians What the Navagrahas Are, and What Bhagawan Said About Them Bhagawan Sri Sathya Sai Baba spoke on planetary influence many times across his discourses. His",
+   "thumb": "/wp-content/uploads/2026/06/image-1.png",
+   "placeholder": false
+  }
+ ]
+}

@@ -1,0 +1,2887 @@
+<style>.el-53ac549 > .el-con-inner{display: flex; flex-direction: column; max-width: 1140px; margin: 0 auto}</style><div class="el-root"><section class="el-container el-53ac549"><div class="el-con-inner"><div class="el-widget el-w-html el-8e81af8 "><section class="dms-page" id="durga-mahasiddhi">
+
+<style>
+
+/* =========================================================
+   DURGA MAHASIDDHI — COMPLETE EVENT PAGE
+========================================================= */
+
+.dms-page{
+  --wine:#64162c;
+  --wine-dark:#3a0918;
+  --wine-deep:#18050c;
+  --plum:#461124;
+  --cream:#fffaf3;
+  --ivory:#f8f1e7;
+  --gold:#c99b55;
+  --gold-soft:#e4c17d;
+  --text:#3b2028;
+  --muted:#74676b;
+
+  position:relative;
+  overflow:hidden;
+  background:#fffaf3;
+  color:var(--text);
+}
+
+.dms-page,
+.dms-page *{
+  box-sizing:border-box;
+}
+
+.dms-page h1,
+.dms-page h2,
+.dms-page h3,
+.dms-page h4,
+.dms-page p{
+  margin-top:0;
+}
+
+.dms-container{
+  width:min(1160px,calc(100% - 48px));
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+
+.dms-narrow{
+  width:min(820px,calc(100% - 48px));
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.dms-section{
+  position:relative;
+  padding:110px 0;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.dms-hero{
+  min-height:760px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+
+  background:
+    radial-gradient(circle at 82% 38%,rgba(215,169,87,.14),transparent 28%),
+    radial-gradient(circle at 93% 13%,rgba(128,28,60,.5),transparent 32%),
+    linear-gradient(125deg,#16050b 0%,#310715 45%,#641229 100%);
+}
+
+.dms-hero:before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid rgba(235,197,127,.14);
+  pointer-events:none;
+}
+
+.dms-hero:after{
+  content:"";
+  position:absolute;
+  width:650px;
+  height:650px;
+  border-radius:50%;
+  right:-280px;
+  bottom:-350px;
+  border:1px solid rgba(235,197,127,.08);
+}
+
+.dms-hero-inner{
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  align-items:center;
+  gap:65px;
+
+  position:relative;
+  z-index:3;
+}
+
+.dms-hero-copy{
+  padding:90px 0;
+}
+
+.dms-kicker{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:29px;
+
+  color:#e2bd78;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.dms-kicker-line{
+  width:43px;
+  height:1px;
+  background:#d2a45b;
+}
+
+.dms-hero h1{
+  max-width:790px;
+  margin-bottom:27px;
+
+  color:#fff9ef;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+
+  font-size:clamp(46px,5.2vw,80px);
+  line-height:1;
+  letter-spacing:-2.4px;
+}
+
+.dms-hero h1 span{
+  display:block;
+  margin-top:14px;
+
+  color:#e2bb72;
+  font-size:.61em;
+  line-height:1.12;
+  letter-spacing:0;
+}
+
+.dms-hero-divider{
+  width:220px;
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  margin:30px 0;
+}
+
+.dms-hero-divider span{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#c99a50);
+}
+
+.dms-hero-divider span:last-child{
+  background:linear-gradient(90deg,#c99a50,transparent);
+}
+
+.dms-hero-divider i{
+  width:8px;
+  height:8px;
+  border:1px solid #dcb76d;
+  transform:rotate(45deg);
+}
+
+.dms-subtitle{
+  max-width:600px;
+  margin-bottom:32px;
+
+  color:#f6e6d1;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;
+
+  font-size:clamp(18px,2vw,24px);
+  line-height:1.55;
+}
+
+
+/* =========================================================
+   EVENT DETAILS — DATE / TIME / MODE
+========================================================= */
+
+.dms-event-meta{
+  max-width:690px;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  margin:0 0 35px;
+
+  border-top:1px solid rgba(230,193,121,.22);
+  border-bottom:1px solid rgba(230,193,121,.22);
+}
+
+.dms-event-meta-item{
+  position:relative;
+  padding:18px 20px 17px;
+}
+
+.dms-event-meta-item:first-child{
+  padding-left:0;
+}
+
+.dms-event-meta-item:not(:last-child):after{
+  content:"";
+  position:absolute;
+  top:17px;
+  right:0;
+  bottom:17px;
+  width:1px;
+  background:rgba(230,193,121,.18);
+}
+
+.dms-event-meta-label{
+  display:block;
+  margin-bottom:7px;
+
+  color:#cfa65f;
+
+  font-size:9px;
+  line-height:1;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.dms-event-meta-value{
+  display:block;
+
+  color:#fff7eb;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.35;
+  font-weight:400;
+}
+
+.dms-stage-mini{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+
+  color:rgba(255,247,237,.7);
+
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.6px;
+}
+
+.dms-stage-mini b{
+  color:#d1a55b;
+  font-weight:400;
+}
+
+
+/* =========================================================
+   HERO ART
+========================================================= */
+
+.dms-hero-art{
+  min-height:510px;
+
+  position:relative;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.dms-halo{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(233,196,126,.18);
+}
+
+.dms-halo-1{
+  width:400px;
+  height:400px;
+  animation:dmsRotate 30s linear infinite;
+}
+
+.dms-halo-2{
+  width:315px;
+  height:315px;
+
+  border-style:dashed;
+  border-color:rgba(233,196,126,.21);
+
+  animation:dmsRotateBack 24s linear infinite;
+}
+
+.dms-halo-3{
+  width:225px;
+  height:225px;
+
+  box-shadow:
+    0 0 80px rgba(213,165,82,.1),
+    inset 0 0 50px rgba(213,165,82,.05);
+}
+
+.dms-symbol{
+  width:265px;
+  height:265px;
+
+  position:relative;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  border-radius:50%;
+  border:1px solid rgba(238,203,136,.4);
+
+  box-shadow:0 0 70px rgba(210,160,75,.1);
+}
+
+.dms-symbol:before{
+  content:"";
+  position:absolute;
+  inset:22px;
+
+  border-radius:50%;
+  border:1px solid rgba(238,203,136,.17);
+}
+
+.dms-symbol:after{
+  content:"";
+  position:absolute;
+  inset:48px;
+
+  border-radius:50%;
+  border:1px solid rgba(238,203,136,.12);
+}
+
+.dms-triangle{
+  position:absolute;
+  width:0;
+  height:0;
+
+  border-left:78px solid transparent;
+  border-right:78px solid transparent;
+}
+
+.dms-triangle-up{
+  border-bottom:135px solid rgba(218,174,97,.16);
+  transform:translateY(-24px);
+}
+
+.dms-triangle-down{
+  border-top:135px solid rgba(218,174,97,.09);
+  transform:translateY(24px);
+}
+
+.dms-symbol-center{
+  width:68px;
+  height:68px;
+
+  z-index:5;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(circle,#f3d493 0%,#bc7b39 38%,#5a1527 75%);
+
+  box-shadow:
+    0 0 18px rgba(247,216,154,.7),
+    0 0 55px rgba(202,151,73,.25);
+}
+
+.dms-symbol-center span{
+  width:10px;
+  height:10px;
+
+  border-radius:50%;
+  background:#fff1c7;
+
+  box-shadow:0 0 18px #ffe8af;
+}
+
+.dms-spark{
+  position:absolute;
+
+  width:5px;
+  height:5px;
+
+  border-radius:50%;
+
+  background:#edcd8a;
+  box-shadow:0 0 17px #edcd8a;
+
+  animation:dmsPulse 3s ease-in-out infinite;
+}
+
+.dms-spark-1{
+  top:17%;
+  left:20%;
+}
+
+.dms-spark-2{
+  top:45%;
+  right:10%;
+  animation-delay:1s;
+}
+
+.dms-spark-3{
+  bottom:18%;
+  left:23%;
+  animation-delay:2s;
+}
+
+
+/* =========================================================
+   COMMON
+========================================================= */
+
+.dms-section-number{
+  margin-bottom:14px;
+
+  color:#a97940;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.dms-section-number.light{
+  color:#d9b670;
+}
+
+.dms-eyebrow{
+  margin-bottom:20px;
+
+  color:#996e3c;
+
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.7px;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.dms-intro{
+  background:
+    radial-gradient(circle at 0% 30%,rgba(198,151,78,.07),transparent 24%),
+    #fffaf3;
+}
+
+.dms-intro h2{
+  max-width:760px;
+  margin-bottom:34px;
+
+  color:#38121e;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+
+  font-size:clamp(35px,4.4vw,57px);
+  line-height:1.08;
+  letter-spacing:-1.4px;
+}
+
+.dms-intro h2 em{
+  display:block;
+  margin-top:10px;
+
+  color:#996c3d;
+
+  font-size:.67em;
+  font-weight:400;
+}
+
+.dms-intro p{
+  margin-bottom:24px;
+
+  color:#615357;
+
+  font-size:17px;
+  line-height:1.9;
+}
+
+.dms-intro .dms-lead{
+  color:#35141e;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:23px;
+  line-height:1.55;
+}
+
+.dms-highlight{
+  margin:43px 0;
+  padding:32px 34px;
+
+  display:grid;
+  grid-template-columns:48px 1fr;
+  gap:22px;
+
+  background:
+    linear-gradient(125deg,#fff,#faf2e7);
+
+  border:1px solid rgba(141,94,49,.15);
+  border-left:3px solid #b18048;
+
+  box-shadow:0 18px 55px rgba(69,28,37,.05);
+}
+
+.dms-highlight-icon{
+  width:40px;
+  height:40px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid rgba(160,112,58,.3);
+
+  color:#9d703d;
+
+  transform:rotate(45deg);
+}
+
+.dms-highlight p{
+  margin:0 0 5px;
+
+  color:#49212b;
+
+  font-size:18px;
+  line-height:1.55;
+}
+
+.dms-journey-intro{
+  margin-top:44px !important;
+  padding-top:34px;
+
+  border-top:1px solid rgba(83,35,47,.09);
+
+  color:#36131e !important;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:24px !important;
+}
+
+
+/* =========================================================
+   JOURNEY
+========================================================= */
+
+.dms-journey{
+  padding-top:65px;
+
+  background:
+    radial-gradient(circle at 95% 10%,rgba(189,137,62,.07),transparent 20%),
+    linear-gradient(180deg,#fffaf3,#f7efe5);
+}
+
+.dms-section-heading{
+  margin-bottom:45px;
+
+  display:flex;
+  align-items:flex-end;
+  gap:30px;
+}
+
+.dms-section-heading .dms-eyebrow{
+  margin-bottom:0;
+}
+
+.dms-heading-line{
+  flex:1;
+  height:1px;
+
+  margin-bottom:4px;
+
+  background:linear-gradient(90deg,rgba(99,48,58,.18),transparent);
+}
+
+.dms-journey-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.dms-stage-card{
+  min-height:420px;
+
+  position:relative;
+  overflow:hidden;
+
+  padding:40px 40px 58px;
+
+  background:rgba(255,255,255,.78);
+
+  border:1px solid rgba(89,37,50,.09);
+
+  box-shadow:0 18px 55px rgba(54,22,29,.045);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.dms-stage-card:hover{
+  transform:translateY(-4px);
+
+  border-color:rgba(158,108,56,.18);
+
+  box-shadow:0 23px 65px rgba(54,22,29,.075);
+}
+
+.dms-stage-card:after{
+  content:"";
+
+  position:absolute;
+
+  width:150px;
+  height:150px;
+
+  right:-80px;
+  top:-85px;
+
+  border-radius:50%;
+
+  border:1px solid rgba(168,119,62,.11);
+}
+
+.dms-stage-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:31px;
+}
+
+.dms-stage-count{
+  color:#a87843;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:13px;
+}
+
+.dms-stage-icon{
+  width:35px;
+  height:35px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+  border:1px solid rgba(167,118,61,.25);
+}
+
+.dms-stage-icon span{
+  width:7px;
+  height:7px;
+
+  border-radius:50%;
+
+  background:#ad7b43;
+}
+
+.dms-stage-name{
+  margin-bottom:11px;
+
+  color:#9c6e3b;
+
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.7px;
+}
+
+.dms-stage-card h3{
+  min-height:49px;
+
+  margin-bottom:24px;
+
+  color:#60404a;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
+}
+
+.dms-stage-card h4{
+  margin-bottom:17px;
+
+  color:#38141e;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:25px;
+  line-height:1.27;
+  font-weight:400;
+}
+
+.dms-stage-card p{
+  margin-bottom:15px;
+
+  color:#76686c;
+
+  font-size:15px;
+  line-height:1.8;
+}
+
+.dms-card-line{
+  position:absolute;
+
+  left:40px;
+  bottom:27px;
+
+  width:43px;
+  height:1px;
+
+  background:#aa7840;
+}
+
+
+/* =========================================================
+   FLOW
+========================================================= */
+
+.dms-flow{
+  margin-top:52px;
+
+  padding:21px 25px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+
+  border-top:1px solid rgba(78,31,43,.1);
+  border-bottom:1px solid rgba(78,31,43,.1);
+
+  color:#4c1c28;
+
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.8px;
+}
+
+.dms-flow i{
+  color:#ae7c42;
+  font-style:normal;
+}
+
+
+/* =========================================================
+   CLOSING
+========================================================= */
+
+.dms-closing{
+  overflow:hidden;
+
+  text-align:center;
+
+  background:
+    radial-gradient(circle at 50% 20%,rgba(206,157,75,.16),transparent 25%),
+    linear-gradient(145deg,#16040b,#3c0919 48%,#210610);
+}
+
+.dms-closing:before{
+  content:"";
+
+  position:absolute;
+
+  width:550px;
+  height:550px;
+
+  top:-300px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  border-radius:50%;
+
+  border:1px solid rgba(226,187,112,.08);
+}
+
+.dms-closing-symbol{
+  width:72px;
+  height:72px;
+
+  margin:0 auto 40px;
+
+  position:relative;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  border-radius:50%;
+  border:1px solid rgba(222,183,108,.28);
+}
+
+.dms-closing-symbol span{
+  width:14px;
+  height:14px;
+
+  border-radius:50%;
+
+  background:#d0a55b;
+
+  box-shadow:0 0 28px rgba(215,174,95,.48);
+}
+
+.dms-closing-symbol i{
+  position:absolute;
+
+  width:95px;
+  height:1px;
+
+  background:linear-gradient(90deg,transparent,#c6964b,transparent);
+}
+
+.dms-closing-line{
+  max-width:820px;
+
+  margin:0 auto 14px;
+
+  color:#efe1d1;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:clamp(23px,3vw,35px);
+  line-height:1.5;
+}
+
+.dms-small-divider{
+  width:73px;
+  height:1px;
+
+  margin:42px auto;
+
+  background:linear-gradient(90deg,transparent,#dcb46b,transparent);
+}
+
+.dms-final-copy{
+  margin-bottom:12px;
+
+  color:#ddc097;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:20px;
+  line-height:1.6;
+}
+
+.dms-always{
+  margin-bottom:0;
+
+  color:#eac577;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:clamp(34px,5vw,60px);
+  line-height:1.1;
+
+  letter-spacing:-1px;
+}
+
+
+/* =========================================================
+   REGISTRATION
+========================================================= */
+
+.dms-registration{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(184,133,66,.065),transparent 30%),
+    #fbf8f3;
+}
+
+.dms-registration-heading{
+  max-width:720px;
+
+  margin:0 auto 35px;
+
+  text-align:center;
+}
+
+.dms-registration-heading h2{
+  margin-bottom:14px;
+
+  color:#37131d;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+
+  font-size:clamp(36px,4.5vw,54px);
+  line-height:1.1;
+  letter-spacing:-1.2px;
+}
+
+.dms-registration-heading > p{
+  max-width:550px;
+
+  margin:0 auto;
+
+  color:#75696c;
+
+  font-size:15px;
+  line-height:1.7;
+}
+
+
+/* =========================================================
+   REGISTRATION EVENT SUMMARY
+========================================================= */
+
+.dms-reg-event-summary{
+  width:min(900px,100%);
+
+  margin:0 auto 25px;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  background:#f8f1e9;
+
+  border:1px solid #e8ddd3;
+  border-radius:4px;
+}
+
+.dms-reg-event-item{
+  position:relative;
+
+  padding:17px 20px;
+
+  text-align:center;
+}
+
+.dms-reg-event-item:not(:last-child):after{
+  content:"";
+
+  position:absolute;
+
+  top:16px;
+  right:0;
+  bottom:16px;
+
+  width:1px;
+
+  background:#e2d6cc;
+}
+
+.dms-reg-event-item span{
+  display:block;
+
+  margin-bottom:5px;
+
+  color:#9b7040;
+
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1.8px;
+}
+
+.dms-reg-event-item strong{
+  display:block;
+
+  color:#4a1b27;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:16px;
+  line-height:1.4;
+  font-weight:400;
+}
+
+
+/* =========================================================
+   REGISTRATION CARDS
+========================================================= */
+
+.dms-price-grid{
+  width:min(900px,100%);
+
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+
+  align-items:stretch;
+}
+
+.dms-price-card{
+  min-height:390px;
+
+  position:relative;
+  overflow:hidden;
+
+  padding:39px 37px 35px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:
+    linear-gradient(145deg,#ffffff,#fffdf9);
+
+  border:1px solid #e8ddd6;
+  border-radius:4px;
+
+  box-shadow:0 16px 45px rgba(58,24,32,.05);
+
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.dms-price-card:hover{
+  transform:translateY(-3px);
+
+  border-color:#dac5b9;
+
+  box-shadow:0 20px 52px rgba(58,24,32,.08);
+}
+
+.dms-price-card:after{
+  content:"";
+
+  position:absolute;
+
+  width:145px;
+  height:145px;
+
+  right:-73px;
+  top:-73px;
+
+  border-radius:50%;
+
+  border:1px solid rgba(166,118,65,.12);
+}
+
+.dms-card-accent{
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:3px;
+
+  background:
+    linear-gradient(90deg,#64162c,#b48b55,#64162c);
+
+  opacity:.67;
+}
+
+.dms-price-label{
+  margin-bottom:15px;
+
+  color:#956c3e;
+
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2.1px;
+  line-height:1.5;
+}
+
+.dms-price-card h3{
+  margin-bottom:11px;
+
+  color:#37131e;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:29px;
+  line-height:1.15;
+  font-weight:400;
+}
+
+.dms-price-description{
+  min-height:47px;
+
+  margin-bottom:0;
+
+  color:#817477;
+
+  font-size:14px;
+  line-height:1.65;
+}
+
+.dms-price-divider{
+  width:100%;
+  height:1px;
+
+  margin:26px 0 24px;
+
+  background:
+    linear-gradient(90deg,#e5dcd6,rgba(229,220,214,.18));
+}
+
+.dms-price{
+  margin-bottom:29px;
+
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.dms-currency-label{
+  padding-top:8px;
+
+  color:#9e7342;
+
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.dms-price strong{
+  color:#481724;
+
+  font-family:Georgia,"Times New Roman",serif;
+
+  font-size:48px;
+  line-height:1;
+  font-weight:400;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+========================================================= */
+
+.dms-register-btn{
+  width:100%;
+  min-height:54px;
+
+  margin-top:auto;
+  padding:15px 18px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  border:1px solid #64162c;
+  border-radius:2px;
+
+  background:#64162c;
+
+  color:#fff9f2;
+
+  cursor:pointer;
+
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+
+  transition:
+    background .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.dms-register-btn:hover{
+  background:#4f1021;
+
+  transform:translateY(-1px);
+
+  box-shadow:0 8px 20px rgba(78,16,33,.15);
+}
+
+.dms-register-btn i{
+  font-size:18px;
+  font-style:normal;
+  font-weight:400;
+
+  transition:transform .25s ease;
+}
+
+.dms-register-btn:hover i{
+  transform:translateX(3px);
+}
+
+.dms-registration-note{
+  margin:18px auto 0;
+
+  text-align:center;
+
+  color:#96898c;
+
+  font-size:12px;
+  line-height:1.6;
+}
+
+
+/* =========================================================
+   FORM PANELS
+========================================================= */
+
+.dms-form-panel{
+  display:none;
+
+  max-width:900px;
+
+  position:relative;
+
+  margin:28px auto 0;
+
+  overflow:hidden;
+
+  background:#fff;
+
+  border:1px solid #e6dbd4;
+  border-radius:4px;
+
+  box-shadow:0 22px 60px rgba(55,21,29,.075);
+
+  animation:dmsPanel .4s ease both;
+}
+
+.dms-form-panel.dms-active{
+  display:block;
+}
+
+.dms-form-head{
+  padding:26px 55px 26px 32px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+
+  background:#faf5ef;
+
+  border-bottom:1px solid #e9ded6;
+}
+
+.dms-form-head span{
+  display:block;
+
+  margin-bottom:5px;
+
+  color:#997040;
+
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.dms-form-head h3{
+  margin:0;
+
+  color:#411520;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:24px;
+  font-weight:400;
+}
+
+.dms-form-head > strong{
+  color:#501725;
+
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:29px;
+  font-weight:400;
+}
+
+.dms-close-form{
+  width:31px;
+  height:31px;
+
+  position:absolute;
+
+  z-index:10;
+
+  right:13px;
+  top:13px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  border:1px solid #ded2ca;
+  border-radius:50%;
+
+  background:#fff;
+
+  color:#622033;
+
+  cursor:pointer;
+
+  font-size:18px;
+}
+
+.dms-form-body{
+  padding:36px;
+}
+
+
+/* =========================================================
+   FLUENT FORM
+========================================================= */
+
+.dms-form-body .fluentform,
+.dms-form-body .frm-fluent-form{
+  width:100%;
+}
+
+.dms-form-panel .fluentform .ff-el-group,
+.dms-form-panel .frm-fluent-form .ff-el-group{
+  margin-bottom:18px !important;
+}
+
+.dms-form-panel .fluentform .ff-el-form-control,
+.dms-form-panel .frm-fluent-form .ff-el-form-control{
+  min-height:50px !important;
+
+  padding:12px 14px !important;
+
+  border:1px solid #e1d7d2 !important;
+  border-radius:3px !important;
+
+  background:#fffdf9 !important;
+
+  color:#42222b !important;
+
+  box-shadow:none !important;
+
+  transition:border-color .2s ease !important;
+}
+
+.dms-form-panel .fluentform .ff-el-form-control:focus,
+.dms-form-panel .frm-fluent-form .ff-el-form-control:focus{
+  border-color:#9f6f43 !important;
+}
+
+.dms-form-panel .fluentform textarea.ff-el-form-control,
+.dms-form-panel .frm-fluent-form textarea.ff-el-form-control{
+  min-height:120px !important;
+}
+
+.dms-form-panel .fluentform label,
+.dms-form-panel .frm-fluent-form label{
+  color:#47212b !important;
+
+  font-weight:600 !important;
+}
+
+.dms-form-panel .fluentform .ff-btn-submit,
+.dms-form-panel .fluentform button[type="submit"],
+.dms-form-panel .frm-fluent-form .ff-btn-submit,
+.dms-form-panel .frm-fluent-form button[type="submit"]{
+  min-height:52px !important;
+
+  padding:13px 26px !important;
+
+  border:0 !important;
+  border-radius:2px !important;
+
+  background:#64162c !important;
+
+  color:#fff !important;
+
+  font-weight:700 !important;
+
+  cursor:pointer !important;
+
+  transition:
+    background .2s ease,
+    transform .2s ease !important;
+}
+
+.dms-form-panel .fluentform .ff-btn-submit:hover,
+.dms-form-panel .fluentform button[type="submit"]:hover,
+.dms-form-panel .frm-fluent-form .ff-btn-submit:hover,
+.dms-form-panel .frm-fluent-form button[type="submit"]:hover{
+  background:#4d0f20 !important;
+  transform:translateY(-1px);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes dmsRotate{
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes dmsRotateBack{
+  from{
+    transform:rotate(360deg);
+  }
+
+  to{
+    transform:rotate(0deg);
+  }
+}
+
+@keyframes dmsPulse{
+  0%,100%{
+    opacity:.35;
+    transform:scale(.85);
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1.3);
+  }
+}
+
+@keyframes dmsPanel{
+  from{
+    opacity:0;
+    transform:translateY(12px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:900px){
+
+  .dms-hero{
+    min-height:auto;
+  }
+
+  .dms-hero-inner{
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .dms-hero-copy{
+    padding:90px 0 25px;
+
+    text-align:center;
+  }
+
+  .dms-kicker{
+    justify-content:center;
+  }
+
+  .dms-hero h1{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .dms-hero-divider{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .dms-subtitle{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .dms-event-meta{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .dms-stage-mini{
+    justify-content:center;
+  }
+
+  .dms-hero-art{
+    min-height:370px;
+    margin-bottom:55px;
+  }
+
+  .dms-halo-1{
+    width:300px;
+    height:300px;
+  }
+
+  .dms-halo-2{
+    width:245px;
+    height:245px;
+  }
+
+  .dms-halo-3{
+    width:185px;
+    height:185px;
+  }
+
+  .dms-symbol{
+    width:210px;
+    height:210px;
+  }
+
+  .dms-journey-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dms-stage-card{
+    min-height:auto;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:760px){
+
+  .dms-container,
+  .dms-narrow,
+  .dms-hero-inner{
+    width:calc(100% - 32px);
+  }
+
+  .dms-section{
+    padding:76px 0;
+  }
+
+  .dms-hero:before{
+    inset:10px;
+  }
+
+  .dms-hero-copy{
+    padding:73px 3px 15px;
+  }
+
+  .dms-kicker{
+    margin-bottom:23px;
+
+    gap:8px;
+
+    font-size:8px;
+    letter-spacing:1.8px;
+  }
+
+  .dms-kicker-line{
+    width:24px;
+  }
+
+  .dms-hero h1{
+    font-size:41px;
+    line-height:1.02;
+    letter-spacing:-1.5px;
+  }
+
+  .dms-hero h1 span{
+    font-size:.61em;
+  }
+
+  .dms-subtitle{
+    margin-bottom:27px;
+
+    font-size:18px;
+  }
+
+
+  /* HERO EVENT DETAILS */
+
+  .dms-event-meta{
+    max-width:440px;
+
+    grid-template-columns:1fr;
+
+    border:1px solid rgba(230,193,121,.2);
+  }
+
+  .dms-event-meta-item{
+    padding:15px 17px;
+  }
+
+  .dms-event-meta-item:first-child{
+    padding-left:17px;
+  }
+
+  .dms-event-meta-item:not(:last-child):after{
+    top:auto;
+    left:17px;
+    right:17px;
+    bottom:0;
+
+    width:auto;
+    height:1px;
+  }
+
+  .dms-event-meta-value{
+    font-size:16px;
+  }
+
+  .dms-stage-mini{
+    gap:7px;
+
+    font-size:7.8px;
+    letter-spacing:.7px;
+    line-height:1.8;
+  }
+
+  .dms-hero-art{
+    min-height:305px;
+    margin-bottom:45px;
+  }
+
+  .dms-halo-1{
+    width:250px;
+    height:250px;
+  }
+
+  .dms-halo-2{
+    width:200px;
+    height:200px;
+  }
+
+  .dms-halo-3{
+    width:150px;
+    height:150px;
+  }
+
+  .dms-symbol{
+    width:168px;
+    height:168px;
+  }
+
+  .dms-triangle{
+    border-left-width:52px;
+    border-right-width:52px;
+  }
+
+  .dms-triangle-up{
+    border-bottom-width:90px;
+  }
+
+  .dms-triangle-down{
+    border-top-width:90px;
+  }
+
+  .dms-symbol-center{
+    width:50px;
+    height:50px;
+  }
+
+
+  /* INTRO */
+
+  .dms-intro h2{
+    font-size:36px;
+  }
+
+  .dms-intro p{
+    font-size:16px;
+    line-height:1.8;
+  }
+
+  .dms-intro .dms-lead{
+    font-size:21px;
+  }
+
+  .dms-highlight{
+    padding:27px 24px;
+
+    grid-template-columns:1fr;
+    gap:19px;
+  }
+
+  .dms-highlight p{
+    font-size:17px;
+  }
+
+  .dms-journey-intro{
+    font-size:21px !important;
+  }
+
+
+  /* JOURNEY */
+
+  .dms-section-heading{
+    margin-bottom:31px;
+  }
+
+  .dms-stage-card{
+    padding:30px 25px 55px;
+  }
+
+  .dms-stage-card h3{
+    min-height:auto;
+
+    font-size:15.5px;
+  }
+
+  .dms-stage-card h4{
+    font-size:22px;
+  }
+
+  .dms-stage-card p{
+    font-size:14.5px;
+  }
+
+  .dms-card-line{
+    left:25px;
+  }
+
+  .dms-flow{
+    padding:19px 8px;
+
+    gap:7px;
+
+    font-size:7.7px;
+    letter-spacing:.7px;
+  }
+
+
+  /* CLOSING */
+
+  .dms-closing-line{
+    font-size:22px;
+  }
+
+  .dms-final-copy{
+    font-size:18px;
+  }
+
+  .dms-always{
+    font-size:37px;
+  }
+
+
+  /* REGISTRATION */
+
+  .dms-registration-heading{
+    margin-bottom:29px;
+  }
+
+  .dms-registration-heading h2{
+    font-size:37px;
+  }
+
+  .dms-reg-event-summary{
+    max-width:520px;
+
+    grid-template-columns:1fr;
+
+    margin-bottom:18px;
+  }
+
+  .dms-reg-event-item{
+    padding:14px 18px;
+  }
+
+  .dms-reg-event-item:not(:last-child):after{
+    top:auto;
+    left:18px;
+    right:18px;
+    bottom:0;
+
+    width:auto;
+    height:1px;
+  }
+
+  .dms-price-grid{
+    max-width:520px;
+
+    grid-template-columns:1fr;
+
+    gap:16px;
+  }
+
+  .dms-price-card{
+    min-height:auto;
+
+    padding:31px 26px 27px;
+  }
+
+  .dms-price-card h3{
+    font-size:26px;
+  }
+
+  .dms-price-description{
+    min-height:auto;
+  }
+
+  .dms-price strong{
+    font-size:44px;
+  }
+
+  .dms-form-head{
+    padding:23px 52px 23px 22px;
+  }
+
+  .dms-form-head h3{
+    font-size:20px;
+  }
+
+  .dms-form-head > strong{
+    font-size:24px;
+  }
+
+  .dms-form-body{
+    padding:22px;
+  }
+
+}
+
+
+@media(max-width:390px){
+
+  .dms-hero h1{
+    font-size:36px;
+  }
+
+  .dms-flow{
+    flex-direction:column;
+  }
+
+  .dms-flow i{
+    transform:rotate(90deg);
+  }
+
+  .dms-registration-heading h2{
+    font-size:34px;
+  }
+
+}
+
+</style>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="dms-hero">
+
+  <div class="dms-hero-inner">
+
+    <div class="dms-hero-copy">
+
+      <div class="dms-kicker">
+        <span class="dms-kicker-line"></span>
+        NAVRATRI ONLINE EXPERIENCE
+      </div>
+
+      <h1>
+        Durga MahaSiddhi—
+        <span>THE INVINCIBLE WITHIN</span>
+      </h1>
+
+      <div class="dms-hero-divider">
+        <span></span>
+        <i></i>
+        <span></span>
+      </div>
+
+      <p class="dms-subtitle">
+        Awakening the Shakti to Rise Beyond Fear
+      </p>
+
+
+      <!-- EVENT DETAILS -->
+
+      <div class="dms-event-meta">
+
+        <div class="dms-event-meta-item">
+
+          <span class="dms-event-meta-label">
+            DATE
+          </span>
+
+          <strong class="dms-event-meta-value">
+            17th October
+          </strong>
+
+        </div>
+
+
+        <div class="dms-event-meta-item">
+
+          <span class="dms-event-meta-label">
+            TIME
+          </span>
+
+          <strong class="dms-event-meta-value">
+            6:00 PM – 6:45 PM IST
+          </strong>
+
+        </div>
+
+
+        <div class="dms-event-meta-item">
+
+          <span class="dms-event-meta-label">
+            MODE
+          </span>
+
+          <strong class="dms-event-meta-value">
+            Online
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="dms-stage-mini">
+
+        <span>SILENCE</span>
+
+        <b>→</b>
+
+        <span>DISSOLUTION</span>
+
+        <b>→</b>
+
+        <span>EXPANSION</span>
+
+        <b>→</b>
+
+        <span>INTEGRATION</span>
+
+      </div>
+
+    </div>
+
+
+    <div class="dms-hero-art">
+
+      <div class="dms-halo dms-halo-1"></div>
+
+      <div class="dms-halo dms-halo-2"></div>
+
+      <div class="dms-halo dms-halo-3"></div>
+
+
+      <div class="dms-symbol">
+
+        <div class="dms-triangle dms-triangle-up"></div>
+
+        <div class="dms-triangle dms-triangle-down"></div>
+
+
+        <div class="dms-symbol-center">
+
+          <span></span>
+
+        </div>
+
+      </div>
+
+
+      <div class="dms-spark dms-spark-1"></div>
+
+      <div class="dms-spark dms-spark-2"></div>
+
+      <div class="dms-spark dms-spark-3"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     INTRO
+========================================================= -->
+
+<section class="dms-section dms-intro">
+
+  <div class="dms-container dms-narrow">
+
+    <div class="dms-section-number">
+      01
+    </div>
+
+
+    <div class="dms-eyebrow">
+      NAVRATRI • INNER EXPLORATION
+    </div>
+
+
+    <h2>
+      KAALI —
+      <em>Dissolution of All Identity</em>
+    </h2>
+
+
+    <p class="dms-lead">
+
+      <strong>
+        This Navratri, see beyond who you think you are.
+      </strong>
+
+    </p>
+
+
+    <p>
+      We move through life holding on to ideas of who we believe we are—the roles we take on, the stories we carry, our beliefs, experiences, and the patterns we unconsciously make our own.
+    </p>
+
+
+    <p>
+      Beneath all of this, the truth lies obscured.
+    </p>
+
+
+
+    <div class="dms-highlight">
+
+      <div class="dms-highlight-icon">
+        ✦
+      </div>
+
+
+      <div>
+
+        <p>
+          <strong>
+            Kali comes from Kaala—Time.
+          </strong>
+        </p>
+
+
+        <p>
+          <strong>
+            Kali is the force that transforms and dissolves.
+          </strong>
+        </p>
+
+      </div>
+
+    </div>
+
+
+
+    <p>
+      She invites us to let go of what is false, conditioned, and no longer needed, so that we can experience what remains when the layers fall away.
+    </p>
+
+
+    <p class="dms-journey-intro">
+      This Navratri, inner exploration moves through four stages:
+    </p>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOUR STAGES
+========================================================= -->
+
+<section class="dms-section dms-journey">
+
+  <div class="dms-container">
+
+
+    <div class="dms-section-heading">
+
+      <div>
+
+        <div class="dms-section-number">
+          02
+        </div>
+
+
+        <div class="dms-eyebrow">
+          THE INNER JOURNEY
+        </div>
+
+      </div>
+
+
+      <div class="dms-heading-line"></div>
+
+    </div>
+
+
+
+    <div class="dms-journey-grid">
+
+
+      <!-- SILENCE -->
+
+      <article class="dms-stage-card">
+
+        <div class="dms-stage-top">
+
+          <span class="dms-stage-count">
+            01
+          </span>
+
+
+          <div class="dms-stage-icon">
+
+            <span></span>
+
+          </div>
+
+        </div>
+
+
+        <div class="dms-stage-name">
+          SILENCE
+        </div>
+
+
+        <h3>
+          with chakras caliberation through Sri Vidya Mantras and Kali Mantra
+        </h3>
+
+
+        <h4>
+          Settle into the space where nothing needs to be named.
+        </h4>
+
+
+        <p>
+          For a while, there is nothing to define, interpret, label, or hold on to. Simply allow yourself to be present and receptive.
+        </p>
+
+
+        <div class="dms-card-line"></div>
+
+      </article>
+
+
+
+      <!-- DISSOLUTION -->
+
+      <article class="dms-stage-card">
+
+        <div class="dms-stage-top">
+
+          <span class="dms-stage-count">
+            02
+          </span>
+
+
+          <div class="dms-stage-icon">
+
+            <span></span>
+
+          </div>
+
+        </div>
+
+
+        <div class="dms-stage-name">
+          DISSOLUTION
+        </div>
+
+
+        <h3>
+          with Chamunda Mantra
+        </h3>
+
+
+        <h4>
+          Let go of what you are not.
+        </h4>
+
+
+        <p>
+          What you have mistaken yourself to be—your life experiences, emotions, beliefs, conditioning, and stories—need not be carried any longer.
+        </p>
+
+
+        <p>
+          In the realm of Kaali—her boundless love and grace dissolve what stands between you and your deepest truth.
+        </p>
+
+
+        <div class="dms-card-line"></div>
+
+      </article>
+
+
+
+      <!-- EXPANSION -->
+
+      <article class="dms-stage-card">
+
+        <div class="dms-stage-top">
+
+          <span class="dms-stage-count">
+            03
+          </span>
+
+
+          <div class="dms-stage-icon">
+
+            <span></span>
+
+          </div>
+
+        </div>
+
+
+        <div class="dms-stage-name">
+          EXPANSION
+        </div>
+
+
+        <h3>
+          with Samaveda chanting
+        </h3>
+
+
+        <h4>
+          Rest in the sense of “I Am.”
+        </h4>
+
+
+        <p>
+          As the layers of identity dissolve, there remains something that cannot be removed—simple beingness, or the awareness that “I Am.” (Meaning, I, consciousness, Am—not “I am this” or “I am that.”). Rest there.
+        </p>
+
+
+        <div class="dms-card-line"></div>
+
+      </article>
+
+
+
+      <!-- INTEGRATION -->
+
+      <article class="dms-stage-card">
+
+        <div class="dms-stage-top">
+
+          <span class="dms-stage-count">
+            04
+          </span>
+
+
+          <div class="dms-stage-icon">
+
+            <span></span>
+
+          </div>
+
+        </div>
+
+
+        <div class="dms-stage-name">
+          INTEGRATION
+        </div>
+
+
+        <h3>
+          with meditation on Maa Kali's 100 names
+        </h3>
+
+
+        <h4>
+          Stay with what has always been.
+        </h4>
+
+
+        <p>
+          The session culminates in bringing body, energy, and mind into greater integration with the Self.
+        </p>
+
+
+        <div class="dms-card-line"></div>
+
+      </article>
+
+    </div>
+
+
+
+    <div class="dms-flow">
+
+      <span>
+        SILENCE
+      </span>
+
+
+      <i>
+        →
+      </i>
+
+
+      <span>
+        DISSOLUTION
+      </span>
+
+
+      <i>
+        →
+      </i>
+
+
+      <span>
+        EXPANSION
+      </span>
+
+
+      <i>
+        →
+      </i>
+
+
+      <span>
+        INTEGRATION
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CLOSING
+========================================================= -->
+
+<section class="dms-section dms-closing">
+
+  <div class="dms-container dms-narrow">
+
+    <div class="dms-section-number light">
+      03
+    </div>
+
+
+    <div class="dms-closing-symbol">
+
+      <span></span>
+
+      <i></i>
+
+    </div>
+
+
+    <p class="dms-closing-line">
+
+      <strong>
+        This is an invitation to go beyond the question “Who am I?”
+      </strong>
+
+    </p>
+
+
+    <p class="dms-closing-line">
+
+      <strong>
+        And enter the space where there is no longer a need to find an answer.
+      </strong>
+
+    </p>
+
+
+    <div class="dms-small-divider"></div>
+
+
+    <p class="dms-final-copy">
+
+      <strong>
+        This Navratri, allow Kaali to dissolve the layers.
+      </strong>
+
+    </p>
+
+
+    <p class="dms-always">
+
+      <strong>
+        And discover what ALWAYS IS
+      </strong>
+
+    </p>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     REGISTRATION
+========================================================= -->
+
+<section
+  class="dms-section dms-registration"
+  id="dms-register"
+>
+
+  <div class="dms-container">
+
+
+    <div class="dms-registration-heading">
+
+      <div class="dms-section-number">
+        04
+      </div>
+
+
+      <div class="dms-eyebrow">
+        REGISTRATION
+      </div>
+
+
+      <h2>
+        Register for the Experience
+      </h2>
+
+
+      <p>
+        Choose your registration based on your location.
+      </p>
+
+    </div>
+
+
+
+    <!-- EVENT INFO REPEATED NEAR REGISTRATION -->
+
+    <div class="dms-reg-event-summary">
+
+
+      <div class="dms-reg-event-item">
+
+        <span>
+          DATE
+        </span>
+
+        <strong>
+          17th October
+        </strong>
+
+      </div>
+
+
+      <div class="dms-reg-event-item">
+
+        <span>
+          TIME
+        </span>
+
+        <strong>
+          6:00 PM – 6:45 PM IST
+        </strong>
+
+      </div>
+
+
+      <div class="dms-reg-event-item">
+
+        <span>
+          MODE
+        </span>
+
+        <strong>
+          Online
+        </strong>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- REGISTRATION OPTIONS -->
+
+    <div class="dms-price-grid">
+
+
+      <!-- INDIA -->
+
+      <div class="dms-price-card">
+
+        <div class="dms-card-accent"></div>
+
+
+        <div class="dms-price-label">
+          FOR CLIENTS IN INDIA
+        </div>
+
+
+        <h3>
+          Indian Registration
+        </h3>
+
+
+        <p class="dms-price-description">
+          Select this option if you are registering from India.
+        </p>
+
+
+        <div class="dms-price-divider"></div>
+
+
+        <div class="dms-price">
+
+          <span class="dms-currency-label">
+            INR
+          </span>
+
+
+          <strong>
+            ₹750
+          </strong>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="dms-register-btn"
+          data-form="india"
+          aria-expanded="false"
+        >
+
+          <span>
+            Register — India
+          </span>
+
+
+          <i>
+            →
+          </i>
+
+        </button>
+
+      </div>
+
+
+
+      <!-- INTERNATIONAL -->
+
+      <div class="dms-price-card">
+
+        <div class="dms-card-accent"></div>
+
+
+        <div class="dms-price-label">
+          FOR CLIENTS OUTSIDE INDIA
+        </div>
+
+
+        <h3>
+          International Registration
+        </h3>
+
+
+        <p class="dms-price-description">
+          Select this option if you are registering from outside India.
+        </p>
+
+
+        <div class="dms-price-divider"></div>
+
+
+        <div class="dms-price">
+
+          <span class="dms-currency-label">
+            USD
+          </span>
+
+
+          <strong>
+            $25
+          </strong>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="dms-register-btn"
+          data-form="international"
+          aria-expanded="false"
+        >
+
+          <span>
+            Register — International
+          </span>
+
+
+          <i>
+            →
+          </i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <p class="dms-registration-note">
+      Please select the registration option applicable to you.
+    </p>
+
+
+
+    <!-- =====================================================
+         INDIA FLUENT FORM — ID 195
+    ====================================================== -->
+
+    <div
+      class="dms-form-panel"
+      data-panel="india"
+    >
+
+      <button
+        type="button"
+        class="dms-close-form"
+        aria-label="Close India registration form"
+      >
+        ×
+      </button>
+
+
+      <div class="dms-form-head">
+
+        <div>
+
+          <span>
+            INDIA REGISTRATION
+          </span>
+
+
+          <h3>
+            Indian Clients
+          </h3>
+
+        </div>
+
+
+        <strong>
+          ₹750
+        </strong>
+
+      </div>
+
+
+      <div class="dms-form-body">
+
+        <div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         INTERNATIONAL FLUENT FORM — ID 196
+    ====================================================== -->
+
+    <div
+      class="dms-form-panel"
+      data-panel="international"
+    >
+
+      <button
+        type="button"
+        class="dms-close-form"
+        aria-label="Close international registration form"
+      >
+        ×
+      </button>
+
+
+      <div class="dms-form-head">
+
+        <div>
+
+          <span>
+            INTERNATIONAL REGISTRATION
+          </span>
+
+
+          <h3>
+            International Clients
+          </h3>
+
+        </div>
+
+
+        <strong>
+          $25
+        </strong>
+
+      </div>
+
+
+      <div class="dms-form-body">
+
+        <div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+
+<script>
+
+(function(){
+
+  const page =
+    document.getElementById('durga-mahasiddhi');
+
+
+  if(!page){
+    return;
+  }
+
+
+  const buttons =
+    page.querySelectorAll('.dms-register-btn');
+
+
+  const panels =
+    page.querySelectorAll('.dms-form-panel');
+
+
+  const closeButtons =
+    page.querySelectorAll('.dms-close-form');
+
+
+
+  function closeAllForms(){
+
+    panels.forEach(function(panel){
+
+      panel.classList.remove('dms-active');
+
+    });
+
+
+    buttons.forEach(function(button){
+
+      button.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+    });
+
+  }
+
+
+
+  buttons.forEach(function(button){
+
+    button.addEventListener(
+      'click',
+      function(){
+
+        const target =
+          this.getAttribute('data-form');
+
+
+        const panel =
+          page.querySelector(
+            '.dms-form-panel[data-panel="' +
+            target +
+            '"]'
+          );
+
+
+        if(!panel){
+          return;
+        }
+
+
+        const alreadyOpen =
+          panel.classList.contains(
+            'dms-active'
+          );
+
+
+        closeAllForms();
+
+
+        if(!alreadyOpen){
+
+          panel.classList.add(
+            'dms-active'
+          );
+
+
+          this.setAttribute(
+            'aria-expanded',
+            'true'
+          );
+
+
+          setTimeout(function(){
+
+            panel.scrollIntoView({
+              behavior:'smooth',
+              block:'start'
+            });
+
+          },120);
+
+        }
+
+      }
+    );
+
+  });
+
+
+
+  closeButtons.forEach(function(button){
+
+    button.addEventListener(
+      'click',
+      function(){
+
+        closeAllForms();
+
+
+        const registration =
+          document.getElementById(
+            'dms-register'
+          );
+
+
+        if(registration){
+
+          registration.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+          });
+
+        }
+
+      }
+    );
+
+  });
+
+})();
+
+</script>
+
+</section></div></div></section></div>

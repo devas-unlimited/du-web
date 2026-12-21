@@ -1,0 +1,416 @@
+<style>.el-c696930 > .el-con-inner{display: flex; flex-direction: column; max-width: 1140px; margin: 0 auto}.el-675151f .el-spacer{height: 50px}</style><div class="el-root"><section class="el-container el-c696930"><div class="el-con-inner"><div class="el-widget el-w-spacer el-675151f "><div class="el-spacer"></div></div><div class="el-widget el-w-html el-67e2729 "><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* === FONT FORCE (overrides WordPress/Elementor theme fonts) === */
+#ns-wrap,#ns-wrap p,#ns-wrap span,#ns-wrap div,#ns-wrap li,#ns-wrap a,#ns-wrap em,#ns-wrap strong{font-family:'EB Garamond',Georgia,'Times New Roman',serif!important}
+#ns-wrap h1,#ns-wrap h2,#ns-wrap h3,#ns-wrap h4,.ns-ct h2,.ns-hero h1,.ns-hero .sub{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif!important}
+
+/* === BASE === */
+#ns-wrap*{box-sizing:border-box;margin:0;padding:0}
+#ns-wrap{--gold:#C9A055;--maroon:#7B3045;--cream:#FDF8F0;--text:#3D2B1F;--mid:#7A5C48;--sh:0 8px 32px rgba(90,50,30,.10);font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--text);position:relative;overflow-x:hidden}
+
+/* === CURTAIN === */
+#ns-curtain{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:all;transition:opacity .8s ease;background:linear-gradient(155deg,#12020A 0%,#5C1020 28%,#7B3045 62%,#4A2010 100%)}
+
+
+/* Velvet valance/pelmet bar at top */
+.ns-valance{position:absolute;top:0;left:0;right:0;height:70px;z-index:20;background:linear-gradient(180deg,#12020A 0%,#5C0A20 100%);border-bottom:3px solid #C9A055;box-shadow:0 4px 28px rgba(0,0,0,.75)}
+.ns-valance::after{content:'✦  OM NAAD SADHANA OM  ✦';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);color:#C9A055;font-size:.58rem;letter-spacing:.55em;white-space:nowrap;background:#5C0A20;padding:0 1.4rem;font-family:'EB Garamond',Georgia,serif;border:1px solid rgba(201,160,85,.35);border-bottom:none;line-height:2}
+
+/* Velvet curtain panels with fold lines */
+.ns-panel{position:absolute;top:0;width:50%;height:100%;
+  background:repeating-linear-gradient(91deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 34px,rgba(0,0,0,.1) 36px,rgba(0,0,0,0) 38px,rgba(255,255,255,.04) 40px,rgba(255,255,255,0) 44px),linear-gradient(165deg,#7B1530 0%,#5C0A20 16%,#9B2040 36%,#4A0A18 56%,#8B1A35 76%,#3D0A18 100%);
+  transition:transform 3s cubic-bezier(.77,0,.18,1)}
+.ns-panel.left{left:0}
+.ns-panel.right{right:0}
+/* Gold inner trim on opening edges */
+.ns-panel.left::after{content:'';position:absolute;right:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#FFD700,#C9A055,#FFD700,#C9A055,#FFD700);box-shadow:-2px 0 18px rgba(255,215,0,.7)}
+.ns-panel.right::after{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#FFD700,#C9A055,#FFD700,#C9A055,#FFD700);box-shadow:2px 0 18px rgba(255,215,0,.7)}
+.ns-panel.left.open{transform:translateX(-100%)}
+.ns-panel.right.open{transform:translateX(100%)}
+
+/* Curtain center text */
+.ns-ct{position:relative;z-index:10;text-align:center;padding:2rem;animation:ct-pulse 3s ease-in-out infinite}
+.ns-ct .orn{font-size:1.5rem;color:#FFD700;letter-spacing:.55em;display:block;margin-bottom:1.2rem;text-shadow:0 0 20px rgba(255,215,0,.8)}
+.ns-ct h2{font-size:clamp(2.2rem,7vw,5rem);letter-spacing:.18em;color:#FFFFFF;text-shadow:0 0 50px rgba(201,160,85,1),0 0 120px rgba(201,160,85,.6),0 3px 0 rgba(0,0,0,.9);margin-bottom:.6rem;font-family:'Cormorant Garamond',Georgia,serif!important}
+.ns-ct p{font-size:clamp(.78rem,2.2vw,1rem);color:#1A0608;letter-spacing:.38em;text-transform:uppercase;background:rgba(201,160,85,.88);padding:.38rem 1.4rem;border-radius:30px;display:inline-block;font-family:'EB Garamond',Georgia,serif!important;border:1px solid rgba(255,215,0,.5)}
+@keyframes ct-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+
+/* === FLOAT NOTES === */
+.ns-fn{position:fixed;bottom:-40px;pointer-events:none;z-index:4;color:#C9A055;opacity:0;animation:fn-up linear infinite;user-select:none}
+@keyframes fn-up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.4}90%{opacity:.2}100%{transform:translateY(-105vh) rotate(18deg);opacity:0}}
+
+/* === HERO === */
+.ns-hero{min-height:85vh;background:linear-gradient(155deg,#12020A 0%,#5C1020 28%,#7B3045 62%,#4A2010 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+/* Subtle edge vignette only — no clutter */
+.ns-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(0,0,0,.28) 100%);pointer-events:none}
+.ns-badge{background:rgba(255,255,255,.07);border:1px solid rgba(201,160,85,.4);color:#E8D5A3;padding:.4rem 1.8rem;border-radius:50px;font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;margin-bottom:1.6rem;backdrop-filter:blur(6px);position:relative;z-index:2;font-family:'EB Garamond',Georgia,serif!important}
+.ns-hero h1{font-size:clamp(2rem,8.5vw,7rem);color:#FFFFFF;letter-spacing:.10em;text-shadow:0 2px 20px rgba(0,0,0,.6);line-height:1.05;margin-bottom:.3rem;white-space:nowrap;position:relative;z-index:2;font-family:'Cormorant Garamond',Georgia,serif!important}
+/* SUBTITLE — pure white with heavy dark shadow to read on any bg */
+.ns-hero .sub{font-size:clamp(1rem,3vw,1.45rem);color:#FFFFFF;letter-spacing:.28em;margin-bottom:1.6rem;font-style:italic;text-shadow:0 2px 16px rgba(0,0,0,1),0 0 50px rgba(0,0,0,.9),0 -1px 0 rgba(0,0,0,.8);position:relative;z-index:2;font-family:'Cormorant Garamond',Georgia,serif!important}
+.ns-hero .desc{max-width:640px;color:rgba(255,245,228,.9);font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:2;margin-bottom:1.8rem;position:relative;z-index:2;font-family:'EB Garamond',Georgia,serif!important}
+.ns-scroll{color:rgba(232,213,163,.45);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;animation:bob2 2s ease-in-out infinite;position:relative;z-index:2;font-family:'EB Garamond',Georgia,serif!important}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* === HERO IMAGE === */
+.ns-singer-wrap{display:flex;justify-content:center;margin:2rem auto 0;position:relative;z-index:2}
+.ns-hero-img{width:min(420px,88vw);height:auto;border-radius:18px;filter:drop-shadow(0 10px 40px rgba(0,0,0,.55));animation:ns-imgfloat 5s ease-in-out infinite}
+@keyframes ns-imgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* === INSTRUMENT BUBBLES === */
+.ns-bubbles{background:linear-gradient(135deg,#4A1A2C,#7B3045);display:flex;justify-content:center;gap:1.8rem;flex-wrap:wrap;padding:3rem 2rem}
+.ns-bub{background:rgba(255,255,255,.09);border:1px solid rgba(201,160,85,.3);border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;animation:bob 3s ease-in-out infinite;backdrop-filter:blur(4px)}
+.ns-bub:nth-child(2){animation-delay:.5s}.ns-bub:nth-child(3){animation-delay:1s}.ns-bub:nth-child(4){animation-delay:1.5s}.ns-bub:nth-child(5){animation-delay:2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* === SECTIONS === */
+.ns-sec{padding:5rem 2rem}
+.ns-con{max-width:980px;margin:0 auto}
+.ns-lbl{text-align:center;font-size:.72rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;font-family:'EB Garamond',Georgia,serif!important}
+.ns-stitle{text-align:center;font-size:clamp(1.7rem,4vw,2.6rem);color:var(--text);margin-bottom:1rem;letter-spacing:.05em;font-family:'Cormorant Garamond',Georgia,serif!important}
+.ns-div{width:56px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 3rem}
+.ns-intro{text-align:center;max-width:700px;margin:0 auto 3.5rem;color:var(--mid);font-size:1.17rem;line-height:1.95;font-family:'EB Garamond',Georgia,serif!important}
+
+/* CARDS */
+.ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.4rem}
+.ns-card{background:#fff;border-radius:16px;padding:2rem 1.5rem;box-shadow:var(--sh);text-align:center;transition:transform .3s ease}
+.ns-card:hover{transform:translateY(-4px)}
+.ns-card .ic{font-size:2rem;display:block;margin-bottom:.9rem}
+.ns-card h4{font-size:1.02rem;color:var(--text);margin-bottom:.45rem;letter-spacing:.04em;font-family:'Cormorant Garamond',Georgia,serif!important}
+.ns-card p{font-size:.99rem;color:var(--mid);line-height:1.75;font-family:'EB Garamond',Georgia,serif!important}
+
+/* FORMAT */
+.ns-fmt-bg{background:linear-gradient(135deg,#FDF0E8,#F5E8D5)}
+.ns-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.ns-fi{background:#fff;border-radius:12px;padding:1.4rem 1.5rem;box-shadow:0 4px 16px rgba(90,50,30,.08);border-left:3px solid var(--gold)}
+.ns-fi .lbl{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;font-family:'EB Garamond',Georgia,serif!important}
+.ns-fi .val{font-size:1.05rem;color:var(--text);line-height:1.55;font-family:'EB Garamond',Georgia,serif!important}
+
+/* PRICING TABS */
+.ns-tabs{display:flex;justify-content:center;margin-bottom:3rem}
+.ns-tabs-inner{display:inline-flex;background:#EEE5D8;border-radius:50px;padding:5px;gap:0}
+.ns-tb{width:180px;padding:.7rem 1.4rem;border-radius:50px;border:none;cursor:pointer;font-size:.9rem;font-family:'EB Garamond',Georgia,serif!important;color:var(--mid);background:transparent;transition:all .3s ease;letter-spacing:.04em;white-space:nowrap;text-align:center}
+.ns-tb.active{background:linear-gradient(135deg,#7B3045,#C9A055);color:#FDF8F0;box-shadow:0 4px 16px rgba(123,48,69,.3)}
+.ns-tp{display:none}.ns-tp.active{display:block}
+
+/* PRICING CARDS */
+.ns-pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:2rem;max-width:700px;margin:0 auto}
+.ns-pc{background:#fff;border-radius:20px;padding:2.5rem 2rem;box-shadow:var(--sh);text-align:center;position:relative;overflow:hidden;transition:transform .3s ease}
+.ns-pc:hover{transform:translateY(-6px)}
+.ns-pc.feat{background:linear-gradient(145deg,#7B3045 0%,#9E4260 50%,#C9A055 100%);color:#FDF8F0}
+.ns-pc.feat *{color:#FDF8F0!important}
+.ns-pbadge{position:absolute;top:1rem;right:1rem;background:var(--gold);color:#fff!important;font-size:.62rem;padding:.22rem .7rem;border-radius:20px;letter-spacing:.1em;text-transform:uppercase;font-family:'EB Garamond',Georgia,serif!important}
+.ns-pc.feat .ns-pbadge{background:rgba(255,255,255,.22)}
+.ns-ptype{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;font-family:'EB Garamond',Georgia,serif!important}
+.ns-ptitle{font-size:1.25rem;color:var(--text);margin-bottom:1.4rem;letter-spacing:.04em;font-family:'Cormorant Garamond',Georgia,serif!important}
+.ns-pamount{font-size:2.9rem;font-weight:700;color:#7B3045;line-height:1;margin-bottom:.25rem;font-family:'Cormorant Garamond',Georgia,serif!important}
+.ns-pperiod{font-size:.83rem;color:var(--mid);margin-bottom:1.8rem;font-family:'EB Garamond',Georgia,serif!important}
+.ns-pfeats{list-style:none;margin-bottom:1.8rem;text-align:left}
+.ns-pfeats li{padding:.38rem 0;font-size:.98rem;color:var(--mid);display:flex;align-items:center;gap:.5rem;font-family:'EB Garamond',Georgia,serif!important}
+.ns-pfeats li::before{content:'✦';color:var(--gold);font-size:.65rem;flex-shrink:0}
+.ns-fw{margin-top:.5rem}
+
+/* Fix form inputs inside featured (gradient) pricing cards */
+.ns-pc.feat input,.ns-pc.feat textarea,.ns-pc.feat select,.ns-pc.feat .ff-el-form-control{color:#3D2B1F!important;background:#FFF8F0!important;border-color:rgba(201,160,85,.5)!important}
+.ns-pc.feat input::placeholder,.ns-pc.feat textarea::placeholder{color:rgba(61,43,31,.45)!important}
+.ns-pc.feat label,.ns-pc.feat .ff-el-form-label{color:#FFE9B0!important}
+
+/* FOOTER */
+.ns-foot{background:#3D2B1F;color:rgba(253,248,240,.65);text-align:center;padding:2.2rem 2rem;font-size:.85rem;letter-spacing:.05em;line-height:2;font-family:'EB Garamond',Georgia,serif!important}
+
+/* FADE IN */
+.ns-fi-anim{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease}
+.ns-fi-anim.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .ns-grid{grid-template-columns:1fr 1fr}
+  .ns-fgrid{grid-template-columns:1fr}
+  .ns-pcards{grid-template-columns:1fr}
+  .ns-bub{width:72px;height:72px;font-size:1.8rem}
+  .ns-sec{padding:3.5rem 1.5rem}
+  .ns-tb{padding:.7rem 1.2rem;font-size:.82rem}
+  .ns-hero{padding:5rem 1.5rem 3rem}
+  .ns-hero h1{font-size:9.5vw;letter-spacing:.06em}
+  .ns-hero .desc{font-size:1rem}
+  .ns-ct h2{font-size:clamp(1.8rem,9vw,3rem)}
+  .ns-valance{height:55px}
+  .ns-valance::after{font-size:.5rem;letter-spacing:.3em}
+}
+</style>
+
+<!-- CURTAIN -->
+<div id="ns-curtain">
+  <div class="ns-valance"></div>
+  <div class="ns-panel left" id="nsl"></div>
+  <div class="ns-panel right" id="nsr"></div>
+  <div class="ns-ct">
+    <span class="orn">♩ ♪ ♫ ♬</span>
+    <h2>Naad Sadhana</h2>
+    <p>Now Enrolling · Sacred Course Launch</p>
+  </div>
+
+</div>
+
+<!-- FLOATING NOTES CONTAINER -->
+<div id="ns-nc" style="position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden"></div>
+
+<div id="ns-wrap">
+<div id="ns-main" style="opacity:0;transition:opacity .9s ease">
+
+  <!-- INSTRUMENT BUBBLES -->
+  <div class="ns-bubbles">
+    <div class="ns-bub">🪘</div>
+    <div class="ns-bub">🎵</div>
+    <div class="ns-bub">🎶</div>
+    <div class="ns-bub">🪗</div>
+    <div class="ns-bub">🎼</div>
+  </div>
+
+  <!-- HERO -->
+  <section class="ns-hero">
+    <div class="ns-badge">✦ &nbsp; Sacred Course Launch &nbsp; ✦</div>
+    <h1>Naad Sadhana</h1>
+    <p class="sub">नाद साधना</p>
+    <p class="desc">
+      Naad Sadhana begins where music becomes more than conventional learning. It is a sacred journey into the spiritual power of sound — where <em>swara</em> becomes meditation, <em>raaga</em> becomes energy, voice becomes healing, and <em>bhajan</em> becomes an offering that opens the heart.
+    </p>
+    <div class="ns-singer-wrap">
+      <img class="ns-hero-img" src="/wp-content/uploads/2026/06/ChatGPT-Image-Jun-16-2026-11_12_06-AM.png" alt="Hindustani Classical Music" />
+    </div>
+    <div class="ns-scroll" style="margin-top:1.8rem">↓ &nbsp; Discover Your Journey &nbsp; ↓</div>
+  </section>
+
+  <!-- ESSENCE -->
+  <section class="ns-sec ns-fi-anim">
+    <div class="ns-con">
+      <p class="ns-lbl">What We Explore</p>
+      <h2 class="ns-stitle">The Essence of This Journey</h2>
+      <div class="ns-div"></div>
+      <p class="ns-intro">
+        This course is designed for seekers, meditators, Sai bhajan lovers, music lovers, and anyone who feels that music is more than entertainment — a doorway to silence and stillness.
+      </p>
+      <p class="ns-intro" style="margin-top:-1.5rem">
+        Through Hindustani classical music, sacred swara practice, raaga wisdom, voice culture, Sai bhajans, meditative listening, and naad-based inner work, participants learn to experience music as sadhana — a path of devotion, healing, and immersion in the Self.
+      </p>
+      <div class="ns-grid">
+        <div class="ns-card"><span class="ic">🎵</span><h4>Subtle Science of Swaras</h4><p>The subtle science of swaras and their inner resonance</p></div>
+        <div class="ns-card"><span class="ic">🔊</span><h4>Energetic Dimension of Sound</h4><p>Sound as energy — how naad moves through and transforms awareness</p></div>
+        <div class="ns-card"><span class="ic">🌬️</span><h4>Voice, Breath &amp; Chakras</h4><p>The connection between voice, breath, chakras, and inner awareness</p></div>
+        <div class="ns-card"><span class="ic">🙏</span><h4>Sai Bhajans</h4><p>The devotional depth of Sai bhajans sung with sur, bhaav and grace</p></div>
+        <div class="ns-card"><span class="ic">🪷</span><h4>Raaga Wisdom</h4><p>The meditative power of selected raagas — emotion, energy &amp; consciousness</p></div>
+        <div class="ns-card"><span class="ic">✨</span><h4>Voice for Healing</h4><p>Use your own voice for calmness, healing and spiritual connection</p></div>
+        <div class="ns-card"><span class="ic">🎶</span><h4>Bhajan with Sur &amp; Bhaav</h4><p>The art of singing bhajans with sur, bhaav and grace</p></div>
+        <div class="ns-card"><span class="ic">🌊</span><h4>Naad as Path</h4><p>The relationship between raaga, emotion, energy, and consciousness</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAT -->
+  <section class="ns-sec ns-fmt-bg ns-fi-anim">
+    <div class="ns-con">
+      <p class="ns-lbl">Course Details</p>
+      <h2 class="ns-stitle">Course Format</h2>
+      <div class="ns-div"></div>
+      <div class="ns-fgrid">
+        <div class="ns-fi"><div class="lbl">Duration</div><div class="val">Continuous course in progressive 3-month modules</div></div>
+        <div class="ns-fi"><div class="lbl">Frequency</div><div class="val">12 classes per module · 4 per month</div></div>
+        <div class="ns-fi"><div class="lbl">Classes</div><div class="val">Every Saturday · 8:00 – 9:30 AM</div></div>
+        <div class="ns-fi"><div class="lbl">Riyaz Sessions</div><div class="val">Every Thursday · 6:00 – 7:00 AM</div></div>
+        <div class="ns-fi"><div class="lbl">Mode</div><div class="val">Online · Live Interactive Sessions</div></div>
+        <div class="ns-fi"><div class="lbl">Format</div><div class="val">Weekly guided classes with practice support</div></div>
+        <div class="ns-fi"><div class="lbl">Registration</div><div class="val">Monthly or full 3-month module</div></div>
+        <div class="ns-fi"><div class="lbl">Joining</div><div class="val">Open entry — each class is complete in itself</div></div>
+        <div class="ns-fi"><div class="lbl">One-on-One</div><div class="val">Personal sessions during the course</div></div>
+        <div class="ns-fi"><div class="lbl">Support</div><div class="val">Riyaz guidance, doubt-clearing &amp; personal support where needed</div></div>
+        <div class="ns-fi"><div class="lbl">Orientation</div><div class="val">Personal discussion for all new participants, regardless of musical background</div></div>
+        <div class="ns-fi"><div class="lbl">Closing Ceremony</div><div class="val">End-of-course Concert &amp; Certificate of Completion for all participants</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING & REGISTRATION -->
+  <section class="ns-sec ns-fi-anim" id="ns-register" style="background:#FDF8F0">
+    <div class="ns-con">
+      <p class="ns-lbl">Join the Journey</p>
+      <h2 class="ns-stitle">Register for Naad Sadhana</h2>
+      <div class="ns-div"></div>
+      <div class="ns-tabs">
+        <div class="ns-tabs-inner">
+          <button class="ns-tb active" onclick="nsTab(this,'ns-dom')">🇮🇳 &nbsp;Domestic (India)</button>
+          <button class="ns-tb" onclick="nsTab(this,'ns-intl')">🌍 &nbsp;International</button>
+        </div>
+      </div>
+
+      <!-- DOMESTIC -->
+      <div class="ns-tp active" id="ns-dom">
+        <div class="ns-pcards">
+          <div class="ns-pc">
+            <p class="ns-ptype">Monthly Plan</p>
+            <h3 class="ns-ptitle">Per Month</h3>
+            <div class="ns-pamount">₹3,600</div>
+            <p class="ns-pperiod">per month · 4 live classes</p>
+            <ul class="ns-pfeats">
+              <li>4 live classes per month (every Saturday)</li>
+              <li>Riyaz sessions every Thursday</li>
+              <li>One-on-one sessions during the course</li>
+              <li>Instructor remarks after every one-on-one</li>
+              <li>WhatsApp group access</li>
+              <li>Orientation &amp; intro event</li>
+              <li>Access to previous session recordings</li>
+            </ul>
+            <div class="ns-fw"><div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div></div>
+          </div>
+          <div class="ns-pc feat">
+            <div class="ns-pbadge">Best Value</div>
+            <p class="ns-ptype">Full Journey</p>
+            <h3 class="ns-ptitle">3 Months Complete</h3>
+            <div class="ns-pamount">₹10,500</div>
+            <p class="ns-pperiod">full course · 12 live classes</p>
+            <ul class="ns-pfeats">
+              <li>12 live classes over 3 months (every Saturday)</li>
+              <li>Riyaz sessions every Thursday</li>
+              <li>One-on-one sessions during the course</li>
+              <li>Instructor remarks after every one-on-one</li>
+              <li>WhatsApp group access</li>
+              <li>Orientation &amp; intro event</li>
+              <li>Access to previous session recordings</li>
+              
+            </ul>
+            <div class="ns-fw"><div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERNATIONAL -->
+      <div class="ns-tp" id="ns-intl">
+        <div class="ns-pcards">
+          <div class="ns-pc">
+            <p class="ns-ptype">Monthly Plan</p>
+            <h3 class="ns-ptitle">Per Month</h3>
+            <div class="ns-pamount">$150</div>
+            <p class="ns-pperiod">per month · 4 live classes</p>
+            <ul class="ns-pfeats">
+              <li>4 live classes per month (every Saturday)</li>
+              <li>Riyaz sessions every Thursday</li>
+              <li>One-on-one sessions during the course</li>
+              <li>Instructor remarks after every one-on-one</li>
+              <li>WhatsApp group access</li>
+              <li>Orientation &amp; intro event</li>
+              <li>Access to previous session recordings</li>
+            </ul>
+            <div class="ns-fw"><div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div></div>
+          </div>
+          <div class="ns-pc feat">
+            <div class="ns-pbadge">Best Value</div>
+            <p class="ns-ptype">Full Journey</p>
+            <h3 class="ns-ptitle">3 Months Complete</h3>
+            <div class="ns-pamount">$420</div>
+            <p class="ns-pperiod">full course · 12 live classes</p>
+            <ul class="ns-pfeats">
+              <li>12 live classes over 3 months (every Saturday)</li>
+              <li>Riyaz sessions every Thursday</li>
+              <li>One-on-one sessions during the course</li>
+              <li>Instructor remarks after every one-on-one</li>
+              <li>WhatsApp group access</li>
+              <li>Orientation &amp; intro event</li>
+              <li>Access to previous session recordings</li>
+              
+            </ul>
+            <div class="ns-fw"><div class="du-placeholder" data-placeholder="form"><strong>Form unavailable in this preview</strong><span>Registration and contact forms are disabled in the static version of the site.</span></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  
+  <!-- FACILITATORS -->
+  <section class="ns-sec ns-fi-anim" style="background:linear-gradient(135deg,#FDF0E8,#F5E8D5)">
+    <div class="ns-con">
+      <p class="ns-lbl">Your Guides</p>
+      <h2 class="ns-stitle">Meet the Facilitators</h2>
+      <div class="ns-div"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:700px;margin:0 auto">
+
+        <div class="ns-card" style="padding:2.5rem 2rem">
+          <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#7B3045,#C9A055);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.8rem;color:#FDF8F0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.05em">N</div>
+          <h4 style="font-size:1.35rem;margin-bottom:.4rem;font-family:'Cormorant Garamond',Georgia,serif!important">Neeraj</h4>
+          <p style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;font-family:'EB Garamond',Georgia,serif!important">Facilitator</p>
+          <p style="font-size:1rem;color:var(--mid);line-height:1.8;font-family:'EB Garamond',Georgia,serif!important">A dedicated guide on the path of Naad Sadhana, bringing depth of experience in Hindustani classical music and the sacred science of sound.</p>
+        </div>
+
+        <div class="ns-card" style="padding:2.5rem 2rem">
+          <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#7B3045,#C9A055);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.8rem;color:#FDF8F0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.05em">S</div>
+          <h4 style="font-size:1.35rem;margin-bottom:.4rem;font-family:'Cormorant Garamond',Georgia,serif!important">Shaguna</h4>
+          <p style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;font-family:'EB Garamond',Georgia,serif!important">Facilitator</p>
+          <p style="font-size:1rem;color:var(--mid);line-height:1.8;font-family:'EB Garamond',Georgia,serif!important">A devoted practitioner who brings warmth, devotion, and musical grace to the journey — guiding students through swara, bhajan, and the inner dimensions of naad.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="ns-foot">
+    <div>✦ &nbsp; Naad Sadhana &nbsp; · &nbsp; नाद साधना &nbsp; ✦</div>
+    <div style="font-size:.78rem;margin-top:.4rem;opacity:.7">Each class is complete in itself — yet every session becomes part of a larger spiritual-musical journey.</div>
+  </div>
+
+</div><!-- ns-main -->
+</div><!-- ns-wrap -->
+
+<script>
+(function(){
+  // Tab switching
+  window.nsTab = function(btn, id){
+    document.querySelectorAll('.ns-tp').forEach(function(p){p.classList.remove('active')});
+    document.querySelectorAll('.ns-tb').forEach(function(b){b.classList.remove('active')});
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  };
+
+  // Singer plays for 2.2s, then curtain opens
+  setTimeout(function(){
+    document.getElementById('nsl').classList.add('open');
+    document.getElementById('nsr').classList.add('open');
+    // Fade out title text as panels open
+    var ct = document.querySelector('.ns-ct');
+    ct.style.transition = 'opacity 1.1s ease';
+    ct.style.opacity = '0';
+  }, 2200);
+
+  // Hide curtain fully and reveal page at 5.5s
+  setTimeout(function(){
+    var c = document.getElementById('ns-curtain');
+    c.style.opacity = '0';
+    c.style.pointerEvents = 'none';
+    document.getElementById('ns-main').style.opacity = '1';
+  }, 5500);
+
+  // Floating notes
+  var notes = ['♩','♪','♫','♬','Sa','Re','Ga','Ma','Pa','Dha','Ni'];
+  var nc = document.getElementById('ns-nc');
+  function mkNote(){
+    var el = document.createElement('span');
+    el.className = 'ns-fn';
+    el.textContent = notes[Math.floor(Math.random()*notes.length)];
+    el.style.left = (Math.random()*94) + 'vw';
+    el.style.animationDuration = (9 + Math.random()*9) + 's';
+    el.style.fontSize = (.8 + Math.random()*.7) + 'rem';
+    nc.appendChild(el);
+    setTimeout(function(){el.remove()}, 20000);
+  }
+  setInterval(mkNote, 1300);
+
+  // Scroll fade-in
+  function chk(){
+    document.querySelectorAll('.ns-fi-anim').forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight - 80) el.classList.add('vis');
+    });
+  }
+  window.addEventListener('scroll', chk);
+  setTimeout(chk, 5200);
+})();
+</script>
+</div></div></section></div>

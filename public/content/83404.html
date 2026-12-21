@@ -1,0 +1,582 @@
+<style>.el-5ad2b77 > .el-con-inner{display: flex; flex-direction: column; max-width: 1140px; margin: 0 auto}.el-bb21ff1 .el-spacer{height: 10px}</style><div class="el-root"><section class="el-container el-5ad2b77"><div class="el-con-inner"><div class="el-widget el-w-spacer el-bb21ff1 "><div class="el-spacer"></div></div><div class="el-widget el-w-html el-595ba78 "><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vārāhī Navarātri – Devas Unlimited</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #faf7f2;
+    color: #2a1f14;
+    line-height: 1.8;
+  }
+
+  .blog-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 60px 0 0;
+    margin-bottom: 56px;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b7c45;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: #1c1208;
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-style: italic;
+    color: #6b5230;
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .hero-border {
+    border-bottom: 1px solid #ddd0b8;
+    margin-bottom: 56px;
+    padding-bottom: 0;
+  }
+
+  /* ── Prose ── */
+  .prose {
+    font-size: 16.5px;
+    color: #2a1f14;
+    line-height: 1.85;
+  }
+
+  .prose h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 500;
+    color: #1c1208;
+    margin: 56px 0 18px;
+    line-height: 1.2;
+  }
+
+  .prose p {
+    margin-bottom: 22px;
+  }
+
+  /* ── Pull quote ── */
+  .pull-quote {
+    border-left: 3px solid #c9a052;
+    background: #f3ede1;
+    padding: 28px 32px;
+    margin: 40px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(17px, 2.6vw, 21px);
+    font-style: italic;
+    color: #2a1a06;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  /* ── Benefit cards ── */
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 32px 0 40px;
+  }
+
+  .benefit-card {
+    background: #f3ede1;
+    border: 1px solid #ddd0b8;
+    border-radius: 4px;
+    padding: 20px 18px;
+  }
+
+  .benefit-card .b-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .benefit-card p {
+    font-size: 14.5px;
+    color: #3a2a10;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  /* ── Practice list ── */
+  .practice-list {
+    list-style: none;
+    margin: 20px 0 28px;
+    padding: 0;
+  }
+
+  .practice-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8e0d0;
+    font-size: 16px;
+    color: #2a1f14;
+  }
+
+  .practice-list li:last-child {
+    border-bottom: none;
+  }
+
+  .practice-list li::before {
+    content: '✦';
+    color: #c9a052;
+    font-size: 11px;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ── Step list (evening practice) ── */
+  .step-list {
+    counter-reset: steps;
+    list-style: none;
+    margin: 24px 0;
+    padding: 0;
+  }
+
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+
+  .step-list li::before {
+    content: counter(steps);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background: #2a1f14;
+    color: #e8dcc8;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ── Mantra block ── */
+  .mantra-block {
+    background: #1c1208;
+    border-radius: 6px;
+    padding: 40px 36px;
+    margin: 40px 0;
+    text-align: center;
+  }
+
+  .mantra-block .mantra-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9b7c45;
+    margin-bottom: 20px;
+  }
+
+  .mantra-block .mantra-sanskrit {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 3vw, 24px);
+    font-weight: 500;
+    color: #f5eddb;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .mantra-block .mantra-meaning-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9b7c45;
+    margin-bottom: 12px;
+  }
+
+  .mantra-block .mantra-meaning {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #b8a47e;
+    line-height: 1.8;
+  }
+
+  /* ── Teaching list ── */
+  .teaching-list {
+    list-style: none;
+    margin: 20px 0 28px;
+    padding: 0;
+  }
+
+  .teaching-list li {
+    padding: 12px 0 12px 24px;
+    border-bottom: 1px solid #e8e0d0;
+    font-size: 16px;
+    color: #2a1f14;
+    position: relative;
+  }
+
+  .teaching-list li:last-child {
+    border-bottom: none;
+  }
+
+  .teaching-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 1px;
+    background: #c9a052;
+  }
+
+  /* ── Reflection block ── */
+  .reflection-block {
+    background: #f3ede1;
+    border: 1px solid #ddd0b8;
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin: 36px 0;
+  }
+
+  .reflection-block .ref-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b7c45;
+    margin-bottom: 20px;
+  }
+
+  .reflection-block ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .reflection-block ul li {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.4vw, 19px);
+    color: #2a1a06;
+    padding: 9px 0;
+    border-bottom: 1px solid #ddd0b8;
+    line-height: 1.5;
+  }
+
+  .reflection-block ul li:last-child {
+    border-bottom: none;
+  }
+
+  /* ── Grace lines ── */
+  .grace-lines {
+    text-align: center;
+    margin: 36px 0;
+  }
+
+  .grace-lines p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #6b5230;
+    line-height: 2;
+    margin-bottom: 0;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    text-align: center;
+    margin: 56px 0;
+    color: #c9a052;
+    font-size: 18px;
+    letter-spacing: 0.3em;
+  }
+
+  /* ── Invocation ── */
+  .invocation {
+    text-align: center;
+    padding: 48px 0 0;
+    border-top: 1px solid #ddd0b8;
+    margin-top: 56px;
+  }
+
+  .invocation .inv-om {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: #9b7c45;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .invocation .inv-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #4a3318;
+    line-height: 1.9;
+    margin-bottom: 24px;
+  }
+
+  .invocation .inv-grace {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: #7a6040;
+    line-height: 2;
+    margin-bottom: 28px;
+  }
+
+  .invocation .shantih {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: #b8a47e;
+    letter-spacing: 0.18em;
+    margin-bottom: 20px;
+  }
+
+  .site-tag {
+    font-size: 12px;
+    color: #9b8b6e;
+    letter-spacing: 0.06em;
+  }
+
+  .site-tag a {
+    color: #9b7c45;
+    text-decoration: none;
+  }
+
+  /* ── Note pill ── */
+  .note-pill {
+    display: inline-block;
+    background: #f3ede1;
+    border: 1px solid #ddd0b8;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #6b5230;
+    margin: 8px 0 24px;
+  }
+
+  @media (max-width: 600px) {
+    .blog-wrap { padding: 0 16px 60px; }
+    .hero { padding: 36px 0 0; }
+    .hero-img { height: 260px; }
+    .pull-quote { padding: 20px 18px; }
+    .mantra-block { padding: 28px 20px; }
+    .reflection-block { padding: 24px 20px; }
+    .benefit-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<article class="blog-wrap">
+
+  <!-- ── Hero ── -->
+  <header class="hero">
+    <p class="hero-eyebrow">Devas Unlimited &nbsp;·&nbsp; Śakti Sādhanā</p>
+    <h1 class="hero-title">Vārāhī Navarātri</h1>
+    <p class="hero-subtitle">The Fierce Grace of the Boar-Faced Mother</p>
+  </header>
+
+  <div class="hero-border">
+    <img
+      src="/wp-content/uploads/2026/07/photo_2026-07-15_11-48-11.jpg"
+      alt="Goddess Vārāhī"
+      class="hero-img"
+    />
+  </div>
+
+  <!-- ── Intro / Blessings ── -->
+  <section class="prose">
+
+    <h2>Her Blessings</h2>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <span class="b-icon">🔥</span>
+        <p>She brings courage during fear and steadiness during confusion.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="b-icon">⚔️</span>
+        <p>She helps one face difficult situations directly, with clarity and focus.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="b-icon">🌿</span>
+        <p>She brings peace of mind, vitality, strength, and protection.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="b-icon">🛡️</span>
+        <p>She is invoked for relief from chronic obstacles and helps one rise with resilience.</p>
+      </div>
+    </div>
+
+    <p>She supports success when one walks the path with sincerity. Her grace is not passive — Her grace moves.</p>
+
+    <div class="grace-lines">
+      <p>
+        It removes.<br>
+        It protects.<br>
+        It directs.<br>
+        It awakens.
+      </p>
+    </div>
+
+    <!-- ── Practices ── -->
+    <h2>Practices During Vārāhī Navarātri</h2>
+
+    <p>The practices during Vārāhī Navarātri may vary depending on one's level of initiation and guidance.</p>
+
+    <p>For beginners and devotees who have not received initiation into Her mūlamantra, simple and devotional practices are recommended.</p>
+
+    <ul class="practice-list">
+      <li>Offer prayers to Vārāhī Devī</li>
+      <li>Chant the Vārāhī Gāyatrī Mantra</li>
+      <li>Meditate on Her 12 names or 108 names</li>
+      <li>Read or listen to Vārāhī Kavacham</li>
+      <li>Light a lamp in the evening</li>
+      <li>Offer flowers, kumkum, or simple heartfelt devotion</li>
+      <li>Sit quietly and invoke Her protection and guidance</li>
+    </ul>
+
+    <span class="note-pill">🌙 &nbsp; Traditionally observed in the evening — especially after 6 PM</span>
+
+    <p>For initiated sādhakas, deeper practices such as mūlamantra japa, yantra pūjā, homa, and other specific mantra practices should be done only as per Guru guidance.</p>
+
+    <!-- ── Simple Practice ── -->
+    <h2>A Simple Vārāhī Navarātri Practice for Devotees</h2>
+
+    <p>If you are new to Vārāhī worship, you can keep the practice simple. Each evening during Navarātri:</p>
+
+    <ol class="step-list">
+      <li>Light a diya.</li>
+      <li>Sit quietly for a few minutes.</li>
+      <li>Offer your prayers to Goddess Vārāhī.</li>
+      <li>Chant the Vārāhī Gāyatrī Mantra 11 times or 108 times.</li>
+      <li>Pray for courage, protection, clarity, and right direction.</li>
+      <li>End with gratitude.</li>
+    </ol>
+
+    <div class="pull-quote">
+      <p>The heart of the practice is not complexity. It is sincerity.</p>
+    </div>
+
+    <!-- ── Mantra ── -->
+    <h2>Vārāhī Gāyatrī Mantra</h2>
+
+    <div class="mantra-block">
+      <p class="mantra-eyebrow">Chant with devotion</p>
+      <p class="mantra-sanskrit">
+        Mahishadhwajayai Vidmahe<br>
+        Dandahastayai Dheemahi<br>
+        Tanno Vārāhī Prachodayat
+      </p>
+      <p class="mantra-meaning-label">Meaning</p>
+      <p class="mantra-meaning">
+        May we meditate upon the one who bears the buffalo emblem.<br>
+        May we contemplate the one who holds the staff of discipline.<br>
+        May Goddess Vārāhī guide and inspire us.
+      </p>
+    </div>
+
+    <!-- ── What She Teaches ── -->
+    <h2>What Vārāhī Teaches Us</h2>
+
+    <p>Vārāhī Devī teaches that spiritual life is not only about softness. It is also about strength.</p>
+
+    <ul class="teaching-list">
+      <li>She teaches us to face what we avoid.</li>
+      <li>She teaches us to correct what weakens us.</li>
+      <li>She teaches us to protect our energy.</li>
+      <li>She teaches us to walk with discipline.</li>
+      <li>She teaches us to rise above fear.</li>
+    </ul>
+
+    <!-- ── Reflection ── -->
+    <h2>During This Navarātri</h2>
+
+    <p>Allow yourself to reflect:</p>
+
+    <div class="reflection-block">
+      <p class="ref-label">Questions for inner inquiry</p>
+      <ul>
+        <li>Where do I need courage?</li>
+        <li>Where am I allowing fear to control me?</li>
+        <li>What inner enemy is blocking my progress?</li>
+        <li>Where do I need discipline?</li>
+        <li>What must I surrender to the Divine Mother?</li>
+      </ul>
+    </div>
+
+    <p>This Navarātri is not only about asking for protection. It is about becoming strong enough to receive Her command and walk forward.</p>
+
+  </section>
+
+  <div class="divider">· · ✦ · ·</div>
+
+  <!-- ── Invocation ── -->
+  <div class="invocation">
+    <p class="inv-om">Om Śrī Vārāhyai Namaḥ</p>
+
+    <p class="inv-body">
+      I bow to Goddess Vārāhī, the fierce and compassionate Mother,<br>
+      the protector of seekers, the remover of inner and outer obstacles,<br>
+      and the divine force that guides us back to courage, discipline, and truth.
+    </p>
+
+    <p class="inv-grace">
+      May Her grace protect us.<br>
+      May Her strength awaken within us.<br>
+      May Her light guide our path.
+    </p>
+
+    <p class="shantih">Om Shāntiḥ &nbsp;·&nbsp; Shāntiḥ &nbsp;·&nbsp; Shāntiḥ</p>
+
+    <p class="site-tag">Devas Unlimited &nbsp;|&nbsp; Bangalore &nbsp;|&nbsp; <a href="/">devasunlimited.com</a></p>
+  </div>
+
+</article>
+
+</body>
+</html></div></div></section></div>
