@@ -8,7 +8,6 @@
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "test": "node --test scripts/cache.test.mjs",
-    "extract": "node scripts/extract/index.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -20,15 +19,11 @@
     "react-router-dom": "7.18.7"
   },
   "devDependencies": {
-    "@mixmark-io/domino": "2.3.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "marked": "18.4.1",
     "oxlint": "^1.97.0",
-    "sharp": "0.35.6",
-    "turndown": "7.2.5",
-    "vite": "^8.4.3",
-    "yaml": "2.9.1"
+    "vite": "^8.4.3"
   }
 }
