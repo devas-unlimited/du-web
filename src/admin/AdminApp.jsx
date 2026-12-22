@@ -6,19 +6,20 @@ import {
   listActivity,
   listDocuments,
   listMedia,
-  listProducts,
   listRevisions,
   loadNavigation,
   restoreRevision,
   saveDocument,
   saveMedia,
   saveNavigation,
-  saveProduct,
   signIn,
   signOut,
   staffSession,
 } from './api'
+import ListingEditor from './ListingEditor'
 import './Admin.css'
+
+const listingTables = { events: 'Events', announcements: "What’s New", announcement_categories: 'News categories', products: 'Recordings', product_categories: 'Shop categories' }
 
 const htmlOf = (value) => {
   if (!value) return ''
@@ -26,10 +27,9 @@ const htmlOf = (value) => {
 }
 
 function useStaff() {
-  const [state, setState] = useState({ ready: false, user: null, role: null, error: '' })
+  const [state, setState] = useState({ ready: !supabase, user: null, role: null, error: '' })
   useEffect(() => {
     if (!supabase) {
-      setState({ ready: true, user: null, role: null, error: '' })
       return undefined
     }
     let ignore = false
@@ -37,9 +37,9 @@ function useStaff() {
       .then((session) => !ignore && setState({ ready: true, ...session, error: '' }))
       .catch((error) => !ignore && setState({ ready: true, user: null, role: null, error: error.message }))
     const { data } = supabase.auth.onAuthStateChange(() => {
-      staffSession()
+      setTimeout(() => staffSession()
         .then((session) => setState({ ready: true, ...session, error: '' }))
-        .catch((error) => setState({ ready: true, user: null, role: null, error: error.message }))
+        .catch((error) => setState({ ready: true, user: null, role: null, error: error.message })), 0)
     })
     return () => {
       ignore = true
@@ -105,7 +105,7 @@ function Shell({ role, children }) {
         <strong>Devas admin</strong>
         <nav>
           <NavLink to="/admin/documents">Pages</NavLink>
-          <NavLink to="/admin/products">Recordings</NavLink>
+          {Object.entries(listingTables).map(([table, label]) => <NavLink key={table} to={`/admin/${table}`}>{label}</NavLink>)}
           <NavLink to="/admin/navigation">Navigation</NavLink>
           <NavLink to="/admin/media">Media</NavLink>
           <NavLink to="/admin/activity">Activity</NavLink>
@@ -184,17 +184,7 @@ function DocumentEditor({ userId }) {
   const { id } = useParams()
   const navigate = useNavigate()
   const creating = id === 'new'
-  const [doc, setDoc] = useState(null)
-  const [sections, setSections] = useState([])
-  const [body, setBody] = useState('')
-  const [revisions, setRevisions] = useState([])
-  const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
-  const [drag, setDrag] = useState(null)
-
-  useEffect(() => {
-    if (creating) {
-      setDoc({
+  const [doc, setDoc] = useState(() => creating ? {
         path: '/',
         slug: '',
         doc_type: 'page',
@@ -207,12 +197,19 @@ function DocumentEditor({ userId }) {
         seo_description: '',
         canonical_url: '',
         og_image: '',
-      })
-      return undefined
-    }
-    listDocuments()
-      .then((rows) => {
-        const row = rows.find((item) => String(item.id) === id)
+      } : null)
+  const [sections, setSections] = useState([])
+  const [body, setBody] = useState('')
+  const [revisions, setRevisions] = useState([])
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [drag, setDrag] = useState(null)
+
+  useEffect(() => {
+    if (creating) return undefined
+    supabase.from('documents').select('*').eq('id', id).single()
+      .then(({ data: row, error }) => {
+        if (error) throw error
         if (!row) throw new Error('Document not found')
         setDoc(row)
         setSections((row.sections_source ?? row.sections ?? []).map(sectionSource))
@@ -237,6 +234,7 @@ function DocumentEditor({ userId }) {
       const payload = {
         ...doc,
         path,
+        date: doc.doc_type === 'post' ? doc.date || new Date().toISOString().slice(0, 10) : doc.date,
         slug: path.split('/').filter(Boolean).at(-1) ?? '',
         published_at: doc.status === 'published' ? doc.published_at || new Date().toISOString() : doc.published_at,
         indexable: doc.indexable !== false,
@@ -292,6 +290,15 @@ function DocumentEditor({ userId }) {
           </select>
         </label>
       </div>
+      {doc.doc_type === 'post' && <div className="du-admin__row">
+        <label>Article date<input type="date" value={doc.date ?? ''} onChange={(e) => set('date', e.target.value || null)} /></label>
+        <label>Cover image<input value={doc.image ?? ''} onChange={(e) => set('image', e.target.value)} /></label>
+      </div>}
+      {!prose && <fieldset><legend>Page header</legend>
+        {['eyebrow', 'title', 'subtitle', 'lead', 'image'].map((name) => (
+          <label key={name}>{name}<input value={doc.hero?.[name] ?? ''} onChange={(e) => set('hero', { ...doc.hero, [name]: e.target.value })} /></label>
+        ))}
+      </fieldset>}
       <label>
         Description
         <textarea value={doc.description ?? ''} onChange={(event) => set('description', event.target.value)} />
@@ -436,41 +443,6 @@ function DocumentEditor({ userId }) {
   )
 }
 
-function Products({ userId }) {
-  const [rows, setRows] = useState([])
-  const [error, setError] = useState('')
-  useEffect(() => {
-    listProducts().then(setRows).catch((err) => setError(err.message))
-  }, [])
-  return (
-    <div className="du-admin__card">
-      {error && <p className="du-admin__error">{error}</p>}
-      {rows.map((product) => (
-        <form
-          key={product.id}
-          onSubmit={async (event) => {
-            event.preventDefault()
-            const saved = await saveProduct(product, userId)
-            setRows((current) => current.map((item) => (item.id === saved.id ? saved : item)))
-          }}
-        >
-          <div className="du-admin__row">
-            <label>
-              Title
-              <input value={product.title} onChange={(event) => setRows((current) => current.map((item) => (item.id === product.id ? { ...item, title: event.target.value } : item)))} />
-            </label>
-            <label>
-              India price
-              <input value={product.price_label_inr ?? (product.price_inr ?? '')} onChange={(event) => setRows((current) => current.map((item) => (item.id === product.id ? { ...item, price_label_inr: event.target.value, price_inr: Number(event.target.value.replace(/[^\d]/g, '')) || null } : item)))} />
-            </label>
-          </div>
-          <button type="submit">Save</button>
-        </form>
-      ))}
-    </div>
-  )
-}
-
 function NavigationEditor({ userId }) {
   const [text, setText] = useState('')
   const [error, setError] = useState('')
@@ -599,7 +571,9 @@ export default function AdminApp() {
         <Route index element={<Navigate to="documents" replace />} />
         <Route path="documents" element={<DocumentList />} />
         <Route path="documents/:id" element={<DocumentEditor userId={session.user.id} />} />
-        <Route path="products" element={<Products userId={session.user.id} />} />
+        {Object.keys(listingTables).map((table) => (
+          <Route key={table} path={table} element={<ListingEditor key={table} table={table} userId={session.user.id} />} />
+        ))}
         <Route path="navigation" element={<NavigationEditor userId={session.user.id} />} />
         <Route path="media" element={<MediaLibrary userId={session.user.id} />} />
         <Route path="activity" element={<Activity />} />

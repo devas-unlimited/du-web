@@ -1,5 +1,5 @@
 /** Public catalogue only. Never put playback URLs, entitlements, or customer records in here. */
-export const PUBLIC_CACHE_KEY = 'du.public.v1'
+export const PUBLIC_CACHE_KEY = 'du.public.v2'
 export const PUBLIC_CACHE_TTL = 10 * 60 * 1000
 
 /**

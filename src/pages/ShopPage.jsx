@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react'
 import Html from '../components/blocks/Html'
-import BlockHero from '../components/blocks/BlockHero'
+import { fetchShop } from '../content/queries'
+import useQuery from '../lib/useQuery'
+import { QueryStatus } from './ListingPage'
 import { Badge, Button, Section, SectionHeading } from '../components/ui'
-import useDocument from '../lib/useDocument'
-import useDocumentTitle from '../lib/useDocumentTitle'
 import './ShopPage.css'
 
-const ALL = 'All recordings'
 
 function Product({ product, region }) {
   const [open, setOpen] = useState(false)
@@ -31,7 +30,7 @@ function Product({ product, region }) {
       <div className="du-product__foot">
         {price && <span className="du-product__price">{price}</span>}
         {/* Checkout is a placeholder: /checkout/ links open the "coming soon" notice (see Layout). */}
-        <Button to={`/checkout/?product=${product.id ?? ''}`} size="sm">
+        <Button to={`/checkout/?product=${encodeURIComponent(product.key)}`} size="sm">
           Get access
         </Button>
       </div>
@@ -39,31 +38,28 @@ function Product({ product, region }) {
   )
 }
 
-export default function ShopPage({ doc }) {
-  const { data, error } = useDocument(doc)
-  const [category, setCategory] = useState(ALL)
+export default function ShopPage({ sections }) {
+  const result = useQuery('shop', fetchShop)
+  const { data } = result
+  const library = sections.find((section) => section.id === 'library')
+  const [category, setCategory] = useState('')
   const [query, setQuery] = useState('')
   const [region, setRegion] = useState('india')
-  useDocumentTitle(doc.title, doc.description)
+
 
   const q = query.trim().toLowerCase()
   const products = useMemo(
     () =>
       (data?.products ?? []).filter(
-        (p) => (category === ALL || p.category === category) && (!q || `${p.title} ${p.summary ?? ''} ${p.category ?? ''}`.toLowerCase().includes(q)),
+        (p) => (!category || p.category === category) && (!q || `${p.title} ${p.summary ?? ''} ${p.category ?? ''}`.toLowerCase().includes(q)),
       ),
     [data, category, q],
   )
   const active = data?.categories?.find((c) => c.label === category)
 
+  if (!data) return <QueryStatus result={result} />
   return (
-    <>
-      <BlockHero hero={data?.hero ?? doc.hero} fallbackTitle={doc.title} />
-      <Section>
-        {error ? (
-          <p role="alert">The shop could not be loaded. Please try again.</p>
-        ) : data ? (
-          <>
+    <Section>
             <div className="du-shop__toolbar">
               <div className="du-shop__search">
                 <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
@@ -84,31 +80,27 @@ export default function ShopPage({ doc }) {
               </div>
             </div>
             <nav className="du-shop__tabs" aria-label="Categories">
-              {[ALL, ...data.categories.map((c) => c.label)].map((label) => (
+              {['', ...data.categories.map((c) => c.label)].map((label) => (
                 <button key={label} type="button" className={category === label ? 'is-active' : ''} aria-pressed={category === label} onClick={() => setCategory(label)}>
-                  {label}
+                  {label || library?.title || 'All'}
                 </button>
               ))}
             </nav>
             <SectionHeading
               eyebrow={`${products.length} recording${products.length === 1 ? '' : 's'}`}
-              title={category}
-              lead={active?.description ?? 'Explore the full library of spiritual workshops and guided practices.'}
+              title={category || library?.title}
+              lead={active?.description}
             />
+            {!category && library?.body && <Html html={library.body} />}
             {products.length ? (
               <div className="du-shop__grid">
                 {products.map((p) => (
-                  <Product key={p.id ?? p.title} product={p} region={region} />
+                  <Product key={p.key} product={p} region={region} />
                 ))}
               </div>
             ) : (
               <p className="du-shop__empty">No recordings match your search.</p>
             )}
-          </>
-        ) : (
-          <div className="du-loading" aria-busy="true" />
-        )}
-      </Section>
-    </>
+    </Section>
   )
 }

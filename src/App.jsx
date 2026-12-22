@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import BlogIndex from './pages/BlogIndex'
+import { ContentProvider } from './content'
 import ContentPage from './pages/ContentPage'
 import ServicesIndex from './pages/ServicesIndex'
 
@@ -19,9 +19,7 @@ function App() {
           </Suspense>
         }
       />
-      <Route element={<Layout />}>
-        <Route path="/blog" element={<BlogIndex />} />
-        <Route path="/category/blog" element={<BlogIndex />} />
+      <Route element={<ContentProvider><Layout /></ContentProvider>}>
         <Route path="/services" element={<ServicesIndex />} />
         {Styleguide && (
           <Route
