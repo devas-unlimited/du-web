@@ -1,0 +1,4 @@
+project_id = "du-web"
+
+[functions.import-content]
+verify_jwt = false
