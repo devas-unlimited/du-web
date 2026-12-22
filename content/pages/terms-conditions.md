@@ -2,6 +2,7 @@
 title: Terms & Conditions
 path: /terms-conditions/
 layout: legal
+static: true
 description: Please read these terms of use of Devasunlimited.com carefully before using the website. These terms and conditions apply to the use of Devasunlimited.com. By…
 ---
 

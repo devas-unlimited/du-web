@@ -1,13 +1,18 @@
 import { Button, Card, Container, Grid, Prose, Section, SectionHeading } from '../components/ui'
-import { posts } from '../content'
+import { useContent } from '../content'
 import { formatDate } from '../lib/format'
 import useDocument from '../lib/useDocument'
 import useDocumentTitle from '../lib/useDocumentTitle'
 import './PostPage.css'
 
 export default function PostPage({ doc }) {
-  const html = useDocument(doc)
-  useDocumentTitle(doc.title, doc.description)
+  const { posts } = useContent()
+  const { data: html, error } = useDocument(doc)
+  useDocumentTitle(doc.seoTitle || doc.title, doc.seoDescription || doc.description, {
+    canonical: doc.canonicalUrl,
+    image: doc.ogImage || doc.image,
+    indexable: doc.indexable,
+  })
   const index = posts.findIndex((p) => p.path === doc.path)
   const more = posts.filter((p) => p.path !== doc.path).slice(Math.max(0, index - 1), Math.max(0, index - 1) + 3)
 
@@ -28,7 +33,7 @@ export default function PostPage({ doc }) {
         </Container>
       )}
       <Section narrow compact>
-        {html ? <Prose html={html} /> : <div className="du-loading" aria-busy="true" />}
+        {error ? <p role="alert">This article could not be loaded. Please try again.</p> : html ? <Prose html={html} /> : <div className="du-loading" aria-busy="true" />}
       </Section>
       <Section tone="cream">
         <SectionHeading eyebrow="Keep reading" title="More from the blog" align="center" />

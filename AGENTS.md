@@ -17,9 +17,11 @@ React (Vite) site for Devas Unlimited (devasunlimited.com), migrated off WordPre
     and `sections[]` (eyebrow, title, Markdown `body`, image, gallery, cards, faq, facts, video, map, actions, form)
   - `posts/*.md`, `pages/*.md` – Markdown with YAML frontmatter (blog posts, policies)
   - `shop.yaml` (recordings store), `restricted.yaml` (gated recordings + payment/account placeholders)
-  - Compiled at build time by `vite-plugin-content.js`: `?meta` imports give small metadata for routing/listings,
-    full documents are code-split per page; Markdown fields (`body`, `answer`, `details`) become HTML. The build also
-    emits `sitemap.xml`.
+- Compiled at build time by `vite-plugin-content.js`: `?meta` imports give small metadata for routing/listings,
+ full documents are code-split per page; Markdown fields (`body`, `answer`, `details`) become HTML.
+- Legal policies (`layout: legal` or `static: true`) stay in Markdown. Editorial pages, services, posts, and shop
+ products are overlaid from Supabase when a published row exists (`src/content/`). `/admin` edits that database.
+- `npm run build` also prerenders public HTML, `sitemap.xml`, and `dist/404.html`.
 - **Templates**: `src/pages/ContentPage.jsx` resolves a path to a document and picks BlockPage, PostPage,
   MarkdownPage, ShopPage or RestrictedPage (unknown slugs redirect like WordPress did). `/services/` and `/blog/`
   are React pages built from the content index.

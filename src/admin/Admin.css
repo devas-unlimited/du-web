@@ -1,0 +1,151 @@
+.du-admin {
+  min-height: 100vh;
+  background: var(--du-cream);
+  color: var(--du-ink);
+  font-family: var(--du-font-body);
+}
+
+.du-admin__bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  background: var(--du-white);
+  border-bottom: 1px solid var(--du-line);
+}
+
+.du-admin__bar strong {
+  font-family: var(--du-font-display);
+  font-size: 1.4rem;
+}
+
+.du-admin__bar nav {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+}
+
+.du-admin__bar a {
+  color: var(--du-text);
+  text-decoration: none;
+}
+
+.du-admin__bar a.is-active {
+  color: var(--du-maroon);
+  font-weight: 600;
+}
+
+.du-admin__main {
+  width: min(1100px, calc(100% - 32px));
+  margin: 24px auto 64px;
+}
+
+.du-admin__card,
+.du-admin__login {
+  background: var(--du-white);
+  border: 1px solid var(--du-line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.du-admin__login {
+  width: min(420px, calc(100% - 32px));
+  margin: 12vh auto;
+}
+
+.du-admin label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--du-muted);
+  margin-bottom: 12px;
+}
+
+.du-admin input,
+.du-admin textarea,
+.du-admin select {
+  width: 100%;
+  border: 1px solid var(--du-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--du-ink);
+  background: var(--du-white);
+}
+
+.du-admin textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.du-admin__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.du-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+
+.du-admin button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--du-maroon);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.du-admin button.is-ghost {
+  background: transparent;
+  color: var(--du-maroon);
+  border: 1px solid var(--du-line);
+}
+
+.du-admin__error {
+  color: var(--du-maroon-dark);
+  background: var(--du-maroon-soft);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.du-admin table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.du-admin th,
+.du-admin td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--du-line);
+  vertical-align: top;
+}
+
+.du-admin__section {
+  border: 1px dashed var(--du-line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--du-cream);
+}
+
+.du-admin__section header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 720px) {
+  .du-admin__row,
+  .du-admin__bar {
+    display: grid;
+  }
+}

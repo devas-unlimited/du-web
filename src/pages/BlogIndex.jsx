@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Button, Card, Grid, PageHero, Section } from '../components/ui'
-import { posts, site } from '../content'
+import { useContent } from '../content'
 import { formatDate } from '../lib/format'
 import useDocumentTitle from '../lib/useDocumentTitle'
 
 const PAGE_SIZE = 12
 
 export default function BlogIndex() {
+  const { posts, site } = useContent()
   const [visible, setVisible] = useState(PAGE_SIZE)
   useDocumentTitle('Blog', `Insights, reflections and guidance from ${site.name}.`)
 

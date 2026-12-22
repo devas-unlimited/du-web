@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react'
-import { loadDocument } from '../content'
+import { useContent } from '../content'
 
-/** Lazily loads the full body of a content document (code-split per page). */
+/** Loads the full document body. File pages are code-split; database pages are fetched one route at a time. */
 export default function useDocument(doc) {
-  const [state, setState] = useState({ file: null, data: null })
+  const { loadDocument } = useContent()
+  const [state, setState] = useState({ key: null, data: null, error: null })
+
   useEffect(() => {
+    if (!doc?.path) return undefined
     let cancelled = false
-    loadDocument(doc).then((data) => !cancelled && setState({ file: doc.file, data }))
+    loadDocument(doc)
+      .then((data) => !cancelled && setState({ key: doc.path, data, error: null }))
+      .catch((error) => !cancelled && setState({ key: doc.path, data: null, error }))
     return () => {
       cancelled = true
     }
-  }, [doc])
-  return state.file === doc.file ? state.data : null
+  }, [doc, loadDocument])
+
+  if (state.key !== doc?.path) return { data: null, error: null, loading: Boolean(doc) }
+  return { data: state.data, error: state.error, loading: !state.data && !state.error }
 }

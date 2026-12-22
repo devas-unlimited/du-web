@@ -100,3 +100,12 @@ button {
 .du-loading {
   min-height: 50vh;
 }
+
+.du-status {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--du-gold-soft);
+  color: var(--du-ink);
+  text-align: center;
+  font-size: var(--du-fs-sm);
+}

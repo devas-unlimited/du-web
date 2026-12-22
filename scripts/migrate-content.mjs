@@ -61,10 +61,13 @@ for (const file of walk('content')) {
 
   if (file.endsWith('.md')) {
     const { frontmatter, html } = parseMarkdown(src)
-    docs.push({ frontmatter, html, file: rel })
+    if (frontmatter.layout === 'legal' || frontmatter.static === true) continue
+    const body = src.match(FRONTMATTER) ? src.slice(src.match(FRONTMATTER)[0].length) : src
+    docs.push({ frontmatter, html, source: body, file: rel })
     continue
   }
   const doc = parse(src) ?? {}
+  if (doc.layout === 'legal' || doc.static === true) continue
   if (rel.endsWith('shop.yaml')) {
     const { data: shopRow } = await supabase.from('documents').upsert(
       {
@@ -77,14 +80,20 @@ for (const file of walk('content')) {
         description: doc.description,
         published_at: new Date().toISOString(),
         hero: doc.hero ?? null,
+        seo_title: doc.title,
+        seo_description: doc.description ?? null,
+        og_image: doc.image ?? null,
+        indexable: true,
+        content_schema_version: 1,
       },
       { onConflict: 'path' },
     ).select('id').maybeSingle()
     if (!shopRow) throw new Error('failed to upsert shop document')
-    const { data: pcats } = await supabase.from('product_categories').upsert(
+    const { error: categoryError } = await supabase.from('product_categories').upsert(
       doc.categories.map((c, i) => ({ label: c.label, description: c.description, sort_order: i })),
       { onConflict: 'label' },
     ).select()
+    if (categoryError) throw new Error(`product_categories: ${categoryError.message}`)
     const products = doc.products.map((p, i) => ({
       key: p.id,
       title: p.title,
@@ -93,8 +102,10 @@ for (const file of walk('content')) {
       format: p.format ?? null,
       summary: p.summary ?? null,
       details: p.details ? renderMarkdown(p.details) : null,
-      price_inr: p.price?.india ? Number(p.price.india.replace(/[^\d]/g, '')) : null,
-      price_usd: p.price?.international ? Number(p.price.international.replace(/[^\d]/g, '')) : null,
+      price_inr: p.price?.india ? Number(String(p.price.india).replace(/[^\d]/g, '')) : null,
+      price_usd: p.price?.international ? Number(String(p.price.international).replace(/[^\d]/g, '')) : null,
+      price_label_inr: p.price?.india ?? null,
+      price_label_usd: p.price?.international ?? null,
       sort_order: i,
       status: 'published',
     }))
@@ -105,7 +116,8 @@ for (const file of walk('content')) {
   docs.push({ doc, file: rel })
 }
 
-const docRows = docs.filter((d) => d.doc || d.frontmatter).map(({ doc, frontmatter, html, file }) => {
+const siteUrl = JSON.parse(readFileSync('content/site.json', 'utf8')).url?.replace(/\/$/, '') ?? ''
+const docRows = docs.filter((d) => d.doc || d.frontmatter).map(({ doc, frontmatter, html, source, file }) => {
   const meta = doc ?? frontmatter
   const collection = file.split('/')[1]
   const isPost = collection === 'posts'
@@ -123,7 +135,15 @@ const docRows = docs.filter((d) => d.doc || d.frontmatter).map(({ doc, frontmatt
     date: meta.date ?? null,
     hero: doc?.hero ? renderFields(doc.hero) : null,
     sections: doc?.sections ? renderFields(doc.sections) : null,
+    sections_source: doc?.sections ?? null,
     body_html: html ?? null,
+    body_source: source ?? null,
+    seo_title: meta.title,
+    seo_description: meta.description ?? null,
+    canonical_url: meta.path ? `${siteUrl}${meta.path}` : null,
+    og_image: meta.image ?? null,
+    indexable: true,
+    content_schema_version: 1,
     published_at: new Date().toISOString(),
   }
 })

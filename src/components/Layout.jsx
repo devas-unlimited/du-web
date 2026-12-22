@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Footer from './Footer'
 import Header from './Header'
+import { useContent } from '../content'
 import { Button } from './ui'
 import './Layout.css'
 
@@ -20,6 +21,7 @@ export default function Layout() {
   const navigate = useNavigate()
   const { pathname, hash } = useLocation()
   const [notice, setNotice] = useState(null)
+  const { degraded } = useContent()
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0)
@@ -75,6 +77,11 @@ export default function Layout() {
   return (
     <div className="du-site">
       <Header key={pathname} />
+      {degraded && (
+        <p className="du-status" role="status">
+          Live content is temporarily unavailable. This page is showing the last saved copy.
+        </p>
+      )}
       <main className="du-main">
         <Outlet />
       </main>

@@ -2,6 +2,7 @@
 title: Return & Refund Policy
 path: /return-refund-policy/
 layout: legal
+static: true
 description: Thank you for choosing Devas Unlimited. We appreciate your business and are committed to providing you with high-quality services and excellent customer…
 ---
 

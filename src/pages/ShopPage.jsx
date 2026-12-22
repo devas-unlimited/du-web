@@ -40,7 +40,7 @@ function Product({ product, region }) {
 }
 
 export default function ShopPage({ doc }) {
-  const data = useDocument(doc)
+  const { data, error } = useDocument(doc)
   const [category, setCategory] = useState(ALL)
   const [query, setQuery] = useState('')
   const [region, setRegion] = useState('india')
@@ -54,13 +54,15 @@ export default function ShopPage({ doc }) {
       ),
     [data, category, q],
   )
-  const active = data?.categories.find((c) => c.label === category)
+  const active = data?.categories?.find((c) => c.label === category)
 
   return (
     <>
       <BlockHero hero={data?.hero ?? doc.hero} fallbackTitle={doc.title} />
       <Section>
-        {data ? (
+        {error ? (
+          <p role="alert">The shop could not be loaded. Please try again.</p>
+        ) : data ? (
           <>
             <div className="du-shop__toolbar">
               <div className="du-shop__search">

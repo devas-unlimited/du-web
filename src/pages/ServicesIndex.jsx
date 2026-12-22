@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Card, Grid, PageHero, Section, SectionHeading } from '../components/ui'
-import { documents, navigation, services } from '../content'
+import { useContent } from '../content'
 import { normalizePath } from '../lib/paths'
 import useDocumentTitle from '../lib/useDocumentTitle'
 import './ServicesIndex.css'
 
-const byPath = new Map(documents.map((d) => [normalizePath(d.path), d]))
-const offer = navigation.items.find((item) => item.groups)
+const matches = (doc, query) => `${doc.title} ${doc.description ?? ''}`.toLowerCase().includes(query)
 
-/** Categories from the "What We Offer" menu; services not listed there go to "More offerings". */
-const CATEGORIES = (() => {
-  const groups = offer.groups.map((group) => ({
+function categoriesFrom(navigation, documents, services) {
+  const byPath = new Map(documents.map((d) => [normalizePath(d.path), d]))
+  const offer = navigation.items.find((item) => item.groups)
+  const groups = (offer?.groups ?? []).map((group) => ({
     label: group.label,
     id: group.url.split('#')[1] || 'attune-to-the-devas',
     items: group.links.map((link) => byPath.get(normalizePath(link.url))).filter(Boolean),
@@ -19,15 +19,15 @@ const CATEGORIES = (() => {
   const rest = services.filter((s) => !listed.has(s.path))
   if (rest.length) groups.push({ label: 'More offerings', id: 'more-offerings', items: rest })
   return groups
-})()
-
-const matches = (doc, query) => `${doc.title} ${doc.description ?? ''}`.toLowerCase().includes(query)
+}
 
 export default function ServicesIndex() {
+  const { documents, navigation, services } = useContent()
   const [query, setQuery] = useState('')
   useDocumentTitle('Our Offerings', 'Explore guidance sessions, spiritual practice classes and energy cleansing offerings.')
   const q = query.trim().toLowerCase()
-  const filtered = useMemo(() => CATEGORIES.map((c) => ({ ...c, items: c.items.filter((d) => matches(d, q)) })), [q])
+  const categories = useMemo(() => categoriesFrom(navigation, documents, services), [navigation, documents, services])
+  const filtered = useMemo(() => categories.map((c) => ({ ...c, items: c.items.filter((d) => matches(d, q)) })), [categories, q])
   const total = filtered.reduce((n, c) => n + c.items.length, 0)
 
   return (
@@ -45,7 +45,7 @@ export default function ServicesIndex() {
           <input id="du-services-search" type="search" placeholder="Search offerings…" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
         <nav className="du-services__chips" aria-label="Categories">
-          {CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <a key={c.id} href={`#${c.id}`}>
               {c.label}
             </a>

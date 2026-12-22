@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { site } from '../content'
+import { useContent } from '../content'
 import { Button, Container, SmartLink } from './ui'
 import './Footer.css'
 
 const YEAR = new Date().getFullYear()
 
 export default function Footer() {
+  const { site } = useContent()
   const { contact, footer, social } = site
 
   return (

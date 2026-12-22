@@ -6,10 +6,19 @@ import ContentPage from './pages/ContentPage'
 import ServicesIndex from './pages/ServicesIndex'
 
 const Styleguide = import.meta.env.DEV ? lazy(() => import('./pages/Styleguide')) : null
+const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 function App() {
   return (
     <Routes>
+      <Route
+        path="/admin/*"
+        element={
+          <Suspense fallback={null}>
+            <AdminApp />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/category/blog" element={<BlogIndex />} />

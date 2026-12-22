@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
-import { navigation, site } from '../content'
+import { useContent } from '../content'
 import { normalizePath } from '../lib/paths'
 import { Badge, Button, SmartLink } from './ui'
 import './Header.css'
@@ -66,6 +66,7 @@ function DropdownPanel({ item }) {
 }
 
 function DesktopNav({ activePath }) {
+  const { navigation } = useContent()
   const [open, setOpen] = useState(null)
   const ref = useRef(null)
 
@@ -119,6 +120,7 @@ function DesktopNav({ activePath }) {
 }
 
 function MobileDrawer({ open, onClose }) {
+  const { navigation } = useContent()
   const [expanded, setExpanded] = useState(() => new Set())
   const toggle = (key) =>
     setExpanded((prev) => {
@@ -176,8 +178,8 @@ function MobileDrawer({ open, onClose }) {
             return leaf(item)
           })}
         </ul>
-        <Button to={navigation.cta.url} className="du-drawer__cta">
-          {navigation.cta.label}
+        <Button to={navigation.cta?.url || '/contact-us/'} className="du-drawer__cta">
+          {navigation.cta?.label || 'Contact Us'}
         </Button>
       </div>
     </div>,
@@ -186,6 +188,7 @@ function MobileDrawer({ open, onClose }) {
 }
 
 export default function Header() {
+  const { navigation, site } = useContent()
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -205,8 +208,8 @@ export default function Header() {
         </Link>
         <DesktopNav activePath={normalizePath(pathname)} />
         <div className="du-header__actions">
-          <Button to={navigation.cta.url} size="sm" className="du-header__cta">
-            {navigation.cta.label}
+          <Button to={navigation.cta?.url || '/contact-us/'} size="sm" className="du-header__cta">
+            {navigation.cta?.label || 'Contact Us'}
           </Button>
           <button
             type="button"
