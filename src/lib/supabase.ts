@@ -4,6 +4,10 @@ export type Database = {
   public: {
     Views: Record<never, never>;
     Functions: {
+      reorder_offers: {
+        Args: { ordered_ids: string[]; parent_category: string; parent_group: string | null };
+        Returns: undefined;
+      };
       reorder_catalog: {
         Args: { ordered_ids: string[]; parent_category: string | null };
         Returns: undefined;

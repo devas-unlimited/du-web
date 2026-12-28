@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   closestCenter,
   DndContext,
@@ -18,17 +18,22 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical } from 'lucide-react';
 
-type Item = { id: string; name: string; is_published: boolean };
-type Props = {
-  items: Item[];
-  selectedId: string;
+type Item = { id: string; name: string };
+type Props<T extends Item> = {
+  items: T[];
+  selectedId?: string;
   busy: boolean;
-  onSelect: (id: string) => void;
   onReorder: (ids: string[]) => Promise<void>;
+  children: (row: T) => ReactNode;
 };
 
-export default function SortableCatalogList({ items, onReorder, ...props }: Props) {
-  const [pending, setPending] = useState<Item[] | null>(null);
+export default function SortableCatalogList<T extends Item>({
+  items,
+  onReorder,
+  children,
+  ...props
+}: Props<T>) {
+  const [pending, setPending] = useState<T[] | null>(null);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -53,7 +58,9 @@ export default function SortableCatalogList({ items, onReorder, ...props }: Prop
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={drop}>
       <SortableContext items={rows} strategy={verticalListSortingStrategy}>
         {rows.map((row) => (
-          <SortableRow key={row.id} row={row} sortable={rows.length > 1} {...props} />
+          <SortableRow key={row.id} row={row} sortable={rows.length > 1} {...props}>
+            {children(row)}
+          </SortableRow>
         ))}
       </SortableContext>
     </DndContext>
@@ -65,10 +72,11 @@ function SortableRow({
   sortable,
   selectedId,
   busy,
-  onSelect,
-}: Omit<Props, 'items' | 'onReorder'> & {
+  children,
+}: Pick<Props<Item>, 'selectedId' | 'busy'> & {
   row: Item;
   sortable: boolean;
+  children: ReactNode;
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
     useSortable({ id: row.id, disabled: busy || !sortable });
@@ -93,16 +101,7 @@ function SortableRow({
           <GripVertical size={18} />
         </button>
       )}
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() => onSelect(row.id)}
-        aria-pressed={row.id === selectedId}
-        className="min-w-0 flex-1 break-words px-2 py-3 text-left"
-      >
-        {row.name}
-        {!row.is_published && ' (hidden)'}
-      </button>
+      {children}
     </div>
   );
 }

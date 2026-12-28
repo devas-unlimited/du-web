@@ -47,7 +47,7 @@ export async function fetchCatalog(admin = false): Promise<Catalog> {
   const [categoriesResult, groupsResult, offersResult] = await Promise.all([
     supabase.from('offer_categories').select('*').order('sort_order').order('created_at').order('id'),
     supabase.from('offer_service_groups').select('*').order('sort_order').order('created_at').order('id'),
-    supabase.from('offers').select('*').order('sort_order', { ascending: true }),
+    supabase.from('offers').select('*').order('sort_order').order('created_at').order('id'),
   ]);
 
   if (categoriesResult.error || groupsResult.error || offersResult.error) {

@@ -17,6 +17,7 @@ import {
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import { categoryKey, type Catalog, type Offer } from '@/lib/catalog';
 import { categoryIcon } from '@/lib/categoryIcons';
+import SortableCatalogList from '@/components/SortableCatalogList';
 
 const accents = ['bg-green-50 text-green', 'bg-maroon-50 text-maroon', 'bg-gold-50 text-amber-800'];
 const panel = 'rounded-2xl border border-black/[.08] bg-white shadow-sm';
@@ -31,6 +32,7 @@ type Props = {
   busy: boolean;
   onSignOut: () => void;
   onDelete: (offer: Offer) => void;
+  onReorder: (categoryId: string, groupId: string | null, ids: string[]) => Promise<void>;
   notice: ReactNode;
   children: ReactNode;
 };
@@ -43,6 +45,7 @@ export default function AdminWorkspace({
   busy,
   onSignOut,
   onDelete,
+  onReorder,
   notice,
   children,
 }: Props) {
@@ -111,7 +114,10 @@ export default function AdminWorkspace({
           <nav aria-label="Admin navigation">
             {navLink(overview)}
             <section aria-labelledby="offerings-heading" className="mt-5 border-t border-white/15 pt-5">
-              <h2 id="offerings-heading" className="px-4 pb-3 text-[10px] font-medium uppercase tracking-[.2em] text-gold-light">
+              <h2
+                id="offerings-heading"
+                className="px-4 pb-3 text-[10px] font-medium uppercase tracking-[.2em] text-gold-light"
+              >
                 Offerings
               </h2>
               <div className="space-y-1">{offerings.map(navLink)}</div>
@@ -190,7 +196,13 @@ export default function AdminWorkspace({
           </div>
         )}
         {!editor && (!section || category) ? (
-          <OfferList catalog={catalog} categoryId={category?.id} onDelete={onDelete} busy={busy} />
+          <OfferList
+            catalog={catalog}
+            categoryId={category?.id}
+            onDelete={onDelete}
+            onReorder={onReorder}
+            busy={busy}
+          />
         ) : (
           children
         )}
@@ -203,8 +215,9 @@ function OfferList({
   catalog,
   categoryId,
   onDelete,
+  onReorder,
   busy,
-}: Pick<Props, 'catalog' | 'onDelete' | 'busy'> & { categoryId?: string }) {
+}: Pick<Props, 'catalog' | 'onDelete' | 'onReorder' | 'busy'> & { categoryId?: string }) {
   const [params, setParams] = useSearchParams();
   const query = params.get('q') || '';
   const filter = params.get('status') || '';
@@ -214,7 +227,8 @@ function OfferList({
     else next.delete(key);
     setParams(next, { replace: true, preventScrollReset: true });
   }
-  const rows = catalog.offers
+  const offers = catalog.offers.filter((offer) => !categoryId || offer.category_id === categoryId);
+  const rows = offers
     .map((offer) => {
       const category = catalog.categories.find((c) => c.id === offer.category_id);
       const group = catalog.groups.find((g) => g.id === offer.service_group_id);
@@ -224,15 +238,77 @@ function OfferList({
           ? 'Hidden'
           : 'Published';
       const editPath = category ? `/admin/${categoryKey(category)}/${offer.id}` : '/admin';
-      return { offer, category, group, status, editPath };
+      return { id: offer.id, name: offer.title, offer, category, group, status, editPath };
     })
     .filter(
       ({ offer, group, status }) =>
-        (!categoryId || offer.category_id === categoryId) &&
         (!filter || status === filter) &&
         `${offer.title} ${group?.name ?? ''}`.toLowerCase().includes(query.trim().toLowerCase()),
     );
   if (!categoryId) rows.sort((a, b) => b.offer.updated_at.localeCompare(a.offer.updated_at));
+  const sections = [
+    ...catalog.groups.filter((group) => group.category_id === categoryId),
+    { id: null, name: 'Ungrouped', is_published: true },
+  ]
+    .map((group) => ({
+      ...group,
+      items: rows.filter((row) => row.offer.service_group_id === group.id),
+    }))
+    .filter((group) => group.items.length > 0);
+
+  async function reorder(groupId: string | null, ids: string[]) {
+    if (!categoryId) return;
+    // Only replace visible slots when the list is filtered.
+    const visible = new Set(ids);
+    let index = 0;
+    const members = offers.filter((offer) => offer.service_group_id === groupId);
+    await onReorder(
+      categoryId,
+      groupId,
+      members.map(({ id }) => (visible.has(id) ? ids[index++] : id)),
+    );
+  }
+  const renderRow = ({ offer, category, group, status, editPath }: (typeof rows)[number]) => (
+    <div
+      key={offer.id}
+      className="flex min-w-0 flex-1 items-center gap-1 px-2 py-4 hover:bg-cream sm:gap-5 sm:pr-6"
+    >
+      <Link
+        className="min-w-0 flex-1 break-words text-sm font-medium hover:text-maroon"
+        to={editPath}
+        state={{ from: location.pathname + location.search }}
+      >
+        {offer.title}
+        <span className="mt-1 block text-xs font-normal text-ink/55">
+          {!categoryId && `${group?.name || category?.name} · `}
+          {offer.duration_text || offer.delivery_mode}
+        </span>
+      </Link>
+      <span
+        className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${status === 'Published' ? 'bg-green-50 text-green' : 'bg-gold-50 text-amber-900'}`}
+      >
+        {status}
+      </span>
+      <Link
+        to={editPath}
+        state={{ from: location.pathname + location.search }}
+        aria-label={`Edit ${offer.title}`}
+        className="p-2 text-xs font-medium text-maroon hover:underline"
+      >
+        Edit
+      </Link>
+      {categoryId && (
+        <button
+          disabled={busy}
+          onClick={() => onDelete(offer)}
+          aria-label={`Delete ${offer.title}`}
+          className="rounded-lg p-2 text-ink/50 hover:bg-maroon-50 hover:text-maroon"
+        >
+          <Trash2 size={16} />
+        </button>
+      )}
+    </div>
+  );
   return (
     <section className={`${panel} overflow-hidden`}>
       {!categoryId ? (
@@ -243,6 +319,7 @@ function OfferList({
             <Search size={17} />
             <input
               aria-label="Search offers"
+              disabled={busy}
               type="search"
               className="min-w-0 flex-1 outline-none"
               placeholder="Search offers"
@@ -252,6 +329,7 @@ function OfferList({
           </label>
           <select
             aria-label="Filter by status"
+            disabled={busy}
             className="rounded-xl border bg-white px-3 py-2.5 text-sm"
             value={filter}
             onChange={(e) => change('status', e.target.value)}
@@ -264,43 +342,29 @@ function OfferList({
         </div>
       )}
       <div className="divide-y divide-black/[.07] border-t border-black/[.07]">
-        {(categoryId ? rows : rows.slice(0, 5)).map(({ offer, category, group, status, editPath }) => (
-          <div key={offer.id} className="flex items-center gap-2 px-4 py-4 hover:bg-cream sm:gap-5 sm:px-6">
-            <Link
-              className="min-w-0 flex-1 text-sm font-medium hover:text-maroon"
-              to={editPath}
-              state={{ from: location.pathname + location.search }}
-            >
-              {offer.title}
-              <span className="mt-1 block text-xs font-normal text-ink/55">
-                {group?.name || category?.name} · {offer.duration_text || offer.delivery_mode}
-              </span>
-            </Link>
-            <span
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${status === 'Published' ? 'bg-green-50 text-green' : 'bg-gold-50 text-amber-900'}`}
-            >
-              {status}
-            </span>
-            <Link
-              to={editPath}
-              state={{ from: location.pathname + location.search }}
-              aria-label={`Edit ${offer.title}`}
-              className="p-2 text-xs font-medium text-maroon hover:underline"
-            >
-              Edit
-            </Link>
-            {categoryId && (
-              <button
-                disabled={busy}
-                onClick={() => onDelete(offer)}
-                aria-label={`Delete ${offer.title}`}
-                className="rounded-lg p-2 text-ink/50 hover:bg-maroon-50 hover:text-maroon"
-              >
-                <Trash2 size={16} />
-              </button>
-            )}
-          </div>
-        ))}
+        {categoryId
+          ? sections.map((group) => (
+              <section key={group.id ?? 'ungrouped'} aria-label={group.name}>
+                <h3 className="flex items-center gap-3 bg-green-50 px-5 py-3 text-sm font-semibold text-green-dark">
+                  <FolderTree size={16} aria-hidden />
+                  {group.name}
+                  {!group.is_published && ' (hidden)'}
+                  <span className="ml-auto rounded-full bg-white px-2.5 py-1 text-xs tabular-nums">
+                    {group.items.length}
+                  </span>
+                </h3>
+                <div className="divide-y divide-black/[.07]">
+                  <SortableCatalogList
+                    items={group.items}
+                    busy={busy}
+                    onReorder={(ids) => reorder(group.id, ids)}
+                  >
+                    {renderRow}
+                  </SortableCatalogList>
+                </div>
+              </section>
+            ))
+          : rows.slice(0, 5).map(renderRow)}
         {!rows.length && <p className="p-8 text-center text-sm text-ink/60">No offers found.</p>}
       </div>
     </section>

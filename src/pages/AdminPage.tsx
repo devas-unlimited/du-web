@@ -53,7 +53,6 @@ const emptyForm = {
   image_url: '',
   registration_url: '',
   details: [] as OfferDetailSection[],
-  sort_order: '0',
   is_published: false,
 };
 
@@ -228,7 +227,6 @@ export default function AdminPage() {
       image_url: offer.image_url,
       registration_url: offer.registration_url,
       details: parseDetailSections(offer.details),
-      sort_order: String(offer.sort_order),
       is_published: offer.is_published,
     });
   }, [selectedOffer, category, catalog, editor, section]);
@@ -244,7 +242,7 @@ export default function AdminPage() {
         ...s,
         bullets: s.bullets.map((b) => b.trim()).filter(Boolean),
       }));
-      const payload: OfferInsert = {
+      const payload: Omit<OfferInsert, 'sort_order'> = {
         category_id: form.category_id,
         service_group_id: form.service_group_id || null,
         slug: selectedOffer?.slug ?? uniqueSlug(form.title, catalog?.offers ?? [], 'offer'),
@@ -260,13 +258,22 @@ export default function AdminPage() {
         international_price: form.international_price.trim(),
         image_url: form.image_url.trim(),
         details,
-        sort_order: Number(form.sort_order) || 0,
         is_published: form.is_published,
       };
-      if (selectedOffer) {
+      if (
+        selectedOffer &&
+        selectedOffer.category_id === payload.category_id &&
+        selectedOffer.service_group_id === payload.service_group_id
+      ) {
         await updateOffer(selectedOffer.id, payload);
       } else {
-        await createOffer(payload);
+        const siblings =
+          catalog?.offers.filter(
+            (o) => o.category_id === payload.category_id && o.service_group_id === payload.service_group_id,
+          ) ?? [];
+        const appended = { ...payload, sort_order: (siblings[siblings.length - 1]?.sort_order ?? 0) + 1 };
+        if (selectedOffer) await updateOffer(selectedOffer.id, appended);
+        else await createOffer(appended);
       }
       await refreshCatalog();
       const destination = catalog?.categories.find((c) => c.id === form.category_id);
@@ -280,6 +287,26 @@ export default function AdminPage() {
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not save this offer.');
       window.scrollTo(0, 0);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reorderOffers(categoryId: string, groupId: string | null, ids: string[]) {
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      const { error } = await getSupabase().rpc('reorder_offers', {
+        parent_category: categoryId,
+        parent_group: groupId,
+        ordered_ids: ids,
+      });
+      if (error) throw error;
+      await refreshCatalog();
+      setMessage('Order saved.');
+    } catch {
+      setError('Could not save the offer order. Refresh and try again.');
     } finally {
       setBusy(false);
     }
@@ -350,6 +377,7 @@ export default function AdminPage() {
       email={session.user.email ?? ''}
       onSignOut={handleSignOut}
       onDelete={handleDelete}
+      onReorder={reorderOffers}
       busy={busy}
       notice={
         error ? (
@@ -519,7 +547,9 @@ function CatalogSettings({
   groups: boolean;
 }) {
   const [categoryId, setCategoryId] = useState(catalog.categories[0]?.id ?? '');
-  const items = groups ? catalog.groups.filter((g) => g.category_id === categoryId) : catalog.categories;
+  const items: (Catalog['groups'][number] | Catalog['categories'][number])[] = groups
+    ? catalog.groups.filter((g) => g.category_id === categoryId)
+    : catalog.categories;
   const [id, setId] = useState(items[0]?.id ?? '');
   const [status, setStatus] = useState('');
   const item = items.find((row) => row.id === id);
@@ -636,19 +666,27 @@ function CatalogSettings({
         {items.length > 1 && (
           <p className="px-2 pb-2 text-xs text-ink/60">Drag to reorder. Changes save automatically.</p>
         )}
-        <SortableCatalogList
-          key={categoryId}
-          items={items}
-          selectedId={id}
-          busy={busy}
-          onSelect={(nextId) => {
-            setId(nextId);
-            setOrderStatus('');
-            setStatus('');
-          }}
-          onReorder={reorder}
-        />
-        <p role="status" className="px-2 text-xs text-ink/70">{orderStatus}</p>
+        <SortableCatalogList key={categoryId} items={items} selectedId={id} busy={busy} onReorder={reorder}>
+          {(row) => (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setId(row.id);
+                setOrderStatus('');
+                setStatus('');
+              }}
+              aria-pressed={row.id === id}
+              className="min-w-0 flex-1 break-words px-2 py-3 text-left"
+            >
+              {row.name}
+              {!row.is_published && ' (hidden)'}
+            </button>
+          )}
+        </SortableCatalogList>
+        <p role="status" className="px-2 text-xs text-ink/70">
+          {orderStatus}
+        </p>
         <button
           disabled={busy}
           className="p-4 font-medium text-maroon"
@@ -785,8 +823,6 @@ function OfferForm({
     }
     if (!form.title.trim() || !selectedCategory)
       return invalid('Basics', 'Enter a title and choose a category.');
-    if (!Number.isInteger(Number(form.sort_order)))
-      return invalid('Basics', 'Sort order must be a whole number.');
     if (form.registration_url && !/^https:\/\/[^\s]+$/.test(form.registration_url.trim()))
       return invalid('Booking', 'Registration links must begin with https://');
     if (form.details.some((s) => !s.heading.trim()))
@@ -881,7 +917,6 @@ function OfferForm({
               wide
             />
             <Field label="Image URL" value={form.image_url} onChange={(v) => set('image_url', v)} wide />
-            <Field label="Sort order" value={form.sort_order} onChange={(v) => set('sort_order', v)} />
           </>
         )}
         {tab === 'Booking' && (
