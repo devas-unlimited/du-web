@@ -47,14 +47,15 @@ const emptyForm = {
 type OfferFormState = typeof emptyForm;
 
 function uniqueSlug(name: string, rows: { slug: string }[], fallback: string) {
-  const base = name
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || fallback;
-  const taken = new Set(rows.map(row => row.slug));
+  const base =
+    name
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .replace(/['’]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || fallback;
+  const taken = new Set(rows.map((row) => row.slug));
   let slug = base;
   for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
   return slug;
@@ -194,8 +195,6 @@ export default function AdminPage() {
       setForm({
         ...emptyForm,
         category_id: category.id,
-        service_group_id:
-          section === 'service' ? (catalog?.groups.find((g) => g.category_id === category.id)?.id ?? '') : '',
         delivery_mode:
           section === 'service' ? serviceModes[0] : section === 'retreat' ? 'Offline only' : 'Online only',
       });
@@ -510,7 +509,6 @@ function CatalogSettings({
   const item = items.find((row) => row.id === id);
   const busy = status === 'Saving...' || status === 'Deleting...';
   const linkedCount = catalog.offers.filter((o) => o.service_group_id === id).length;
-  const service = catalog.categories.find((c) => c.id === categoryId)?.category_type === 'service';
 
   async function removeGroup() {
     if (!groups || !item || linkedCount || busy) return;
@@ -663,9 +661,8 @@ function CatalogSettings({
           </div>
           {groups && item && linkedCount > 0 && (
             <p className="text-xs text-ink/70">
-              {linkedCount} linked {linkedCount === 1 ? 'offer' : 'offers'}.{' '}
-              {service ? 'Move' : 'Move or ungroup'} {linkedCount === 1 ? 'it' : 'them'} before deleting this
-              group.
+              {linkedCount} linked {linkedCount === 1 ? 'offer' : 'offers'}. Move or ungroup{' '}
+              {linkedCount === 1 ? 'it' : 'them'} before deleting this group.
             </p>
           )}
           <span role="status">{status}</span>
@@ -707,7 +704,6 @@ function OfferForm({
     }
     if (!form.title.trim() || !selectedCategory)
       return invalid('Basics', 'Enter a title and choose a category.');
-    if (serviceCategory && !form.service_group_id) return invalid('Basics', 'Choose a service group.');
     if (!Number.isInteger(Number(form.sort_order)))
       return invalid('Basics', 'Sort order must be a whole number.');
     if (form.registration_url && !/^https:\/\/[^\s]+$/.test(form.registration_url.trim()))
@@ -755,13 +751,7 @@ function OfferForm({
       <div key={tab} className="screen-enter mt-6 grid gap-4 sm:grid-cols-2">
         {tab === 'Basics' && (
           <>
-            <Field
-              label="Title"
-              value={form.title}
-              onChange={(title) => set('title', title)}
-              wide
-              required
-            />
+            <Field label="Title" value={form.title} onChange={(title) => set('title', title)} wide required />
             <SelectField
               label="Category"
               value={form.category_id}
@@ -770,8 +760,7 @@ function OfferForm({
                 setForm((current) => ({
                   ...current,
                   category_id: v,
-                  service_group_id:
-                    type === 'service' ? (groups.find((g) => g.category_id === v)?.id ?? '') : '',
+                  service_group_id: '',
                   delivery_mode:
                     type === 'service'
                       ? serviceModes[0]
@@ -787,13 +776,13 @@ function OfferForm({
               }))}
             />
             <SelectField
-              label={serviceCategory ? 'Service group' : 'Group (optional)'}
+              label="Group (optional)"
               value={form.service_group_id}
               onChange={(v) => set('service_group_id', v)}
               options={[
                 {
                   value: '',
-                  label: serviceCategory ? 'Choose a group' : 'Ungrouped',
+                  label: 'Ungrouped',
                 },
                 ...groups
                   .filter((g) => g.category_id === form.category_id)

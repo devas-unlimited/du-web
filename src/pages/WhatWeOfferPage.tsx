@@ -138,7 +138,7 @@ export default function WhatWeOfferPage() {
               <div className="space-y-16">
                 {activeGroups.map((group) => {
                   const groupOffers = activeOffers.filter((offer) => offer.service_group_id === group.id);
-                  if (!groupOffers.length && activeCategory?.category_type !== 'service') return null;
+                  if (!groupOffers.length) return null;
                   return (
                     <section key={group.id}>
                       <div className="mb-7 flex items-end justify-between gap-6 border-b border-black/10 pb-5">
@@ -157,15 +157,11 @@ export default function WhatWeOfferPage() {
                           {groupOffers.length} {groupOffers.length === 1 ? 'offering' : 'offerings'}
                         </span>
                       </div>
-                      {groupOffers.length > 0 ? (
-                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                          {groupOffers.map((offer) => (
-                            <OfferCard key={offer.id} offer={offer} label={group.name} />
-                          ))}
-                        </div>
-                      ) : (
-                        <EmptyGroup />
-                      )}
+                      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {groupOffers.map((offer) => (
+                          <OfferCard key={offer.id} offer={offer} label={group.name} />
+                        ))}
+                      </div>
                     </section>
                   );
                 })}
@@ -187,10 +183,7 @@ export default function WhatWeOfferPage() {
                 </div>
               </section>
             )}
-            {!activeOffers.length &&
-              (!activeGroups.length || activeCategory?.category_type !== 'service') && (
-                <p>No offerings available right now.</p>
-              )}
+            {!activeOffers.length && <p>No offerings available right now.</p>}
           </div>
         )}
       </main>
@@ -210,15 +203,6 @@ function ErrorState({ message }: { message: string }) {
   return (
     <div className="mt-16 rounded-3xl border border-maroon/15 bg-maroon-50 p-8 text-center text-sm text-maroon">
       {message}
-    </div>
-  );
-}
-
-function EmptyGroup() {
-  return (
-    <div className="rounded-3xl border border-dashed border-black/10 bg-white/50 px-6 py-8 text-sm text-ink/55">
-      Personalised sessions in this area are being prepared. Please contact us to explore what may be
-      available for you.
     </div>
   );
 }
