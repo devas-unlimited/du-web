@@ -2,7 +2,7 @@ import { Check, Clock3, Globe2, MapPin, Monitor, UserRound } from 'lucide-react'
 import type { Category, Offer } from '@/lib/catalog';
 import site from '@/content/site.json';
 import { Link } from 'react-router-dom';
-import { parseDetailSections } from '@/lib/catalog';
+import { categoryKey, parseDetailSections } from '@/lib/catalog';
 
 export default function OfferDetail({ offer, category }: { offer: Offer; category?: Category }) {
   const register = offer.registration_url?.startsWith('https://')
@@ -17,8 +17,10 @@ export default function OfferDetail({ offer, category }: { offer: Offer; categor
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
         <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap gap-2 text-sm text-maroon">
           <Link to="/">Home</Link> /
-          <Link to={`/what-we-offer?category=${category?.category_type}`}>What We Offer</Link> /
-          <span className="text-ink">{offer.title}</span>
+          <Link to={category ? `/what-we-offer?category=${categoryKey(category)}` : '/what-we-offer'}>
+            What We Offer
+          </Link>{' '}
+          /<span className="text-ink">{offer.title}</span>
         </nav>
 
         <div className="overflow-hidden rounded-[2rem] bg-white shadow-cardHover">

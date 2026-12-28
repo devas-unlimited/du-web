@@ -13,6 +13,7 @@ export type Database = {
           name: string;
           description: string;
           category_type: 'service' | 'retreat' | 'event';
+          icon: string | null;
           delivery_mode: string;
           sort_order: number;
           is_published: boolean;
@@ -21,8 +22,8 @@ export type Database = {
         };
         Insert: Omit<
           Database['public']['Tables']['offer_categories']['Row'],
-          'id' | 'created_at' | 'updated_at'
-        >;
+          'id' | 'created_at' | 'updated_at' | 'icon'
+        > & { icon?: string | null };
         Update: Partial<Database['public']['Tables']['offer_categories']['Insert']>;
       };
       offer_service_groups: {

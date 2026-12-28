@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Compass, Layers3, LoaderCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Layers3, LoaderCircle } from 'lucide-react';
 import OfferCard from '@/components/OfferCard';
 import OfferDetail from '@/components/OfferDetail';
-import { fetchCatalog, type Catalog } from '@/lib/catalog';
+import { categoryKey, fetchCatalog, type Catalog } from '@/lib/catalog';
+import { categoryIcon } from '@/lib/categoryIcons';
 import hero from '@/content/hero.json';
-
-const icons = { service: Sparkles, retreat: Compass, event: CalendarDays };
 
 export default function WhatWeOfferPage() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [params, setParams] = useSearchParams();
-  const activeType = params.get('category') || 'service';
+  const activeKey = params.get('category');
   const slug = useLocation().pathname.split('/')[2];
   const selectedOffer = catalog?.offers.find((o) => o.slug === slug);
   const [loading, setLoading] = useState(true);
@@ -35,7 +34,7 @@ export default function WhatWeOfferPage() {
   }, []);
 
   const activeCategory =
-    catalog?.categories.find((category) => category.category_type === activeType) ?? catalog?.categories[0];
+    catalog?.categories.find((category) => categoryKey(category) === activeKey) ?? catalog?.categories[0];
   const activeGroups = useMemo(
     () => catalog?.groups.filter((group) => group.category_id === activeCategory?.id) ?? [],
     [catalog, activeCategory?.id],
@@ -96,9 +95,9 @@ export default function WhatWeOfferPage() {
 
       <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="-mt-24 rounded-[2rem] border border-white/20 bg-white/90 p-2 shadow-cardHover backdrop-blur-xl sm:-mt-28 sm:p-3">
-          <div className="grid grid-flow-col auto-cols-fr gap-1">
+          <div className="flex flex-wrap gap-1">
             {catalog?.categories.map((tab) => {
-              const Icon = icons[tab.category_type];
+              const Icon = categoryIcon(tab);
               const isActive = activeCategory?.id === tab.id;
               return (
                 <button
@@ -106,9 +105,9 @@ export default function WhatWeOfferPage() {
                   aria-pressed={isActive}
                   type="button"
                   onClick={() => {
-                    setParams({ category: tab.category_type }, { replace: true, preventScrollReset: true });
+                    setParams({ category: categoryKey(tab) }, { replace: true, preventScrollReset: true });
                   }}
-                  className={`group flex items-center justify-center rounded-[1.5rem] py-3 transition-colors sm:justify-between sm:px-7 sm:py-5 ${isActive ? 'bg-maroon text-white shadow-card' : 'text-ink/75 hover:bg-cream hover:text-ink'}`}
+                  className={`group flex min-w-0 flex-[1_1_5rem] items-center justify-center gap-2 rounded-[1.5rem] py-3 [overflow-wrap:anywhere] transition-colors sm:basis-48 sm:justify-between sm:px-7 sm:py-5 ${isActive ? 'bg-maroon text-white shadow-card' : 'text-ink/75 hover:bg-cream hover:text-ink'}`}
                 >
                   <span className="flex flex-col items-center gap-1 sm:flex-row sm:gap-3">
                     <Icon className={`h-5 w-5 ${isActive ? 'text-gold' : 'text-green'}`} />
@@ -126,7 +125,7 @@ export default function WhatWeOfferPage() {
         {loading && <LoadingState />}
         {!loading && error && <ErrorState message={error} />}
         {!loading && !error && catalog && (
-          <div key={activeType} className="screen-enter mt-10">
+          <div key={activeCategory?.id} className="screen-enter mt-10">
             <div className="mb-10 text-center">
               <h2 className="sr-only">{activeCategory?.name}</h2>
               <p className="text-sm leading-relaxed text-ink/75 sm:text-base">

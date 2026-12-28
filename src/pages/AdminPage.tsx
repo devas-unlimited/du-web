@@ -4,6 +4,7 @@ import AdminWorkspace from '@/components/AdminWorkspace';
 import type { Session } from '@supabase/supabase-js';
 import { Eye, EyeOff, Flower2, Save, Trash2, X } from 'lucide-react';
 import {
+  categoryKey,
   createOffer,
   deleteOffer,
   fetchAdminAccess,
@@ -12,11 +13,13 @@ import {
   type OfferDetailSection,
   updateOffer,
   type Catalog,
+  type CategoryType,
   type Offer,
   type OfferInsert,
 } from '@/lib/catalog';
 import { signInWithPassword, signOut, signUpWithPassword } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { categoryIcons } from '@/lib/categoryIcons';
 
 const serviceModes = [
   'Online via Zoom',
@@ -24,6 +27,15 @@ const serviceModes = [
   'Offline at the Devas Unlimited office',
   'Online or offline at the Devas Unlimited office',
 ];
+
+const categoryModes = {
+  service: 'Online or offline at the Devas Unlimited office',
+  retreat: 'Offline only',
+  event: 'Online only',
+};
+const reservedCategoryPaths = ['groups', 'categories', 'service', 'retreat', 'event'].map((slug) => ({
+  slug,
+}));
 
 const emptyForm = {
   id: '',
@@ -75,7 +87,7 @@ export default function AdminPage() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [accessChecked, setAccessChecked] = useState(false);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const category = catalog?.categories.find((c) => c.category_type === section);
+  const category = catalog?.categories.find((c) => categoryKey(c) === section);
   const selectedOffer = catalog?.offers.find((o) => o.id === editor && o.category_id === category?.id);
   const [form, setForm] = useState<OfferFormState>(emptyForm);
   const [authMode, setAuthMode] = useState<AuthMode>('sign-in');
@@ -196,7 +208,7 @@ export default function AdminPage() {
         ...emptyForm,
         category_id: category.id,
         delivery_mode:
-          section === 'service' ? serviceModes[0] : section === 'retreat' ? 'Offline only' : 'Online only',
+          category.category_type === 'service' ? serviceModes[0] : categoryModes[category.category_type],
       });
       return;
     }
@@ -256,11 +268,14 @@ export default function AdminPage() {
         await createOffer(payload);
       }
       await refreshCatalog();
-      const destination = catalog?.categories.find((c) => c.id === form.category_id)?.category_type;
-      navigate(destination === section ? back : `/admin/${destination}`, {
-        replace: true,
-        state: { saved: true },
-      });
+      const destination = catalog?.categories.find((c) => c.id === form.category_id);
+      navigate(
+        !destination || destination.id === category?.id ? back : `/admin/${categoryKey(destination)}`,
+        {
+          replace: true,
+          state: { saved: true },
+        },
+      );
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not save this offer.');
       window.scrollTo(0, 0);
@@ -507,6 +522,9 @@ function CatalogSettings({
   const [id, setId] = useState(items[0]?.id ?? '');
   const [status, setStatus] = useState('');
   const item = items.find((row) => row.id === id);
+  const category = item && 'category_type' in item ? item : undefined;
+  const kind = groups ? 'group' : 'category';
+  const formatLocked = !!category && catalog.offers.some((o) => o.category_id === category.id);
   const busy = status === 'Saving...' || status === 'Deleting...';
   const linkedCount = catalog.offers.filter((o) => o.service_group_id === id).length;
 
@@ -544,27 +562,36 @@ function CatalogSettings({
       is_published: data.has('published'),
     };
     if (!fields.name) return setStatus('A name is required.');
+    const format = (data.get('format') ?? category?.category_type ?? 'service') as CategoryType;
+    const icon = String(data.get('icon') ?? '') || null;
+    const categoryFields = { ...fields, ...(icon || category?.icon ? { icon } : {}) };
+    const formatFields = { category_type: format, delivery_mode: categoryModes[format] };
     setStatus('Saving...');
     const db = getSupabase();
-    const result = item
-      ? await db
-          .from('category_type' in item ? 'offer_categories' : 'offer_service_groups')
-          .update(fields)
+    const table = groups ? 'offer_service_groups' : 'offer_categories';
+    const query = item
+      ? db
+          .from(table)
+          .update({
+            ...categoryFields,
+            ...(category && category.category_type !== format ? formatFields : {}),
+          })
           .eq('id', item.id)
-          .select('id')
-          .single()
-      : await db
-          .from('offer_service_groups')
-          .insert({
+      : groups
+        ? db.from('offer_service_groups').insert({
             ...fields,
             slug: uniqueSlug(fields.name, catalog.groups, 'group'),
             category_id: categoryId,
           })
-          .select('id')
-          .single();
+        : db.from('offer_categories').insert({
+            ...categoryFields,
+            ...formatFields,
+            slug: uniqueSlug(fields.name, [...catalog.categories, ...reservedCategoryPaths], 'category'),
+          });
+    const result = await query.select('id').single();
     if (result.error) return setStatus('Could not save. Refresh and try again.');
-    setId(result.data.id);
     await reload();
+    setId(result.data.id);
     setStatus('Saved.');
   }
   return (
@@ -604,30 +631,70 @@ function CatalogSettings({
             {!row.is_published && ' (hidden)'}
           </button>
         ))}
-        {groups && (
-          <button
-            disabled={busy}
-            className="p-4 font-medium text-maroon"
-            onClick={() => {
-              setId('');
-              setStatus('');
-            }}
-          >
-            + New group
-          </button>
-        )}
+        <button
+          disabled={busy}
+          className="p-4 font-medium text-maroon"
+          onClick={() => {
+            setId('');
+            setStatus('');
+          }}
+        >
+          + New {kind}
+        </button>
       </div>
       <div key={`${categoryId}:${id}`} className="screen-enter rounded-2xl border bg-white p-6">
-        <h2 className="font-serif text-2xl font-semibold">{item?.name ?? 'New group'}</h2>
+        <h2 className="font-serif text-2xl font-semibold">{item?.name ?? `New ${kind}`}</h2>
         <form
           key={id}
           onSubmit={save}
-          className="mt-4 grid gap-4 [&_input:not([type=checkbox])]:block [&_input]:rounded-lg [&_input]:bg-cream [&_input]:p-3"
+          className="mt-4 grid gap-4 [&_input:not([type=checkbox])]:block [&_input:not([type=radio])]:rounded-lg [&_input:not([type=radio])]:bg-cream [&_input:not([type=radio])]:p-3"
         >
           <label>
             Name
             <input name="name" required defaultValue={item?.name} className="w-full" />
           </label>
+          {!groups && (
+            <label>
+              Offer format
+              <select
+                name="format"
+                defaultValue={category?.category_type ?? 'service'}
+                disabled={formatLocked}
+                className="mt-1 block w-full rounded-lg bg-cream p-3 disabled:text-ink/60"
+              >
+                <option value="service">Individual (online or at the office)</option>
+                <option value="retreat">In-person group</option>
+                <option value="event">Online group</option>
+              </select>
+              {formatLocked && (
+                <span className="mt-2 block text-xs text-ink/60">
+                  Move existing offers to another category before changing the format.
+                </span>
+              )}
+            </label>
+          )}
+          {!groups && (
+            <fieldset className="min-w-0">
+              <legend className="mb-2">Category icon</legend>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries({ Automatic: null, ...categoryIcons }).map(([name, Icon]) => (
+                  <label key={name} title={name} className="cursor-pointer">
+                    <input
+                      className="peer sr-only"
+                      type="radio"
+                      name="icon"
+                      aria-label={name}
+                      value={Icon ? name : ''}
+                      defaultChecked={Icon ? category?.icon === name : !category?.icon}
+                    />
+                    <span className="grid h-11 min-w-11 place-items-center rounded-xl border bg-cream px-3 text-green-dark hover:border-green peer-checked:border-green-dark peer-checked:bg-green-dark peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold-dark peer-focus-visible:ring-offset-2">
+                      {Icon ? <Icon size={20} aria-hidden /> : name}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <label>
             Description
             <textarea
@@ -646,7 +713,7 @@ function CatalogSettings({
           </label>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button disabled={busy} className="w-fit rounded-full bg-maroon px-6 py-3 text-white">
-              Save {item ? 'changes' : 'group'}
+              Save {item ? 'changes' : kind}
             </button>
             {groups && item && (
               <button

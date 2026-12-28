@@ -7,6 +7,11 @@ export type OfferInsert = Database['public']['Tables']['offers']['Insert'];
 export type OfferUpdate = Database['public']['Tables']['offers']['Update'];
 export type CategoryType = Category['category_type'];
 
+// Keep the original singular URLs while allowing many categories per format.
+export function categoryKey({ slug }: Category) {
+  return ['services', 'retreats', 'events'].includes(slug) ? slug.slice(0, -1) : slug;
+}
+
 export type OfferDetailSection = {
   heading: string;
   body: string;

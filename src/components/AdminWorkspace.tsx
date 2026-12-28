@@ -1,9 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowUpRight,
-  CalendarDays,
   ChevronRight,
-  Compass,
   ExternalLink,
   Flower2,
   FolderTree,
@@ -12,15 +10,14 @@ import {
   Menu,
   Plus,
   Search,
-  Sparkles,
   Tags,
   Trash2,
   X,
 } from 'lucide-react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
-import type { Catalog, Offer } from '@/lib/catalog';
+import { categoryKey, type Catalog, type Offer } from '@/lib/catalog';
+import { categoryIcon } from '@/lib/categoryIcons';
 
-const icons = { service: Sparkles, retreat: Compass, event: CalendarDays };
 const accents = ['bg-green-50 text-green', 'bg-maroon-50 text-maroon', 'bg-gold-50 text-amber-800'];
 const panel = 'rounded-2xl border border-black/[.08] bg-white shadow-sm';
 const action =
@@ -51,10 +48,10 @@ export default function AdminWorkspace({
 }: Props) {
   const { pathname } = useLocation();
   const [menu, setMenu] = useState(false);
-  const category = catalog.categories.find((c) => c.category_type === section);
+  const category = catalog.categories.find((c) => categoryKey(c) === section);
   const navigation = [
     { path: '', name: 'Overview', icon: LayoutDashboard },
-    ...catalog.categories.map((c) => ({ path: c.category_type, name: c.name, icon: icons[c.category_type] })),
+    ...catalog.categories.map((c) => ({ path: categoryKey(c), name: c.name, icon: categoryIcon(c) })),
     { path: 'groups', name: 'Groups', icon: FolderTree },
     { path: 'categories', name: 'Categories', icon: Tags },
   ];
@@ -146,7 +143,7 @@ export default function AdminWorkspace({
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <h1 className="font-serif text-4xl font-semibold sm:text-5xl">{title}</h1>
           {!editor && (category || !section) && (
-            <Link className={action} to={`/admin/${category?.category_type ?? 'service'}/new`}>
+            <Link className={action} to={`/admin/${category ? categoryKey(category) : 'service'}/new`}>
               <Plus size={17} />
               New {category?.category_type ?? 'offer'}
             </Link>
@@ -156,13 +153,13 @@ export default function AdminWorkspace({
         {!section && (
           <div className="mb-9 grid gap-4 sm:grid-cols-3">
             {catalog.categories.map((c, i) => {
-              const Icon = icons[c.category_type];
+              const Icon = categoryIcon(c);
               const offers = catalog.offers.filter((o) => o.category_id === c.id);
               const drafts = offers.filter((o) => !o.is_published).length;
               return (
                 <Link
                   key={c.id}
-                  to={`/admin/${c.category_type}`}
+                  to={`/admin/${categoryKey(c)}`}
                   className={`${panel} group p-5 transition-shadow hover:shadow-card`}
                 >
                   <div className="flex items-center gap-3 text-sm font-medium">
@@ -217,7 +214,8 @@ function OfferList({
         : !category?.is_published || (offer.service_group_id && !group?.is_published)
           ? 'Hidden'
           : 'Published';
-      return { offer, category, group, status };
+      const editPath = category ? `/admin/${categoryKey(category)}/${offer.id}` : '/admin';
+      return { offer, category, group, status, editPath };
     })
     .filter(
       ({ offer, group, status }) =>
@@ -257,11 +255,11 @@ function OfferList({
         </div>
       )}
       <div className="divide-y divide-black/[.07] border-t border-black/[.07]">
-        {(categoryId ? rows : rows.slice(0, 5)).map(({ offer, category, group, status }) => (
+        {(categoryId ? rows : rows.slice(0, 5)).map(({ offer, category, group, status, editPath }) => (
           <div key={offer.id} className="flex items-center gap-2 px-4 py-4 hover:bg-cream sm:gap-5 sm:px-6">
             <Link
               className="min-w-0 flex-1 text-sm font-medium hover:text-maroon"
-              to={`/admin/${category?.category_type}/${offer.id}`}
+              to={editPath}
               state={{ from: location.pathname + location.search }}
             >
               {offer.title}
@@ -275,7 +273,7 @@ function OfferList({
               {status}
             </span>
             <Link
-              to={`/admin/${category?.category_type}/${offer.id}`}
+              to={editPath}
               state={{ from: location.pathname + location.search }}
               aria-label={`Edit ${offer.title}`}
               className="p-2 text-xs font-medium text-maroon hover:underline"
