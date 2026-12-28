@@ -1,5 +1,6 @@
 import { Clock, Facebook, Instagram, Mail, MapPin, Phone, Youtube, MessageCircle, ArrowUp, Heart } from 'lucide-react';
 import site from '@/content/site.json';
+import { Link } from 'react-router-dom';
 
 const socialIcons = {
   facebook: Facebook,
@@ -18,10 +19,10 @@ export default function Footer() {
         {/* top row: brand + newsletter-like CTA */}
         <div data-reveal="fade" className="flex flex-col justify-between gap-10 border-b border-white/10 pb-14 lg:flex-row lg:items-center">
           <div className="max-w-md">
-            <a href="/" className="inline-flex items-center gap-4">
+            <Link to="/" className="inline-flex items-center gap-4">
               <img src={site.logo} alt="Devas Unlimited" className="h-14 w-auto rounded-full bg-white/95 p-1.5" />
               <span className="font-serif text-2xl font-semibold">Devas Unlimited</span>
-            </a>
+            </Link>
             <p className="mt-5 text-sm leading-relaxed text-white/60">{footer.blurb}</p>
           </div>
           <a
@@ -45,13 +46,13 @@ export default function Footer() {
             <ul className="mt-6 space-y-3.5">
               {footer.quickLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="group inline-flex items-center gap-2 text-sm text-white/65 transition-colors duration-300 hover:text-white"
                   >
                     <span className="h-px w-0 bg-gold transition-all duration-300 group-hover:w-4" />
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

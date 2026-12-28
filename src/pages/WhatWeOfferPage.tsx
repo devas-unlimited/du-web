@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CalendarDays, Compass, Layers3, LoaderCircle, Sparkles } from 'lucide-react';
 import OfferCard from '@/components/OfferCard';
 import OfferDetail from '@/components/OfferDetail';
@@ -10,10 +10,9 @@ const icons = { service: Sparkles, retreat: Compass, event: CalendarDays };
 
 export default function WhatWeOfferPage() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [activeType, setActiveType] = useState(
-    new URLSearchParams(location.search).get('category') || 'service',
-  );
-  const slug = location.pathname.split('/')[2];
+  const [params, setParams] = useSearchParams();
+  const activeType = params.get('category') || 'service';
+  const slug = useLocation().pathname.split('/')[2];
   const selectedOffer = catalog?.offers.find((o) => o.slug === slug);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -62,15 +61,15 @@ export default function WhatWeOfferPage() {
     return (
       <main className="mx-auto min-h-screen max-w-xl pt-28 text-center">
         <ErrorState message={error || 'This offering is no longer available.'} />
-        <a className="text-maroon underline" href="/what-we-offer">
+        <Link className="text-maroon underline" to="/what-we-offer">
           Back to What We Offer
-        </a>
+        </Link>
       </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-ivory">
+    <div className="screen-enter min-h-screen bg-ivory">
       <header className="relative mt-16 overflow-hidden bg-green-dark px-4 pb-20 pt-16 text-white sm:px-6 sm:pb-24 sm:pt-20">
         <img src={hero[0].image} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-green-dark via-green-dark/85 to-green-dark/20" />
@@ -107,8 +106,7 @@ export default function WhatWeOfferPage() {
                   aria-pressed={isActive}
                   type="button"
                   onClick={() => {
-                    setActiveType(tab.category_type);
-                    history.replaceState(null, '', `?category=${tab.category_type}`);
+                    setParams({ category: tab.category_type }, { replace: true, preventScrollReset: true });
                   }}
                   className={`group flex items-center justify-center rounded-[1.5rem] py-3 transition-colors sm:justify-between sm:px-7 sm:py-5 ${isActive ? 'bg-maroon text-white shadow-card' : 'text-ink/75 hover:bg-cream hover:text-ink'}`}
                 >
@@ -128,13 +126,7 @@ export default function WhatWeOfferPage() {
         {loading && <LoadingState />}
         {!loading && error && <ErrorState message={error} />}
         {!loading && !error && catalog && (
-          <motion.div
-            key={activeType}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="mt-10"
-          >
+          <div key={activeType} className="screen-enter mt-10">
             <div className="mb-10 text-center">
               <h2 className="sr-only">{activeCategory?.name}</h2>
               <p className="text-sm leading-relaxed text-ink/75 sm:text-base">
@@ -185,7 +177,7 @@ export default function WhatWeOfferPage() {
               </div>
             )}
             {!activeGroups.length && !activeOffers.length && <p>No offerings available right now.</p>}
-          </motion.div>
+          </div>
         )}
       </main>
     </div>

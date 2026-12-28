@@ -13,19 +13,18 @@ export function useSmoothScroll() {
     frame = requestAnimationFrame(raf);
 
     const onAnchor = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
-      if (!anchor) return;
-      const id = anchor.getAttribute('href');
-      if (!id || id === '#') return;
-      const el = document.querySelector(id);
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+      if (!anchor?.hash || anchor.origin !== location.origin || anchor.pathname !== location.pathname) return;
+      const el = document.getElementById(anchor.hash.slice(1));
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -70 });
+      lenis.scrollTo(el, { offset: -70 });
     };
-    document.addEventListener('click', onAnchor);
+    document.addEventListener('click', onAnchor, true);
 
     return () => {
-      document.removeEventListener('click', onAnchor);
+      document.removeEventListener('click', onAnchor, true);
       cancelAnimationFrame(frame);
       lenis.destroy();
     };

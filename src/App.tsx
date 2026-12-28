@@ -9,19 +9,35 @@ import Footer from '@/components/Footer';
 import FloatingAppButton from '@/components/FloatingAppButton';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { ScrollRestoration, useLocation } from 'react-router-dom';
 
 const Admin = lazy(() => import('@/pages/AdminPage'));
 const Catalog = lazy(() => import('@/pages/WhatWeOfferPage'));
 
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, '');
-  const admin = path === '/admin';
+  return (
+    <>
+      <ScrollRestoration />
+      <Pages />
+    </>
+  );
+}
+
+function Pages() {
+  const { pathname: path } = useLocation();
+  const admin = /^\/admin(\/|$)/.test(path);
   if (!admin && !/^\/what-we-offer(\/|$)/.test(path)) return <Home />;
   return (
     <>
-      <Header solid />
-      <Suspense fallback={<p className="pt-32 text-center">Loading...</p>}>
+      {!admin && <Header solid />}
+      <Suspense
+        fallback={
+          <div className="grid min-h-screen place-items-center" role="status">
+            Loading...
+          </div>
+        }
+      >
         {admin ? (
           import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY ? (
             <Admin />
@@ -38,12 +54,15 @@ function App() {
           <Catalog />
         )}
       </Suspense>
-      <Footer />
+      {!admin && <Footer />}
     </>
   );
 }
 
 function Home() {
+  useEffect(() => {
+    document.title = 'Devas Unlimited — Spiritual Retreats & Self Discovery';
+  }, []);
   useSmoothScroll();
   useScrollReveal();
 

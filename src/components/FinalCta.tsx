@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import data from '@/content/finalCta.json';
 import { Magnetic, GoldParticles } from '@/components/motion/Primitives';
@@ -53,12 +54,12 @@ export default function FinalCta() {
             </a>
           </Magnetic>
           <Magnetic>
-            <a
-              href={data.secondaryCta.href}
+            <Link
+              to={data.secondaryCta.href}
               className="inline-flex w-full items-center justify-center rounded-full border border-white/60 px-10 py-4 text-sm font-medium text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
             >
               {data.secondaryCta.label}
-            </a>
+            </Link>
           </Magnetic>
         </div>
       </div>

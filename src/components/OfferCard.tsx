@@ -1,5 +1,6 @@
 import { ArrowUpRight, CalendarDays, Monitor, MapPin, UserRound } from 'lucide-react';
 import type { Offer } from '@/lib/catalog';
+import { Link } from 'react-router-dom';
 
 export default function OfferCard({ offer, label }: { offer: Offer; label?: string }) {
   const mode = offer.delivery_mode.toLowerCase();
@@ -56,14 +57,14 @@ export default function OfferCard({ offer, label }: { offer: Offer; label?: stri
         <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/60">
           {offer.summary || offer.description}
         </p>
-        <a
-          href={`/what-we-offer/${offer.slug}`}
+        <Link
+          to={`/what-we-offer/${offer.slug}`}
           aria-label={`Learn More: ${offer.title}`}
           className="group/link mt-6 inline-flex items-center gap-2 self-start text-sm font-semibold text-maroon"
         >
           Learn More{' '}
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-        </a>
+        </Link>
       </div>
     </article>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 import site from '@/content/site.json';
@@ -42,7 +43,7 @@ export default function Header({ solid = false }) {
             scrolled ? 'py-2.5' : 'py-4'
           }`}
         >
-          <a href="/" className="flex items-center" aria-label="Devas Unlimited home">
+          <Link to="/" className="flex items-center" aria-label="Devas Unlimited home">
             <img
               src={site.logo}
               alt="Devas Unlimited"
@@ -52,14 +53,14 @@ export default function Header({ solid = false }) {
                   : 'h-14 rounded-full bg-white/90 p-1.5 shadow-card'
               }`}
             />
-          </a>
+          </Link>
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-0.5 lg:flex">
             {navItems.map((item) => (
               <div key={item.label} className="group relative">
-                <a
-                  href={item.href}
+                <Link
+                  to={item.href}
                   className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-[0.83rem] font-medium tracking-wide transition-colors duration-300 ${
                     scrolled
                       ? 'text-ink hover:bg-maroon-50 hover:text-maroon'
@@ -70,7 +71,7 @@ export default function Header({ solid = false }) {
                   {item.mega && (
                     <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
                   )}
-                </a>
+                </Link>
                 {item.mega && (
                   <AnimatePresence>
                     <motion.div
@@ -106,12 +107,12 @@ export default function Header({ solid = false }) {
               </div>
             ))}
             <Magnetic>
-              <a
-                href="/#contact"
+              <Link
+                to="/#contact"
                 className="ml-3 inline-flex items-center rounded-full bg-maroon px-6 py-2.5 text-[0.83rem] font-semibold text-white shadow-card transition-colors duration-300 hover:bg-maroon-dark"
               >
                 Get Started
-              </a>
+              </Link>
             </Magnetic>
           </nav>
 
@@ -185,26 +186,23 @@ export default function Header({ solid = false }) {
                       </AnimatePresence>
                     </>
                   ) : (
-                    <a
-                      href={item.href}
+                    <Link
+                      to={item.href}
                       onClick={() => setMobileOpen(false)}
                       className="block py-3 font-serif text-3xl font-semibold text-ink"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   )}
                 </motion.div>
               ))}
-              <motion.a
+              <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className="mt-6 block rounded-full bg-maroon py-4 text-center text-sm font-semibold text-white"
               >
-                Get Started
-              </motion.a>
+                <Link to="/#contact" onClick={() => setMobileOpen(false)} className="mt-6 block rounded-full bg-maroon py-4 text-center text-sm font-semibold text-white">Get Started</Link>
+              </motion.div>
             </div>
           </motion.nav>
         )}

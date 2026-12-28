@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
+import AdminWorkspace from '@/components/AdminWorkspace';
 import type { Session } from '@supabase/supabase-js';
-import { Edit3, Eye, EyeOff, LogOut, Plus, Save, Trash2, X } from 'lucide-react';
+import { Eye, EyeOff, Flower2, Save, X } from 'lucide-react';
 import {
   createOffer,
   deleteOffer,
@@ -48,12 +50,19 @@ type OfferFormState = typeof emptyForm;
 type AuthMode = 'sign-in' | 'sign-up';
 
 export default function AdminPage() {
+  const match = useMatch('/admin/:section?/:editor?');
+  const section = match ? (match.params.section ?? '') : 'unknown';
+  const editor = match?.params.editor;
+  const navigate = useNavigate();
+  const { state, pathname } = useLocation();
+  const back = state?.from || `/admin/${section}`;
   const [session, setSession] = useState<Session | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [accessChecked, setAccessChecked] = useState(false);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [selectedOffer, setSelectedOffer] = useState<Offer | null>(null);
+  const category = catalog?.categories.find((c) => c.category_type === section);
+  const selectedOffer = catalog?.offers.find((o) => o.id === editor && o.category_id === category?.id);
   const [form, setForm] = useState<OfferFormState>(emptyForm);
   const [authMode, setAuthMode] = useState<AuthMode>('sign-in');
   const [email, setEmail] = useState('');
@@ -61,6 +70,15 @@ export default function AdminPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    document.title = 'Devas Unlimited | Administration';
+  }, []);
+
+  useLayoutEffect(() => {
+    setMessage('');
+    setError('');
+  }, [pathname]);
 
   useEffect(() => {
     let mounted = true;
@@ -125,12 +143,12 @@ export default function AdminPage() {
     try {
       if (authMode === 'sign-in') {
         await signInWithPassword(email, password);
-        setMessage('Signed in. Checking your admin access…');
+        setPassword('');
       } else {
         const nextSession = await signUpWithPassword(email, password);
         setMessage(
           nextSession
-            ? 'Account created. Checking your admin access…'
+            ? ''
             : 'Account created. Check your email if confirmation is required. An administrator must grant catalog access before you can edit content.',
         );
       }
@@ -145,6 +163,8 @@ export default function AdminPage() {
     setBusy(true);
     try {
       await signOut();
+      setPassword('');
+      navigate('/admin', { replace: true });
       setCatalog(null);
       setMessage('');
     } catch {
@@ -154,22 +174,19 @@ export default function AdminPage() {
     }
   }
 
-  function openNew() {
-    const serviceCategory = catalog?.categories.find((category) => category.category_type === 'service');
-    const firstGroup = catalog?.groups.find((group) => group.category_id === serviceCategory?.id);
-    setSelectedOffer(null);
-    setForm({
-      ...emptyForm,
-      category_id: serviceCategory?.id ?? '',
-      service_group_id: firstGroup?.id ?? '',
-    });
-    setError('');
-    setMessage('');
-  }
-
-  function openEdit(offer: Offer) {
-    window.scrollTo(0, 0);
-    setSelectedOffer(offer);
+  useLayoutEffect(() => {
+    if (!editor || !category) return;
+    const offer = selectedOffer;
+    if (!offer) {
+      setForm({
+        ...emptyForm,
+        category_id: category.id,
+        service_group_id: catalog?.groups.find((g) => g.category_id === category.id)?.id ?? '',
+        delivery_mode:
+          section === 'service' ? serviceModes[0] : section === 'retreat' ? 'Offline only' : 'Online only',
+      });
+      return;
+    }
     setForm({
       id: offer.id,
       category_id: offer.category_id,
@@ -189,9 +206,7 @@ export default function AdminPage() {
       sort_order: String(offer.sort_order),
       is_published: offer.is_published,
     });
-    setError('');
-    setMessage('');
-  }
+  }, [selectedOffer, category, catalog, editor, section]);
 
   async function handleSave(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -200,12 +215,6 @@ export default function AdminPage() {
     setMessage('');
     try {
       const service = catalog?.categories.find((c) => c.id === form.category_id)?.category_type === 'service';
-      if (service && !form.service_group_id) throw new Error('Choose a service group.');
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim()))
-        throw new Error('Use lowercase letters, numbers and hyphens for the slug.');
-      if (form.registration_url && !/^https:\/\/[^\s]+$/.test(form.registration_url.trim()))
-        throw new Error('Registration links must begin with https://');
-      if (!Number.isInteger(Number(form.sort_order))) throw new Error('Sort order must be a whole number.');
       const details = form.details.map((s) => ({
         ...s,
         bullets: s.bullets.map((b) => b.trim()).filter(Boolean),
@@ -229,18 +238,17 @@ export default function AdminPage() {
         sort_order: Number(form.sort_order) || 0,
         is_published: form.is_published,
       };
-      if (!payload.category_id || !payload.slug || !payload.title)
-        throw new Error('Category, slug, and title are required.');
       if (selectedOffer) {
         await updateOffer(selectedOffer.id, payload);
-        setMessage('Offer saved.');
       } else {
         await createOffer(payload);
-        setMessage('Offer created.');
       }
       await refreshCatalog();
-      setSelectedOffer(null);
-      setForm(emptyForm);
+      const destination = catalog?.categories.find((c) => c.id === form.category_id)?.category_type;
+      navigate(destination === section ? back : `/admin/${destination}`, {
+        replace: true,
+        state: { saved: true },
+      });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not save this offer.');
       window.scrollTo(0, 0);
@@ -255,10 +263,6 @@ export default function AdminPage() {
     setError('');
     try {
       await deleteOffer(offer.id);
-      if (selectedOffer?.id === offer.id) {
-        setSelectedOffer(null);
-        setForm(emptyForm);
-      }
       await refreshCatalog();
       setMessage('Offer removed.');
     } catch {
@@ -298,87 +302,73 @@ export default function AdminPage() {
       </PageShell>
     );
 
-  const categories = catalog?.categories ?? [];
-  const groups = catalog?.groups ?? [];
-  const offers = catalog?.offers ?? [];
-
-  return (
-    <PageShell>
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="flex flex-col justify-between gap-5 border-b border-black/10 pb-8 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-maroon">
-              Devas Unlimited
-            </p>
-            <h1 className="mt-3 font-serif text-5xl font-medium text-ink">Offer Dashboard</h1>
-            <p className="mt-3 text-sm text-ink/60">
-              Manage services, retreats, and events shown on the public page.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleSignOut}
-              disabled={busy}
-              className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2.5 text-sm text-ink/65 hover:border-maroon hover:text-maroon"
-            >
-              <LogOut className="h-4 w-4" /> Sign out
-            </button>
-            <button
-              type="button"
-              onClick={openNew}
-              disabled={!catalog || busy}
-              className="inline-flex items-center gap-2 rounded-full bg-maroon px-5 py-3 text-sm font-semibold text-white hover:bg-maroon-dark"
-            >
-              <Plus className="h-4 w-4" /> New offer
-            </button>
-          </div>
-        </div>
-        {message && <p className="mt-6 rounded-2xl bg-green-50 px-5 py-3 text-sm text-green">{message}</p>}
-        {error && <p className="mt-6 rounded-2xl bg-maroon-50 px-5 py-3 text-sm text-maroon">{error}</p>}
-
-        {catalog && <CatalogSettings catalog={catalog} reload={refreshCatalog} />}
-        {form.category_id ? (
-          <div className="mt-10 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="order-last lg:order-first">
-              <h2 className="font-serif text-3xl font-semibold text-ink">
-                {selectedOffer ? 'Edit offer' : 'Create an offer'}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink/60">
-                Save as a draft or select Published to show this offer in a published category and group.
-              </p>
-              <OfferList
-                offers={offers}
-                selectedId={selectedOffer?.id ?? ''}
-                onEdit={openEdit}
-                onDelete={handleDelete}
-              />
-            </div>
-            <OfferForm
-              form={form}
-              setForm={setForm}
-              categories={categories}
-              groups={groups}
-              busy={busy}
-              onSubmit={handleSave}
-              onCancel={() => {
-                setSelectedOffer(null);
-                setForm(emptyForm);
-              }}
-            />
-          </div>
+  if (!catalog)
+    return (
+      <PageShell>
+        {error ? (
+          <p role="alert" className="p-6 text-center text-maroon">
+            {error}
+          </p>
         ) : (
-          <div className="mt-10">
-            <OfferList offers={offers} selectedId="" onEdit={openEdit} onDelete={handleDelete} />
-          </div>
+          <Loading text="Loading dashboard…" />
         )}
-      </div>
-    </PageShell>
+      </PageShell>
+    );
+  return (
+    <AdminWorkspace
+      catalog={catalog}
+      section={section}
+      editor={editor}
+      email={session.user.email ?? ''}
+      onSignOut={handleSignOut}
+      onDelete={handleDelete}
+      busy={busy}
+      notice={
+        error ? (
+          <p role="alert" className="mb-5 rounded-xl bg-maroon-50 p-4 text-maroon">
+            {error}
+          </p>
+        ) : (
+          (message || state?.saved) && (
+            <p role="status" className="mb-5 rounded-xl bg-green-50 p-4 text-green">
+              {message || 'Offer saved.'}
+            </p>
+          )
+        )
+      }
+    >
+      {category && (editor === 'new' || selectedOffer) ? (
+        <OfferForm
+          form={form}
+          setForm={setForm}
+          categories={catalog.categories}
+          groups={catalog.groups}
+          busy={busy}
+          onSubmit={handleSave}
+          onCancel={() => navigate(back, { replace: true })}
+        />
+      ) : section === 'groups' || section === 'categories' ? (
+        <CatalogSettings catalog={catalog} reload={refreshCatalog} groups={section === 'groups'} />
+      ) : (
+        <Link to="/admin">Back to overview</Link>
+      )}
+    </AdminWorkspace>
   );
 }
 
 function PageShell({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen bg-ivory pt-24">{children}</div>;
+  return (
+    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,#d5e8df,transparent_70%)] px-3 py-12">
+      <Link
+        to="/"
+        className="mx-auto flex w-fit items-center gap-2 font-serif text-2xl font-semibold text-green-dark"
+      >
+        <Flower2 />
+        Devas Unlimited
+      </Link>
+      {children}
+    </main>
+  );
 }
 
 function Loading({ text }: { text: string }) {
@@ -414,13 +404,11 @@ function AuthForm({
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
 }) {
   return (
-    <div className="mx-auto max-w-md px-4 py-14 sm:py-24">
+    <div className="screen-enter mx-auto max-w-md px-2 py-10">
       <div className="rounded-[2rem] bg-white p-7 shadow-cardHover sm:p-10">
-        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-maroon">
-          Private workspace
-        </p>
+        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-maroon">Admin dashboard</p>
         <h1 className="mt-4 font-serif text-4xl font-medium text-ink">
-          {authMode === 'sign-in' ? 'Sign in to manage content' : 'Create an editor account'}
+          {authMode === 'sign-in' ? 'Sign in' : 'Create an editor account'}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-ink/60">
           {authMode === 'sign-in'
@@ -493,60 +481,18 @@ function AccessDenied({ email, onSignOut, busy }: { email: string; onSignOut: ()
   );
 }
 
-function OfferList({
-  offers,
-  selectedId,
-  onEdit,
-  onDelete,
+function CatalogSettings({
+  catalog,
+  reload,
+  groups,
 }: {
-  offers: Offer[];
-  selectedId: string;
-  onEdit: (offer: Offer) => void;
-  onDelete: (offer: Offer) => void;
+  catalog: Catalog;
+  reload: () => Promise<void>;
+  groups: boolean;
 }) {
-  return (
-    <div className="mt-8 space-y-3">
-      {offers.map((offer) => (
-        <div
-          key={offer.id}
-          className={`flex items-center justify-between gap-4 rounded-2xl border bg-white p-4 shadow-sm transition ${selectedId === offer.id ? 'border-maroon' : 'border-black/[0.06]'}`}
-        >
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-ink">{offer.title}</p>
-            <p className="mt-1 flex items-center gap-2 text-xs text-ink/50">
-              <span className={`h-2 w-2 rounded-full ${offer.is_published ? 'bg-green' : 'bg-gold-dark'}`} />
-              {offer.is_published ? 'Published' : 'Draft'}
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1">
-            <button
-              type="button"
-              onClick={() => onEdit(offer)}
-              aria-label={`Edit ${offer.title}`}
-              className="rounded-lg p-2 text-ink/50 hover:bg-cream hover:text-maroon"
-            >
-              <Edit3 className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onDelete(offer)}
-              aria-label={`Delete ${offer.title}`}
-              className="rounded-lg p-2 text-ink/50 hover:bg-maroon-50 hover:text-maroon"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      ))}
-      {offers.length === 0 && <p className="rounded-2xl bg-white p-5 text-sm text-ink/60">No offers yet.</p>}
-    </div>
-  );
-}
-
-function CatalogSettings({ catalog, reload }: { catalog: Catalog; reload: () => Promise<void> }) {
-  const [id, setId] = useState('');
+  const items = groups ? catalog.groups : catalog.categories;
+  const [id, setId] = useState(items[0]?.id ?? '');
   const [status, setStatus] = useState('');
-  const items = [...catalog.categories, ...catalog.groups];
   const item = items.find((row) => row.id === id);
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -582,23 +528,38 @@ function CatalogSettings({ catalog, reload }: { catalog: Catalog; reload: () => 
     setStatus('Saved.');
   }
   return (
-    <details className="mt-6 rounded-2xl bg-white p-5 text-sm">
-      <summary className="cursor-pointer font-semibold text-green">
-        Manage categories and service groups
-      </summary>
-      <div className="mt-5 max-w-2xl">
-        <SelectField
-          label="Category or service group"
-          value={id}
-          onChange={(v) => {
-            setId(v);
-            setStatus('');
-          }}
-          options={[
-            { value: '', label: 'New service group' },
-            ...items.map((row) => ({ value: row.id, label: row.name })),
-          ]}
-        />
+    <div className="grid items-start gap-5 text-sm md:grid-cols-[minmax(190px,1fr)_2fr]">
+      <div className="space-y-1 rounded-2xl border bg-white p-3">
+        {items.map((row) => (
+          <button
+            key={row.id}
+            disabled={status === 'Saving...'}
+            onClick={() => {
+              setId(row.id);
+              setStatus('');
+            }}
+            aria-pressed={row.id === id}
+            className="block w-full rounded-lg px-4 py-3 text-left hover:bg-cream aria-pressed:bg-green-50 aria-pressed:text-green"
+          >
+            {row.name}
+            {!row.is_published && ' (hidden)'}
+          </button>
+        ))}
+        {groups && (
+          <button
+            disabled={status === 'Saving...'}
+            className="p-4 font-medium text-maroon"
+            onClick={() => {
+              setId('');
+              setStatus('');
+            }}
+          >
+            + New service group
+          </button>
+        )}
+      </div>
+      <div key={id} className="screen-enter rounded-2xl border bg-white p-6">
+        <h2 className="font-serif text-2xl font-semibold">{item?.name ?? 'New service group'}</h2>
         <form
           key={id}
           onSubmit={save}
@@ -639,7 +600,7 @@ function CatalogSettings({ catalog, reload }: { catalog: Catalog; reload: () => 
           <span role="status">{status}</span>
         </form>
       </div>
-    </details>
+    </div>
   );
 }
 
@@ -664,17 +625,49 @@ function OfferForm({
     setForm((current) => ({ ...current, [key]: value }));
   const selectedCategory = categories.find((category) => category.id === form.category_id);
   const serviceCategory = selectedCategory?.category_type === 'service';
+  const [tab, setTab] = useState('Basics');
+  const [validation, setValidation] = useState('');
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    function invalid(screen: string, message: string) {
+      setTab(screen);
+      setValidation(message);
+      window.scrollTo(0, 0);
+    }
+    if (!form.title.trim() || !selectedCategory)
+      return invalid('Basics', 'Enter a title and choose a category.');
+    if (serviceCategory && !form.service_group_id) return invalid('Basics', 'Choose a service group.');
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim()))
+      return invalid('Basics', 'Use lowercase letters, numbers and hyphens for the slug.');
+    if (!Number.isInteger(Number(form.sort_order)))
+      return invalid('Basics', 'Sort order must be a whole number.');
+    if (form.registration_url && !/^https:\/\/[^\s]+$/.test(form.registration_url.trim()))
+      return invalid('Booking', 'Registration links must begin with https://');
+    if (form.details.some((s) => !s.heading.trim()))
+      return invalid('Content', 'Add a heading to each section.');
+    setValidation('');
+    onSubmit(event);
+  }
   const changeSection = (index: number, patch: Partial<OfferDetailSection>) =>
     setForm((current) => ({
       ...current,
       details: current.details.map((section, i) => (i === index ? { ...section, ...patch } : section)),
     }));
   return (
-    <form onSubmit={onSubmit} className="rounded-[2rem] bg-white p-6 shadow-card sm:p-8">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-[0.7rem] uppercase tracking-[0.2em] text-maroon">Catalog editor</p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-ink">Offer details</h2>
+    <form noValidate onSubmit={submit} className="rounded-2xl border bg-white p-4 shadow-sm sm:p-8">
+      <div className="flex items-center justify-between gap-1 border-b">
+        <div className="flex text-xs font-medium sm:gap-5 sm:text-sm">
+          {['Basics', 'Booking', 'Content'].map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={tab === name}
+              onClick={() => setTab(name)}
+              className="border-b-2 border-transparent px-2 py-4 text-ink/60 transition-colors hover:text-green aria-pressed:border-maroon aria-pressed:text-maroon"
+            >
+              {name}
+            </button>
+          ))}
         </div>
         <button
           type="button"
@@ -685,139 +678,187 @@ function OfferForm({
           <X className="h-5 w-5" />
         </button>
       </div>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <Field label="Title" value={form.title} onChange={(v) => set('title', v)} required />
-        <Field label="Slug" value={form.slug} onChange={(v) => set('slug', v)} required />
-        <SelectField
-          label="Category"
-          value={form.category_id}
-          onChange={(v) => {
-            const type = categories.find((c) => c.id === v)?.category_type;
-            setForm((current) => ({
-              ...current,
-              category_id: v,
-              service_group_id: groups.find((g) => g.category_id === v)?.id ?? '',
-              delivery_mode:
-                type === 'service' ? serviceModes[0] : type === 'retreat' ? 'Offline only' : 'Online only',
-              location: '',
-            }));
-          }}
-          options={categories.map((category) => ({
-            value: category.id,
-            label: category.name,
-          }))}
-        />
-        {serviceCategory && (
-          <SelectField
-            label="Service group"
-            value={form.service_group_id}
-            onChange={(v) => set('service_group_id', v)}
-            options={[
-              {
-                value: '',
-                label: 'Choose a group',
-              },
-              ...groups
-                .filter((g) => g.category_id === form.category_id)
-                .map((group) => ({ value: group.id, label: group.name })),
-            ]}
-          />
-        )}
-        <Field label="Summary" value={form.summary} onChange={(v) => set('summary', v)} wide />
-        <TextArea label="Description" value={form.description} onChange={(v) => set('description', v)} wide />
-        {serviceCategory ? (
-          <SelectField
-            label="Delivery mode"
-            value={form.delivery_mode}
-            onChange={(v) => set('delivery_mode', v)}
-            options={serviceModes.map((value) => ({ value, label: value }))}
-          />
-        ) : (
-          <p className="text-sm text-green">{form.delivery_mode}</p>
-        )}
-        <p className="self-center text-sm text-green">
-          {serviceCategory ? 'Individual person' : 'Community gathering'}
+      {validation && (
+        <p role="alert" className="mt-4 text-sm text-maroon">
+          {validation}
         </p>
-        <Field label="Location" value={form.location} onChange={(v) => set('location', v)} />
-        <Field label="Duration" value={form.duration_text} onChange={(v) => set('duration_text', v)} />
-        <Field
-          label="Within India price"
-          value={form.domestic_price}
-          onChange={(v) => set('domestic_price', v)}
-        />
-        <Field
-          label="International price"
-          value={form.international_price}
-          onChange={(v) => set('international_price', v)}
-        />
-        <Field label="Image URL" value={form.image_url} onChange={(v) => set('image_url', v)} wide />
-        <Field
-          label="Registration URL (HTTPS, or leave blank for email)"
-          value={form.registration_url}
-          onChange={(v) => set('registration_url', v)}
-          wide
-        />
-        <Field label="Sort order" value={form.sort_order} onChange={(v) => set('sort_order', v)} />
-        <label className="flex items-center gap-3 self-end pb-2 text-sm text-ink">
+      )}
+      <div key={tab} className="screen-enter mt-6 grid gap-4 sm:grid-cols-2">
+        {tab === 'Basics' && (
+          <>
+            <Field
+              label="Title"
+              value={form.title}
+              onChange={(title) => {
+                const slug = (text: string) =>
+                  text
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-|-$/g, '');
+                setForm({
+                  ...form,
+                  title,
+                  slug: !form.id && form.slug === slug(form.title) ? slug(title) : form.slug,
+                });
+              }}
+              required
+            />
+            <Field label="Slug" value={form.slug} onChange={(v) => set('slug', v)} required />
+            <SelectField
+              label="Category"
+              value={form.category_id}
+              onChange={(v) => {
+                const type = categories.find((c) => c.id === v)?.category_type;
+                setForm((current) => ({
+                  ...current,
+                  category_id: v,
+                  service_group_id: groups.find((g) => g.category_id === v)?.id ?? '',
+                  delivery_mode:
+                    type === 'service'
+                      ? serviceModes[0]
+                      : type === 'retreat'
+                        ? 'Offline only'
+                        : 'Online only',
+                  location: '',
+                }));
+              }}
+              options={categories.map((category) => ({
+                value: category.id,
+                label: category.name,
+              }))}
+            />
+            {serviceCategory && (
+              <SelectField
+                label="Service group"
+                value={form.service_group_id}
+                onChange={(v) => set('service_group_id', v)}
+                options={[
+                  {
+                    value: '',
+                    label: 'Choose a group',
+                  },
+                  ...groups
+                    .filter((g) => g.category_id === form.category_id)
+                    .map((group) => ({ value: group.id, label: group.name })),
+                ]}
+              />
+            )}
+            <Field label="Summary" value={form.summary} onChange={(v) => set('summary', v)} wide />
+            <TextArea
+              label="Description"
+              value={form.description}
+              onChange={(v) => set('description', v)}
+              wide
+            />
+            <Field label="Image URL" value={form.image_url} onChange={(v) => set('image_url', v)} wide />
+            <Field label="Sort order" value={form.sort_order} onChange={(v) => set('sort_order', v)} />
+          </>
+        )}
+        {tab === 'Booking' && (
+          <>
+            <h2 className="font-serif text-2xl font-semibold sm:col-span-2">Delivery and pricing</h2>
+            {serviceCategory ? (
+              <SelectField
+                label="Delivery mode"
+                value={form.delivery_mode}
+                onChange={(v) => set('delivery_mode', v)}
+                options={serviceModes.map((value) => ({ value, label: value }))}
+              />
+            ) : (
+              <p className="text-sm text-green">{form.delivery_mode}</p>
+            )}
+            <p className="self-center text-sm text-green">
+              {serviceCategory ? 'Individual person' : 'Community gathering'}
+            </p>
+            <Field label="Location" value={form.location} onChange={(v) => set('location', v)} />
+            <Field label="Duration" value={form.duration_text} onChange={(v) => set('duration_text', v)} />
+            <Field
+              label="Within India price"
+              value={form.domestic_price}
+              onChange={(v) => set('domestic_price', v)}
+            />
+            <Field
+              label="International price"
+              value={form.international_price}
+              onChange={(v) => set('international_price', v)}
+            />
+            <Field
+              label="Registration URL (HTTPS, or leave blank for email)"
+              value={form.registration_url}
+              onChange={(v) => set('registration_url', v)}
+              wide
+            />
+          </>
+        )}
+        {tab === 'Content' && (
+          <div className="space-y-3 sm:col-span-2">
+            <h3 className="font-serif text-2xl font-semibold">Detail sections</h3>
+            {form.details.map((section, i) => (
+              <details
+                key={i}
+                className="space-y-3 rounded-xl border p-4"
+                ref={(el) => {
+                  if (el && !section.heading) el.open = true;
+                }}
+              >
+                <summary className="cursor-pointer text-sm font-medium">
+                  {i + 1}. {section.heading || 'New section'}
+                </summary>
+                <Field
+                  label="Heading"
+                  required
+                  value={section.heading}
+                  onChange={(heading) => changeSection(i, { heading })}
+                />
+                <TextArea label="Body" value={section.body} onChange={(body) => changeSection(i, { body })} />
+                <TextArea
+                  label="Bullet points (one per line)"
+                  value={section.bullets.join('\n')}
+                  onChange={(v) => changeSection(i, { bullets: v.split('\n') })}
+                />
+                <button
+                  type="button"
+                  className="text-sm text-maroon"
+                  onClick={() => setForm({ ...form, details: form.details.filter((_, j) => j !== i) })}
+                >
+                  Remove section
+                </button>
+              </details>
+            ))}
+            <button
+              type="button"
+              className="text-sm font-semibold text-green"
+              onClick={() =>
+                setForm({ ...form, details: [...form.details, { heading: '', body: '', bullets: [] }] })
+              }
+            >
+              + Add section
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="sticky bottom-0 mt-7 flex flex-wrap items-center justify-end gap-3 border-t bg-white/95 py-4 backdrop-blur">
+        <label className="mr-auto flex w-full items-center gap-2 text-sm text-ink sm:w-auto">
           <input
             type="checkbox"
             checked={form.is_published}
             onChange={(e) => set('is_published', e.target.checked)}
             className="h-4 w-4 accent-maroon"
-          />{' '}
-          Published{' '}
-          <span className="text-ink/40">
-            {form.is_published ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-          </span>
+          />
+          Published
+          {form.is_published ? <Eye size={16} /> : <EyeOff size={16} />}
         </label>
-        <div className="space-y-5 sm:col-span-2">
-          <h3 className="font-serif text-2xl font-semibold">Detail sections</h3>
-          {form.details.map((section, i) => (
-            <fieldset key={i} className="space-y-3 rounded-xl border p-4">
-              <Field
-                label="Heading"
-                required
-                value={section.heading}
-                onChange={(heading) => changeSection(i, { heading })}
-              />
-              <TextArea label="Body" value={section.body} onChange={(body) => changeSection(i, { body })} />
-              <TextArea
-                label="Bullet points (one per line)"
-                value={section.bullets.join('\n')}
-                onChange={(v) => changeSection(i, { bullets: v.split('\n') })}
-              />
-              <button
-                type="button"
-                className="text-sm text-maroon"
-                onClick={() => setForm({ ...form, details: form.details.filter((_, j) => j !== i) })}
-              >
-                Remove section
-              </button>
-            </fieldset>
-          ))}
-          <button
-            type="button"
-            className="text-sm font-semibold text-green"
-            onClick={() =>
-              setForm({ ...form, details: [...form.details, { heading: '', body: '', bullets: [] }] })
-            }
-          >
-            + Add section
-          </button>
-        </div>
-      </div>
-      <div className="mt-7 flex flex-wrap justify-end gap-3">
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-full border border-black/10 px-6 py-3 text-sm font-medium text-ink/65 hover:border-ink"
+          className="rounded-full border border-black/10 px-4 py-3 text-sm font-medium text-ink/65 hover:border-ink"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-full bg-maroon px-7 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-full bg-maroon px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
         >
           <Save className="h-4 w-4" />
           {busy ? 'Saving…' : 'Save offer'}

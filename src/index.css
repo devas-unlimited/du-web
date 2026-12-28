@@ -2,8 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+section[id] {
+  scroll-margin-top: 70px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen-enter {
+    animation: screen-enter 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@keyframes screen-enter {
+  from { opacity: .35; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 body {

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import offerings from '@/content/offerings.json';
+import { Link } from 'react-router-dom';
 
 export default function Offerings() {
   return (
@@ -29,8 +30,8 @@ export default function Offerings() {
             ];
             const heights = ['h-[26rem]', 'h-[26rem]', 'h-[22rem]'];
             return (
-              <a
-                href={item.href}
+              <Link
+                to={item.href}
                 key={item.id}
                 data-reveal={i === 1 ? 'right' : i === 2 ? 'up' : 'left'}
                 className={`group relative overflow-hidden rounded-[2rem] shadow-card transition-shadow duration-500 hover:shadow-cardHover ${spans[i]}`}
@@ -62,7 +63,7 @@ export default function Offerings() {
                     </span>
                   </div>
                 </div>
-              </a>
+              </Link>
             );
           })}
         </div>
