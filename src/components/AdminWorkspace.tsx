@@ -55,7 +55,7 @@ export default function AdminWorkspace({
   const navigation = [
     { path: '', name: 'Overview', icon: LayoutDashboard },
     ...catalog.categories.map((c) => ({ path: c.category_type, name: c.name, icon: icons[c.category_type] })),
-    { path: 'groups', name: 'Service groups', icon: FolderTree },
+    { path: 'groups', name: 'Groups', icon: FolderTree },
     { path: 'categories', name: 'Categories', icon: Tags },
   ];
   const current = navigation.find((item) => item.path === section);

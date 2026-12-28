@@ -134,10 +134,11 @@ export default function WhatWeOfferPage() {
               </p>
             </div>
 
-            {activeCategory?.category_type === 'service' ? (
+            {activeGroups.length > 0 && (
               <div className="space-y-16">
                 {activeGroups.map((group) => {
                   const groupOffers = activeOffers.filter((offer) => offer.service_group_id === group.id);
+                  if (!groupOffers.length && activeCategory?.category_type !== 'service') return null;
                   return (
                     <section key={group.id}>
                       <div className="mb-7 flex items-end justify-between gap-6 border-b border-black/10 pb-5">
@@ -169,14 +170,27 @@ export default function WhatWeOfferPage() {
                   );
                 })}
               </div>
-            ) : (
-              <div className="grid gap-6 md:grid-cols-2">
-                {activeOffers.map((offer) => (
-                  <OfferCard key={offer.id} offer={offer} label={activeCategory?.name} />
-                ))}
-              </div>
             )}
-            {!activeGroups.length && !activeOffers.length && <p>No offerings available right now.</p>}
+            {activeOffers.some((o) => !o.service_group_id) && (
+              <section className="mt-12">
+                {activeOffers.some((o) => o.service_group_id) && (
+                  <h3 className="mb-7 font-serif text-3xl font-semibold text-green">
+                    Other {activeCategory?.name}
+                  </h3>
+                )}
+                <div className="grid gap-6 md:grid-cols-2">
+                  {activeOffers
+                    .filter((o) => !o.service_group_id)
+                    .map((offer) => (
+                      <OfferCard key={offer.id} offer={offer} label={activeCategory?.name} />
+                    ))}
+                </div>
+              </section>
+            )}
+            {!activeOffers.length &&
+              (!activeGroups.length || activeCategory?.category_type !== 'service') && (
+                <p>No offerings available right now.</p>
+              )}
           </div>
         )}
       </main>

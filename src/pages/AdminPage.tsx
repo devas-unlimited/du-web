@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import AdminWorkspace from '@/components/AdminWorkspace';
 import type { Session } from '@supabase/supabase-js';
-import { Eye, EyeOff, Flower2, Save, X } from 'lucide-react';
+import { Eye, EyeOff, Flower2, Save, Trash2, X } from 'lucide-react';
 import {
   createOffer,
   deleteOffer,
@@ -181,7 +181,8 @@ export default function AdminPage() {
       setForm({
         ...emptyForm,
         category_id: category.id,
-        service_group_id: catalog?.groups.find((g) => g.category_id === category.id)?.id ?? '',
+        service_group_id:
+          section === 'service' ? (catalog?.groups.find((g) => g.category_id === category.id)?.id ?? '') : '',
         delivery_mode:
           section === 'service' ? serviceModes[0] : section === 'retreat' ? 'Offline only' : 'Online only',
       });
@@ -490,10 +491,39 @@ function CatalogSettings({
   reload: () => Promise<void>;
   groups: boolean;
 }) {
-  const items = groups ? catalog.groups : catalog.categories;
+  const [categoryId, setCategoryId] = useState(catalog.categories[0]?.id ?? '');
+  const items = groups ? catalog.groups.filter((g) => g.category_id === categoryId) : catalog.categories;
   const [id, setId] = useState(items[0]?.id ?? '');
   const [status, setStatus] = useState('');
   const item = items.find((row) => row.id === id);
+  const busy = status === 'Saving...' || status === 'Deleting...';
+  const linkedCount = catalog.offers.filter((o) => o.service_group_id === id).length;
+  const service = catalog.categories.find((c) => c.id === categoryId)?.category_type === 'service';
+
+  async function removeGroup() {
+    if (!groups || !item || linkedCount || busy) return;
+    if (!window.confirm(`Delete the empty group "${item.name}"? This cannot be undone.`)) return;
+    setStatus('Deleting...');
+    const { error } = await getSupabase()
+      .from('offer_service_groups')
+      .delete()
+      .eq('category_id', categoryId)
+      .eq('id', item.id)
+      .select('id')
+      .single();
+    if (error) {
+      setStatus(
+        error.code === '23503'
+          ? 'This group still has offers. Refresh and move them first.'
+          : 'Could not delete this group.',
+      );
+      return;
+    }
+    setId(items.find((row) => row.id !== item.id)?.id ?? '');
+    await reload();
+    setStatus('Group deleted.');
+  }
+
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -518,7 +548,7 @@ function CatalogSettings({
           .insert({
             ...fields,
             slug: String(data.get('slug')).trim(),
-            category_id: catalog.categories.find((c) => c.category_type === 'service')?.id ?? '',
+            category_id: categoryId,
           })
           .select('id')
           .single();
@@ -529,11 +559,30 @@ function CatalogSettings({
   }
   return (
     <div className="grid items-start gap-5 text-sm md:grid-cols-[minmax(190px,1fr)_2fr]">
+      {groups && (
+        <div className="flex flex-wrap gap-2 md:col-span-2" role="group" aria-label="Group category">
+          {catalog.categories.map((category) => (
+            <button
+              key={category.id}
+              disabled={busy}
+              aria-pressed={category.id === categoryId}
+              className="rounded-xl border bg-white px-4 py-3 font-medium hover:bg-cream aria-pressed:bg-green-dark aria-pressed:text-white"
+              onClick={() => {
+                setCategoryId(category.id);
+                setId(catalog.groups.find((g) => g.category_id === category.id)?.id ?? '');
+                setStatus('');
+              }}
+            >
+              {category.name}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="space-y-1 rounded-2xl border bg-white p-3">
         {items.map((row) => (
           <button
             key={row.id}
-            disabled={status === 'Saving...'}
+            disabled={busy}
             onClick={() => {
               setId(row.id);
               setStatus('');
@@ -547,19 +596,19 @@ function CatalogSettings({
         ))}
         {groups && (
           <button
-            disabled={status === 'Saving...'}
+            disabled={busy}
             className="p-4 font-medium text-maroon"
             onClick={() => {
               setId('');
               setStatus('');
             }}
           >
-            + New service group
+            + New group
           </button>
         )}
       </div>
-      <div key={id} className="screen-enter rounded-2xl border bg-white p-6">
-        <h2 className="font-serif text-2xl font-semibold">{item?.name ?? 'New service group'}</h2>
+      <div key={`${categoryId}:${id}`} className="screen-enter rounded-2xl border bg-white p-6">
+        <h2 className="font-serif text-2xl font-semibold">{item?.name ?? 'New group'}</h2>
         <form
           key={id}
           onSubmit={save}
@@ -591,12 +640,28 @@ function CatalogSettings({
             <input name="published" type="checkbox" defaultChecked={item?.is_published} /> Published (hiding
             this also hides its offers)
           </label>
-          <button
-            disabled={status === 'Saving...'}
-            className="w-fit rounded-full bg-maroon px-6 py-3 text-white"
-          >
-            Save {item ? 'changes' : 'group'}
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <button disabled={busy} className="w-fit rounded-full bg-maroon px-6 py-3 text-white">
+              Save {item ? 'changes' : 'group'}
+            </button>
+            {groups && item && (
+              <button
+                type="button"
+                onClick={removeGroup}
+                disabled={busy || linkedCount > 0}
+                className="inline-flex items-center gap-2 p-2 text-maroon disabled:opacity-50"
+              >
+                <Trash2 size={16} /> Delete group
+              </button>
+            )}
+          </div>
+          {groups && item && linkedCount > 0 && (
+            <p className="text-xs text-ink/70">
+              {linkedCount} linked {linkedCount === 1 ? 'offer' : 'offers'}.{' '}
+              {service ? 'Move' : 'Move or ungroup'} {linkedCount === 1 ? 'it' : 'them'} before deleting this
+              group.
+            </p>
+          )}
           <span role="status">{status}</span>
         </form>
       </div>
@@ -712,7 +777,8 @@ function OfferForm({
                 setForm((current) => ({
                   ...current,
                   category_id: v,
-                  service_group_id: groups.find((g) => g.category_id === v)?.id ?? '',
+                  service_group_id:
+                    type === 'service' ? (groups.find((g) => g.category_id === v)?.id ?? '') : '',
                   delivery_mode:
                     type === 'service'
                       ? serviceModes[0]
@@ -727,22 +793,23 @@ function OfferForm({
                 label: category.name,
               }))}
             />
-            {serviceCategory && (
-              <SelectField
-                label="Service group"
-                value={form.service_group_id}
-                onChange={(v) => set('service_group_id', v)}
-                options={[
-                  {
-                    value: '',
-                    label: 'Choose a group',
-                  },
-                  ...groups
-                    .filter((g) => g.category_id === form.category_id)
-                    .map((group) => ({ value: group.id, label: group.name })),
-                ]}
-              />
-            )}
+            <SelectField
+              label={serviceCategory ? 'Service group' : 'Group (optional)'}
+              value={form.service_group_id}
+              onChange={(v) => set('service_group_id', v)}
+              options={[
+                {
+                  value: '',
+                  label: serviceCategory ? 'Choose a group' : 'Ungrouped',
+                },
+                ...groups
+                  .filter((g) => g.category_id === form.category_id)
+                  .map((group) => ({
+                    value: group.id,
+                    label: group.name + (group.is_published ? '' : ' (hidden)'),
+                  })),
+              ]}
+            />
             <Field label="Summary" value={form.summary} onChange={(v) => set('summary', v)} wide />
             <TextArea
               label="Description"
