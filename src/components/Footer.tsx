@@ -18,7 +18,7 @@ export default function Footer() {
         {/* top row: brand + newsletter-like CTA */}
         <div data-reveal="fade" className="flex flex-col justify-between gap-10 border-b border-white/10 pb-14 lg:flex-row lg:items-center">
           <div className="max-w-md">
-            <a href="#home" className="inline-flex items-center gap-4">
+            <a href="/" className="inline-flex items-center gap-4">
               <img src={site.logo} alt="Devas Unlimited" className="h-14 w-auto rounded-full bg-white/95 p-1.5" />
               <span className="font-serif text-2xl font-semibold">Devas Unlimited</span>
             </a>
@@ -124,7 +124,7 @@ export default function Footer() {
             Crafted with <Heart className="h-3 w-3 text-maroon-light" /> and pure intention
           </p>
           <a
-            href="#home"
+            href="#"
             aria-label="Back to top"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold"
           >

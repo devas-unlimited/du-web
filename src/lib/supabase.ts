@@ -1,0 +1,98 @@
+import { createClient } from '@supabase/supabase-js';
+
+export type Database = {
+  public: {
+    Views: Record<never, never>;
+    Functions: Record<never, never>;
+    Tables: {
+      offer_categories: {
+        Relationships: [];
+        Row: {
+          id: string;
+          slug: string;
+          name: string;
+          description: string;
+          category_type: 'service' | 'retreat' | 'event';
+          delivery_mode: string;
+          sort_order: number;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<
+          Database['public']['Tables']['offer_categories']['Row'],
+          'id' | 'created_at' | 'updated_at'
+        >;
+        Update: Partial<Database['public']['Tables']['offer_categories']['Insert']>;
+      };
+      offer_service_groups: {
+        Relationships: [];
+        Row: {
+          id: string;
+          category_id: string;
+          slug: string;
+          name: string;
+          description: string;
+          sort_order: number;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<
+          Database['public']['Tables']['offer_service_groups']['Row'],
+          'id' | 'created_at' | 'updated_at'
+        >;
+        Update: Partial<Database['public']['Tables']['offer_service_groups']['Insert']>;
+      };
+      offers: {
+        Relationships: [];
+        Row: {
+          id: string;
+          category_id: string;
+          service_group_id: string | null;
+          slug: string;
+          title: string;
+          summary: string;
+          description: string;
+          delivery_mode: string;
+          audience: string;
+          location: string;
+          duration_text: string;
+          domestic_price: string;
+          international_price: string;
+          image_url: string;
+          registration_url: string;
+          details: unknown;
+          sort_order: number;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['offers']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['offers']['Insert']>;
+      };
+      admin_access: {
+        Relationships: [];
+        Row: {
+          user_id: string;
+          role: 'admin' | 'editor';
+          is_active: boolean;
+          created_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['admin_access']['Row'], 'created_at'>;
+        Update: Partial<Database['public']['Tables']['admin_access']['Insert']>;
+      };
+    };
+  };
+};
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+export const configured = Boolean(supabaseUrl && supabaseAnonKey);
+const client = configured ? createClient<Database>(supabaseUrl, supabaseAnonKey) : null;
+
+export function getSupabase() {
+  if (!client) throw new Error('Supabase is not configured.');
+  return client;
+}

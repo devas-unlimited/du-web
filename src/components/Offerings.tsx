@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import offerings from '@/content/offerings.json';
 
@@ -30,7 +29,8 @@ export default function Offerings() {
             ];
             const heights = ['h-[26rem]', 'h-[26rem]', 'h-[22rem]'];
             return (
-              <article
+              <a
+                href={item.href}
                 key={item.id}
                 data-reveal={i === 1 ? 'right' : i === 2 ? 'up' : 'left'}
                 className={`group relative overflow-hidden rounded-[2rem] shadow-card transition-shadow duration-500 hover:shadow-cardHover ${spans[i]}`}
@@ -62,7 +62,7 @@ export default function Offerings() {
                     </span>
                   </div>
                 </div>
-              </article>
+              </a>
             );
           })}
         </div>

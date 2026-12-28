@@ -5,7 +5,7 @@
     "alt": "Peaceful spiritual landscape representing retreats and self discovery at Devas Unlimited",
     "title": "Spiritual Retreats, Self Discovery programs",
     "subtitle": "Guided by the wisdom of Devas and Ascended Masters — everything you need to turn inward.",
-    "cta": { "label": "Explore Offerings", "href": "#offerings" }
+    "cta": { "label": "Explore Offerings", "href": "/what-we-offer" }
   },
   {
     "id": "hero-2",
@@ -13,7 +13,7 @@
     "alt": "Vietnam retreat karst bay travel journal",
     "title": "Vietnam Retreat",
     "subtitle": "Experience the beauty of Vietnam through a soulful journey of self-discovery, serenity, and spiritual connection. More details coming soon!",
-    "cta": { "label": "Learn More", "href": "#offerings" }
+    "cta": { "label": "Learn More", "href": "/what-we-offer?category=retreat" }
   },
   {
     "id": "hero-3",

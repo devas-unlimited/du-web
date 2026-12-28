@@ -10,17 +10,17 @@ type NavItem = {
   mega?: { title: string; description: string; href: string }[];
 };
 
-export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+export default function Header({ solid = false }) {
+  const [scrolled, setScrolled] = useState(solid);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMega, setOpenMega] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(solid || window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [solid]);
 
   const navItems = site.nav as NavItem[];
 
@@ -42,7 +42,7 @@ export default function Header() {
             scrolled ? 'py-2.5' : 'py-4'
           }`}
         >
-          <a href="#home" className="flex items-center" aria-label="Devas Unlimited home">
+          <a href="/" className="flex items-center" aria-label="Devas Unlimited home">
             <img
               src={site.logo}
               alt="Devas Unlimited"
@@ -107,7 +107,7 @@ export default function Header() {
             ))}
             <Magnetic>
               <a
-                href="#contact"
+                href="/#contact"
                 className="ml-3 inline-flex items-center rounded-full bg-maroon px-6 py-2.5 text-[0.83rem] font-semibold text-white shadow-card transition-colors duration-300 hover:bg-maroon-dark"
               >
                 Get Started
@@ -199,7 +199,7 @@ export default function Header() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                href="#contact"
+                href="/#contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-6 block rounded-full bg-maroon py-4 text-center text-sm font-semibold text-white"
               >

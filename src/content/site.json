@@ -10,44 +10,27 @@
   "nav": [
     {
       "label": "Home",
-      "href": "#home"
+      "href": "/"
     },
     {
-      "label": "Offerings",
-      "href": "#offerings",
-      "mega": [
-        {
-          "title": "Spiritual Retreats",
-          "description": "Sacred spaces for deep reflection and inner reconnection.",
-          "href": "#offerings"
-        },
-        {
-          "title": "Self Discovery Programs",
-          "description": "Personalized spiritual support for clarity and direction.",
-          "href": "#offerings"
-        },
-        {
-          "title": "Sacred Crystal Offerings",
-          "description": "Crystals selected with pure intention for your growth.",
-          "href": "#offerings"
-        }
-      ]
+      "label": "What We Offer",
+      "href": "/what-we-offer"
     },
     {
       "label": "Sacred Pairing",
-      "href": "#sacred-pairing"
+      "href": "/#sacred-pairing"
     },
     {
       "label": "Why Us",
-      "href": "#why-us"
+      "href": "/#why-us"
     },
     {
       "label": "Testimonials",
-      "href": "#testimonials"
+      "href": "/#testimonials"
     },
     {
       "label": "Contact",
-      "href": "#contact"
+      "href": "/#contact"
     }
   ],
   "footer": {
@@ -57,11 +40,11 @@
     "email": "hello@devasunlimited.com",
     "hours": "Mon – Sat · 10:00 AM – 6:00 PM",
     "quickLinks": [
-      { "label": "Home", "href": "#home" },
-      { "label": "Our Offerings", "href": "#offerings" },
-      { "label": "Sacred Pairing", "href": "#sacred-pairing" },
-      { "label": "Why Devas Unlimited", "href": "#why-us" },
-      { "label": "Testimonials", "href": "#testimonials" }
+      { "label": "Home", "href": "/" },
+      { "label": "What We Offer", "href": "/what-we-offer" },
+      { "label": "Sacred Pairing", "href": "/#sacred-pairing" },
+      { "label": "Why Devas Unlimited", "href": "/#why-us" },
+      { "label": "Testimonials", "href": "/#testimonials" }
     ],
     "social": [
       { "name": "Facebook", "href": "https://facebook.com", "icon": "facebook" },
