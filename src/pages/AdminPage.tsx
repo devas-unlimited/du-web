@@ -26,6 +26,7 @@ import { categoryIcons } from '@/lib/categoryIcons';
 
 const AdminBlog = lazy(() => import('@/components/AdminBlog'));
 const AdminShop = lazy(() => import('@/components/AdminShop'));
+const AdminUsers = lazy(() => import('@/components/AdminUsers'));
 
 const serviceModes = [
   'Online via Zoom',
@@ -39,7 +40,7 @@ const categoryModes = {
   retreat: 'Offline only',
   event: 'Online only',
 };
-const reservedCategoryPaths = ['groups', 'categories', 'blog', 'shop', 'service', 'retreat', 'event'].map(
+const reservedCategoryPaths = ['groups', 'categories', 'blog', 'shop', 'users', 'service', 'retreat', 'event'].map(
   (slug) => ({
     slug,
   }),
@@ -76,7 +77,8 @@ export default function AdminPage() {
   const back = state?.from || `/admin/${section}`;
   const [session, setSession] = useState<Session | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [role, setRole] = useState<'admin' | 'editor' | null>(null);
+  const isAdmin = role !== null;
   const [accessChecked, setAccessChecked] = useState(false);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [shop, setShop] = useState<ShopData | null>(null);
@@ -120,17 +122,17 @@ export default function AdminPage() {
   useEffect(() => {
     if (!session?.user.id) {
       setAccessChecked(!authLoading);
-      setIsAdmin(false);
+      setRole(null);
       return;
     }
     let mounted = true;
     setAccessChecked(false);
     fetchAdminAccess(session.user.id)
       .then((access) => {
-        if (mounted) setIsAdmin(Boolean(access?.is_active));
+        if (mounted) setRole(access?.is_active ? access.role : null);
       })
       .catch(() => {
-        if (mounted) setIsAdmin(false);
+        if (mounted) setRole(null);
       })
       .finally(() => {
         if (mounted) setAccessChecked(true);
@@ -387,6 +389,7 @@ export default function AdminPage() {
     <AdminWorkspace
       catalog={catalog}
       section={section}
+      manageUsers={role === 'admin'}
       editor={editor}
       email={session.user.email ?? ''}
       onSignOut={handleSignOut}
@@ -407,7 +410,9 @@ export default function AdminPage() {
         )
       }
     >
-      {section === 'blog' ? (
+      {section === 'users' ? (
+        role === 'admin' ? <AdminUsers /> : <p>Only administrators can manage users.</p>
+      ) : section === 'blog' ? (
         <AdminBlog key={pathname} editor={editor} />
       ) : section === 'shop' && !shop ? (
         !error && <Loading text="Loading shop…" />

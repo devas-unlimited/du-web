@@ -17,6 +17,7 @@ import {
   ShoppingBag,
   Tags,
   Trash2,
+  Users,
   X,
 } from 'lucide-react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
@@ -32,6 +33,7 @@ const action =
 type Props = {
   catalog: Catalog;
   section: string;
+  manageUsers: boolean;
   editor?: string;
   email: string;
   busy: boolean;
@@ -45,6 +47,7 @@ type Props = {
 export default function AdminWorkspace({
   catalog,
   section,
+  manageUsers,
   editor,
   email,
   busy,
@@ -58,6 +61,7 @@ export default function AdminWorkspace({
   const [menu, setMenu] = useState(false);
   const category = catalog.categories.find((c) => categoryKey(c) === section);
   const overview = { path: '', name: 'Overview', icon: LayoutDashboard };
+  const users = { path: 'users', name: 'Users', icon: Users };
   const blog = [
     { path: 'blog', name: 'All posts', icon: BookOpen },
     { path: 'blog/new', name: 'New post', icon: SquarePen },
@@ -79,7 +83,7 @@ export default function AdminWorkspace({
     icon: categoryIcon(c),
   }));
   const shopView = shopNav.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
-  const current = [overview, ...offerings, ...management].find((item) => item.path === section);
+  const current = [overview, users, ...offerings, ...management].find((item) => item.path === section);
   const blogView = blog.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
   const title =
     section === 'blog'
@@ -136,6 +140,7 @@ export default function AdminWorkspace({
         <div className={`${menu ? 'flex' : 'hidden'} flex-1 flex-col px-4 pb-5 lg:flex`}>
           <nav aria-label="Admin navigation">
             {navLink(overview)}
+            {manageUsers && navLink(users)}
             <section aria-labelledby="offerings-heading" className="mt-5 border-t border-white/15 pt-5">
               <h2
                 id="offerings-heading"

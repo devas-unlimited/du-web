@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 import FloatingAppButton from '@/components/FloatingAppButton';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { AccountContext, useAccountSession } from '@/hooks/useAccount';
 import { lazy, Suspense, useEffect } from 'react';
 import { ScrollRestoration, useLocation } from 'react-router-dom';
 
@@ -16,13 +17,15 @@ const Admin = lazy(() => import('@/pages/AdminPage'));
 const Catalog = lazy(() => import('@/pages/WhatWeOfferPage'));
 const Blog = lazy(() => import('@/pages/BlogPage'));
 const Shop = lazy(() => import('@/pages/ShopPage'));
+const Account = lazy(() => import('@/pages/AccountPage'));
 
 function App() {
+  const user = useAccountSession();
   return (
-    <>
+    <AccountContext.Provider value={user}>
       <ScrollRestoration />
       <Pages />
-    </>
+    </AccountContext.Provider>
   );
 }
 
@@ -31,7 +34,8 @@ function Pages() {
   const admin = /^\/admin(\/|$)/.test(path);
   const blog = /^\/blog(\/|$)/.test(path);
   const shop = /^\/shop(\/|$)/.test(path);
-  if (!admin && !blog && !shop && !/^\/what-we-offer(\/|$)/.test(path)) return <Home />;
+  const account = /^\/account\/?$/.test(path);
+  if (!admin && !account && !blog && !shop && !/^\/what-we-offer(\/|$)/.test(path)) return <Home />;
   return (
     <>
       {!admin && <Header solid />}
@@ -54,6 +58,8 @@ function Pages() {
               </a>
             </main>
           )
+        ) : account ? (
+          <Account />
         ) : blog ? (
           <Blog key={path} />
         ) : shop ? (

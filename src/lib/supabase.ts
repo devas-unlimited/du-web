@@ -1,9 +1,30 @@
 import { createClient } from '@supabase/supabase-js';
 
+export type ProfileFields = { first_name: string; last_name: string; phone: string; place: string };
+export type Profile = ProfileFields & { user_id: string; completed_at: string; is_suspended: boolean };
+export type SiteUser = { [K in keyof ProfileFields]: string | null } & {
+  user_id: string;
+  email: string | null;
+  joined_at: string;
+  last_sign_in_at: string | null;
+  completed_at: string | null;
+  is_suspended: boolean;
+  staff_role: 'admin' | 'editor' | null;
+  total: number;
+};
+
 export type Database = {
   public: {
     Views: Record<never, never>;
     Functions: {
+      list_site_users: {
+        Args: { search_text: string; status_filter: string; page_offset: number };
+        Returns: SiteUser[];
+      };
+      set_profile_suspended: {
+        Args: { target_id: string; suspended: boolean };
+        Returns: undefined;
+      };
       reorder_shop: {
         Args: { ordered_ids: string[]; parent_category: string | null };
         Returns: undefined;
@@ -18,6 +39,12 @@ export type Database = {
       };
     };
     Tables: {
+      user_profiles: {
+        Relationships: [];
+        Row: Profile;
+        Insert: ProfileFields & { user_id: string };
+        Update: Partial<ProfileFields>;
+      };
       blog_posts: {
         Relationships: [];
         Row: {
@@ -161,7 +188,9 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const configured = Boolean(supabaseUrl && supabaseAnonKey);
-const client = configured ? createClient<Database>(supabaseUrl, supabaseAnonKey) : null;
+const client = configured ? createClient<Database>(supabaseUrl, supabaseAnonKey, {
+  auth: { flowType: 'pkce' },
+}) : null;
 
 export function getSupabase() {
   if (!client) throw new Error('Supabase is not configured.');

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 import site from '@/content/site.json';
 import { Magnetic } from '@/components/motion/Primitives';
+import { useAccountLabel } from '@/hooks/useAccount';
 
 type NavItem = {
   label: string;
@@ -12,6 +13,7 @@ type NavItem = {
 };
 
 export default function Header({ solid = false }) {
+  const accountLabel = useAccountLabel();
   const [scrolled, setScrolled] = useState(solid);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMega, setOpenMega] = useState<string | null>(null);
@@ -108,10 +110,10 @@ export default function Header({ solid = false }) {
             ))}
             <Magnetic>
               <Link
-                to="/#contact"
-                className="ml-3 inline-flex items-center rounded-full bg-maroon px-6 py-2.5 text-[0.83rem] font-semibold text-white shadow-card transition-colors duration-300 hover:bg-maroon-dark"
+                to="/account"
+                className="ml-3 inline-flex items-center whitespace-nowrap rounded-full bg-maroon px-5 py-2.5 text-[0.83rem] font-semibold text-white shadow-card transition-colors duration-300 hover:bg-maroon-dark"
               >
-                Get Started
+                {accountLabel}
               </Link>
             </Magnetic>
           </nav>
@@ -201,7 +203,7 @@ export default function Header({ solid = false }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <Link to="/#contact" onClick={() => setMobileOpen(false)} className="mt-6 block rounded-full bg-maroon py-4 text-center text-sm font-semibold text-white">Get Started</Link>
+                <Link to="/account" onClick={() => setMobileOpen(false)} className="mt-6 block rounded-full bg-maroon py-4 text-center text-sm font-semibold text-white">{accountLabel}</Link>
               </motion.div>
             </div>
           </motion.nav>

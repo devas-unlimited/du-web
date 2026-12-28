@@ -1,3 +1,20 @@
+## Google sign-in and member profiles
+
+1. Apply `20261228150000_user_profiles.sql` with the other migrations.
+2. In Google Cloud, create a **Web application** OAuth client. Add the website
+   origin and `http://localhost:5173` as JavaScript origins. Set the authorized
+   redirect URI to `https://heobmgeobjzstpbxbgod.supabase.co/auth/v1/callback`.
+3. In Supabase Authentication > Providers > Google, enable Google and enter the
+   client ID and secret there. Never add the Google secret to `VITE_*` or Git.
+4. In Authentication > URL Configuration set Site URL to the deployed origin
+   and allow `http://localhost:5173/account` and the deployed site's `/account`
+   URL. If the Google app is in testing, add your test accounts in Google Cloud.
+5. Sign in from `/account`, complete the four fields and sign out. Sign in again
+   in the same browser to verify you see your saved profile, not the form.
+
+Only active `admin` users can open `/admin/users`. Profile suspension prevents
+member edits; it does not ban a Supabase Auth identity or change staff roles.
+
 # What We Offer
 
 Without either environment variable, Vite runs the migrations in a temporary

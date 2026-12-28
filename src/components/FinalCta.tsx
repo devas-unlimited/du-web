@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import data from '@/content/finalCta.json';
 import { Magnetic, GoldParticles } from '@/components/motion/Primitives';
+import { useAccountLabel } from '@/hooks/useAccount';
 
 export default function FinalCta() {
   const imgRef = useRef<HTMLImageElement>(null);
+  const accountLabel = useAccountLabel();
 
   return (
     <section id="contact" className="relative overflow-hidden py-28 sm:py-40">
@@ -46,12 +48,12 @@ export default function FinalCta() {
           className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <Magnetic>
-            <a
-              href={data.primaryCta.href}
+            <Link
+              to="/account"
               className="inline-flex w-full items-center justify-center rounded-full bg-gold px-10 py-4 text-sm font-semibold text-ink shadow-cardHover transition-colors duration-300 hover:bg-gold-light sm:w-auto"
             >
-              {data.primaryCta.label}
-            </a>
+              {accountLabel}
+            </Link>
           </Magnetic>
           <Magnetic>
             <Link
