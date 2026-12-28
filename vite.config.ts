@@ -17,13 +17,6 @@ async function previewData() {
     }
     await db.exec('set role anon');
     const rows = async (table: string) => (await db.query(`select * from ${table} order by sort_order`)).rows;
-    const safeRows = async (table: string) => {
-      try {
-        return await rows(table);
-      } catch {
-        return [];
-      }
-    };
     return {
       catalog: {
         categories: await rows('offer_categories'),
@@ -31,8 +24,8 @@ async function previewData() {
         offers: await rows('offers'),
       },
       shop: {
-        categories: await safeRows('shop_categories'),
-        recordings: await safeRows('shop_recordings'),
+        categories: await rows('shop_categories'),
+        recordings: await rows('shop_recordings'),
       },
     };
   } finally {

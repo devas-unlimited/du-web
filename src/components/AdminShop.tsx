@@ -12,6 +12,7 @@ import {
 import { parseDetailSections, type OfferDetailSection } from '@/lib/catalog';
 import { uniqueSlug } from '@/lib/slug';
 import { getSupabase } from '@/lib/supabase';
+import SortableCatalogList from '@/components/SortableCatalogList';
 
 const emptyForm = {
   id: '',
@@ -53,7 +54,6 @@ export default function AdminShop({
   const { pathname } = useLocation();
   const editing = shop.recordings.find((r) => r.id === editor);
   const [form, setForm] = useState<FormState>(emptyForm);
-  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!editor || !shop.categories.length) return;
@@ -81,16 +81,15 @@ export default function AdminShop({
 
   async function handleSave(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSaving(true);
     setBusy(true);
     try {
       const slug = editing?.slug ?? uniqueSlug(form.title, shop.recordings, 'recording');
+      const siblings = shop.recordings.filter((row) => row.category_id === form.category_id);
       const payload: ShopRecordingInsert = {
-        ...basePayload,
-        sort_order: editing
-          ? editing.sort_order
-          : (shop.recordings[shop.recordings.length - 1]?.sort_order ?? 0) + 1,
-      };
+        sort_order:
+          editing?.category_id === form.category_id
+            ? editing.sort_order
+            : (siblings[siblings.length - 1]?.sort_order ?? 0) + 1,
         category_id: form.category_id,
         slug,
         title: form.title.trim(),
@@ -118,7 +117,6 @@ export default function AdminShop({
       onError(cause instanceof Error ? cause.message : 'Could not save this recording.');
       window.scrollTo(0, 0);
     } finally {
-      setSaving(false);
       setBusy(false);
     }
   }
@@ -137,10 +135,13 @@ export default function AdminShop({
     }
   }
 
-  async function reorder(ids: string[]) {
+  async function reorder(ids: string[], categoryId: string | null) {
     setBusy(true);
     try {
-      const { error } = await getSupabase().rpc('reorder_shop', { ordered_ids: ids });
+      const { error } = await getSupabase().rpc('reorder_shop', {
+        ordered_ids: ids,
+        parent_category: categoryId,
+      });
       if (error) throw error;
       await reload();
       onSaved('Order saved.');
@@ -152,7 +153,23 @@ export default function AdminShop({
   }
 
   if (editor === 'categories')
-    return <ShopCategories shop={shop} reload={reload} busy={busy} setBusy={setBusy} onError={onError} />;
+    return (
+      <ShopCategories
+        shop={shop}
+        reload={reload}
+        busy={busy}
+        setBusy={setBusy}
+        onError={onError}
+        onReorder={(ids) => reorder(ids, null)}
+      />
+    );
+
+  if (!shop.categories.length)
+    return (
+      <Link to="/admin/shop/categories" className="text-maroon underline">
+        Create a category before adding recordings
+      </Link>
+    );
 
   if (editor === 'new' || editing)
     return (
@@ -160,15 +177,13 @@ export default function AdminShop({
         form={form}
         setForm={setForm}
         categories={shop.categories}
-        busy={saving}
+        busy={busy}
         onSubmit={handleSave}
         onCancel={() => navigate('/admin/shop', { replace: true })}
       />
     );
 
-  const rows = [...shop.recordings].sort(
-    (a, b) => b.updated_at.localeCompare(a.updated_at) || (b.sort_order ?? 0) - (a.sort_order ?? 0),
-  );
+  const rows = shop.recordings.map((recording) => ({ ...recording, name: recording.title }));
 
   return (
     <div className="space-y-6">
@@ -189,57 +204,71 @@ export default function AdminShop({
       </div>
 
       {rows.length ? (
-        <ol className="divide-y divide-black/[.07] rounded-2xl border border-black/[.08] bg-white shadow-sm">
-          {rows.map((recording) => {
-            const category = shop.categories.find((c) => c.id === recording.category_id);
-            const status = !recording.is_published
-              ? 'Draft'
-              : !category?.is_published
-                ? 'Hidden'
-                : 'Published';
-            return (
-              <li
-                key={recording.id}
-                className="flex min-w-0 flex-1 items-center gap-1 px-2 py-4 hover:bg-cream sm:gap-5 sm:pr-6"
-              >
-                <Link
-                  className="min-w-0 flex-1 break-words px-2 text-sm font-medium hover:text-maroon"
-                  to={`/admin/shop/${recording.id}`}
-                  state={{ from: pathname }}
-                >
-                  {recording.title}
-                  <span className="mt-1 block text-xs font-normal text-ink/55">
-                    {category?.name ?? 'Uncategorised'} · {recording.media_type}
-                    {recording.duration_minutes ? ` · ${recording.duration_minutes} min` : ''}
-                  </span>
-                </Link>
-                <span
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                    status === 'Published' ? 'bg-green-50 text-green' : 'bg-gold-50 text-amber-900'
-                  }`}
-                >
-                  {status}
-                </span>
-                <Link
-                  to={`/admin/shop/${recording.id}`}
-                  state={{ from: pathname }}
-                  aria-label={`Edit ${recording.title}`}
-                  className="p-2 text-xs font-medium text-maroon hover:underline"
-                >
-                  Edit
-                </Link>
-                <button
-                  disabled={busy}
-                  onClick={() => handleDelete(recording)}
-                  aria-label={`Delete ${recording.title}`}
-                  className="rounded-lg p-2 text-ink/50 hover:bg-maroon-50 hover:text-maroon"
-                >
-                  <Trash2 size={16} />
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        shop.categories.map((category) => {
+          const items = rows.filter((row) => row.category_id === category.id);
+          if (!items.length) return null;
+          return (
+            <section
+              key={category.id}
+              className="divide-y divide-black/[.07] rounded-2xl border border-black/[.08] bg-white shadow-sm"
+            >
+              <h2 className="rounded-t-2xl bg-green-50 px-5 py-3 text-sm font-semibold text-green-dark">
+                {category.name} ({items.length})
+              </h2>
+              <SortableCatalogList items={items} busy={busy} onReorder={(ids) => reorder(ids, category.id)}>
+                {(recording) => {
+                  const status = !recording.is_published
+                    ? 'Draft'
+                    : !category?.is_published
+                      ? 'Hidden'
+                      : 'Published';
+                  return (
+                    <div
+                      key={recording.id}
+                      className="flex min-w-0 flex-1 items-center gap-1 px-2 py-4 hover:bg-cream sm:gap-5 sm:pr-6"
+                    >
+                      <Link
+                        className="min-w-0 flex-1 break-words px-2 text-sm font-medium hover:text-maroon"
+                        to={`/admin/shop/${recording.id}`}
+                        state={{ from: pathname }}
+                      >
+                        {recording.title}
+                        <span className="mt-1 block text-xs font-normal text-ink/55">
+                          {category?.name ?? 'Uncategorised'} · {recording.media_type}
+                          {recording.duration_minutes ? ` · ${recording.duration_minutes} min` : ''}
+                          {recording.buy_url ? ' · Checkout' : ' · Email enquiries'}
+                        </span>
+                      </Link>
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                          status === 'Published' ? 'bg-green-50 text-green' : 'bg-gold-50 text-amber-900'
+                        }`}
+                      >
+                        {status}
+                      </span>
+                      <Link
+                        to={`/admin/shop/${recording.id}`}
+                        state={{ from: pathname }}
+                        aria-label={`Edit ${recording.title}`}
+                        className="p-2 text-xs font-medium text-maroon hover:underline"
+                      >
+                        Edit
+                      </Link>
+                      <button
+                        disabled={busy}
+                        onClick={() => handleDelete(recording)}
+                        aria-label={`Delete ${recording.title}`}
+                        className="rounded-lg p-2 text-ink/50 hover:bg-maroon-50 hover:text-maroon"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  );
+                }}
+              </SortableCatalogList>
+            </section>
+          );
+        })
       ) : (
         <p className="rounded-2xl border bg-white p-8 text-center text-sm text-ink/60">
           No recordings yet. Add your first one.
@@ -276,9 +305,16 @@ function RecordingForm({
       window.scrollTo(0, 0);
     }
     if (!form.title.trim()) return invalid('Basics', 'Enter a title.');
-    if (form.buy_url && !/^https:\/\/[^\s]+$/.test(form.buy_url.trim()))
+    if (!form.category_id) return invalid('Basics', 'Select a category.');
+    if (
+      form.buy_url &&
+      (!/^https:\/\/[^\s]+$/.test(form.buy_url.trim()) || !URL.canParse(form.buy_url.trim()))
+    )
       return invalid('Pricing', 'Buy links must begin with https://');
-    if (form.image_url && !/^https:\/\/[^\s]+$/.test(form.image_url.trim()))
+    if (
+      form.image_url &&
+      (!/^https:\/\/[^\s]+$/.test(form.image_url.trim()) || !URL.canParse(form.image_url.trim()))
+    )
       return invalid('Basics', 'Image links must begin with https://');
     if (form.details.some((s) => !s.heading.trim()))
       return invalid('Content', 'Add a heading to each section.');
@@ -339,7 +375,10 @@ function RecordingForm({
               label="Category"
               value={form.category_id}
               onChange={(v) => set('category_id', v)}
-              options={categories.map((c) => ({ value: c.id, label: c.name + (c.is_published ? '' : ' (hidden)') }))}
+              options={categories.map((c) => ({
+                value: c.id,
+                label: c.name + (c.is_published ? '' : ' (hidden)'),
+              }))}
             />
             <SelectField
               label="Format"
@@ -361,7 +400,11 @@ function RecordingForm({
         {tab === 'Pricing' && (
           <>
             <Field label="Price (e.g. ₹1,499)" value={form.price_inr} onChange={(v) => set('price_inr', v)} />
-            <Field label="International price (e.g. $19)" value={form.price_usd} onChange={(v) => set('price_usd', v)} />
+            <Field
+              label="International price (e.g. $19)"
+              value={form.price_usd}
+              onChange={(v) => set('price_usd', v)}
+            />
             <Field
               label="Buy link (HTTPS payment page, or leave blank for email)"
               value={form.buy_url}
@@ -369,7 +412,8 @@ function RecordingForm({
               wide
             />
             <p className="text-xs leading-relaxed text-ink/55 sm:col-span-2">
-              The Buy button opens this link. Without a link, buyers are asked to email you.
+              Use a hosted checkout that handles payment and recording access. Never paste a private download
+              link here. Without checkout, visitors can enquire by email.
             </p>
           </>
         )}
@@ -469,8 +513,10 @@ function ShopCategories({
   busy,
   setBusy,
   onError,
+  onReorder,
 }: {
-  shop: { categories: ShopCategory[] };
+  shop: { categories: ShopCategory[]; recordings: ShopRecording[] };
+  onReorder: (ids: string[]) => Promise<void>;
   reload: () => Promise<void>;
   busy: boolean;
   setBusy: (value: boolean) => void;
@@ -503,49 +549,67 @@ function ShopCategories({
           })
           .select('id')
           .maybeSingle();
-    setBusy(false);
-    if (result.error) {
+    if (result.error || !result.data) {
+      setBusy(false);
       onError('Could not save this category. Refresh and try again.');
       return;
     }
-    await reload();
-    if (result.data) setId(result.data.id);
-    setStatus('Saved.');
+    try {
+      await reload();
+      setId(result.data.id);
+      setStatus('Saved.');
+    } catch {
+      onError('Category saved. Refresh to see the changes.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function remove() {
     if (!editing || busy) return;
-    const linked = shop.recordings?.filter((r) => r.category_id === editing.id).length ?? 0;
+    const linked = shop.recordings.some((r) => r.category_id === editing.id);
     if (linked) return setStatus('Move its recordings to another category before deleting this one.');
     if (!window.confirm(`Delete the category "${editing.name}"? This cannot be undone.`)) return;
     setBusy(true);
-    const { error } = await getSupabase().from('shop_categories').delete().eq('id', editing.id).select('id').single();
-    setBusy(false);
-    if (error) return setStatus('Could not delete this category.');
-    setId('');
-    await reload();
-    setStatus('Category deleted.');
+    const { error } = await getSupabase()
+      .from('shop_categories')
+      .delete()
+      .eq('id', editing.id)
+      .select('id')
+      .single();
+    try {
+      if (error) return setStatus('Could not delete this category.');
+      setId('');
+      await reload();
+      setStatus('Category deleted.');
+    } catch {
+      onError('Category deleted. Refresh to see the changes.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <div className="grid items-start gap-5 text-sm md:grid-cols-[minmax(190px,1fr)_2fr]">
       <div className="space-y-1 rounded-2xl border bg-white p-3">
-        {shop.categories.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              setId(category.id);
-              setStatus('');
-            }}
-            aria-pressed={category.id === id}
-            className="min-w-0 w-full break-words rounded-xl px-3 py-3 text-left hover:bg-cream aria-pressed:bg-green-dark aria-pressed:text-white"
-          >
-            {category.name}
-            {!category.is_published && ' (hidden)'}
-          </button>
-        ))}
+        <SortableCatalogList items={shop.categories} selectedId={id} busy={busy} onReorder={onReorder}>
+          {(category) => (
+            <button
+              key={category.id}
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setId(category.id);
+                setStatus('');
+              }}
+              aria-pressed={category.id === id}
+              className="min-w-0 w-full break-words rounded-xl px-3 py-3 text-left hover:bg-cream aria-pressed:bg-green-dark aria-pressed:text-white"
+            >
+              {category.name}
+              {!category.is_published && ' (hidden)'}
+            </button>
+          )}
+        </SortableCatalogList>
         <button
           disabled={busy}
           className="w-full p-4 text-left font-medium text-maroon"
@@ -577,7 +641,8 @@ function ShopCategories({
             />
           </label>
           <label>
-            <input name="published" type="checkbox" defaultChecked={editing?.is_published ?? true} /> Published
+            <input name="published" type="checkbox" defaultChecked={editing?.is_published ?? true} />{' '}
+            Published
           </label>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button disabled={busy} className="w-fit rounded-full bg-maroon px-6 py-3 text-white">

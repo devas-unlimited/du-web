@@ -39,9 +39,11 @@ const categoryModes = {
   retreat: 'Offline only',
   event: 'Online only',
 };
-const reservedCategoryPaths = ['groups', 'categories', 'blog', 'shop', 'service', 'retreat', 'event'].map((slug) => ({
-  slug,
-}));
+const reservedCategoryPaths = ['groups', 'categories', 'blog', 'shop', 'service', 'retreat', 'event'].map(
+  (slug) => ({
+    slug,
+  }),
+);
 
 const emptyForm = {
   id: '',
@@ -141,8 +143,22 @@ export default function AdminPage() {
   useEffect(() => {
     if (!isAdmin) return;
     refreshCatalog();
-    refreshShop();
   }, [isAdmin]);
+
+  useEffect(() => {
+    if (!isAdmin || section !== 'shop') return;
+    let current = true;
+    fetchShop(true)
+      .then((data) => {
+        if (current) setShop(data);
+      })
+      .catch(() => {
+        if (current) setError('Could not load the shop. Please refresh and try again.');
+      });
+    return () => {
+      current = false;
+    };
+  }, [isAdmin, section]);
 
   async function refreshCatalog() {
     try {
@@ -154,11 +170,8 @@ export default function AdminPage() {
   }
 
   async function refreshShop() {
-    try {
-      setShop(await fetchShop(true));
-    } catch {
-      setError('We could not load the shop content. Please refresh and try again.');
-    }
+    setShop(await fetchShop(true));
+    setError('');
   }
 
   async function handleAuthSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -358,7 +371,7 @@ export default function AdminPage() {
       </PageShell>
     );
 
-  if (!catalog || (section === 'shop' && !shop))
+  if (!catalog)
     return (
       <PageShell>
         {error ? (
@@ -388,7 +401,7 @@ export default function AdminPage() {
         ) : (
           (message || state?.saved) && (
             <p role="status" className="mb-5 rounded-xl bg-green-50 p-4 text-green">
-              {message || 'Offer saved.'}
+              {message || (section === 'shop' ? 'Recording saved.' : 'Offer saved.')}
             </p>
           )
         )
@@ -396,6 +409,8 @@ export default function AdminPage() {
     >
       {section === 'blog' ? (
         <AdminBlog key={pathname} editor={editor} />
+      ) : section === 'shop' && !shop ? (
+        !error && <Loading text="Loading shop…" />
       ) : section === 'shop' && shop ? (
         <AdminShop
           key={pathname}

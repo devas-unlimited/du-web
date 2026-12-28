@@ -56,7 +56,7 @@ export default function Header({ solid = false }) {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav className="hidden items-center gap-0.5 xl:flex">
             {navItems.map((item) => (
               <div key={item.label} className="group relative">
                 <Link
@@ -121,7 +121,7 @@ export default function Header({ solid = false }) {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setMobileOpen((v) => !v)}
-            className={`flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-colors duration-300 lg:hidden ${
+            className={`flex h-11 w-11 items-center justify-center rounded-full backdrop-blur-md transition-colors duration-300 xl:hidden ${
               scrolled ? 'bg-maroon-50 text-maroon' : 'bg-white/15 text-white'
             }`}
           >
@@ -138,7 +138,7 @@ export default function Header({ solid = false }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-0 -z-10 overflow-y-auto bg-white/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 top-0 -z-10 overflow-y-auto bg-white/95 backdrop-blur-2xl xl:hidden"
           >
             <div className="flex min-h-full flex-col justify-center gap-1 px-8 pb-12 pt-24">
               {navItems.map((item, i) => (

@@ -1,7 +1,7 @@
 import { Check, Clock3, Monitor, Music } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { ShopCategory, ShopRecording } from '@/lib/shop';
-import { formatDuration } from '@/lib/shop';
+import { formatDuration, purchaseLink } from '@/lib/shop';
 import { parseDetailSections } from '@/lib/catalog';
 import site from '@/content/site.json';
 
@@ -12,14 +12,12 @@ export default function ShopDetail({
   recording: ShopRecording;
   category?: ShopCategory;
 }) {
-  const buy = recording.buy_url?.startsWith('https://')
-    ? recording.buy_url
-    : `mailto:${site.footer.email}?subject=${encodeURIComponent(`Purchase: ${recording.title}`)}`;
+  const buy = purchaseLink(recording, site.footer.email);
   const sections = parseDetailSections(recording.details);
   const MediaIcon = recording.media_type === 'Audio' ? Music : Monitor;
 
   return (
-    <main key={recording.id} className="screen-enter bg-ivory pt-16">
+    <main key={recording.id} className="screen-enter bg-ivory pt-16 [overflow-wrap:anywhere]">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
         <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap gap-2 text-sm text-maroon">
           <Link to="/">Home</Link> /
@@ -29,7 +27,11 @@ export default function ShopDetail({
 
         <div className="overflow-hidden rounded-[2rem] bg-white shadow-cardHover">
           {recording.image_url && (
-            <img src={recording.image_url} alt={recording.title} className="h-56 w-full object-cover sm:h-80" />
+            <img
+              src={recording.image_url}
+              alt={recording.title}
+              className="h-56 w-full object-cover sm:h-80"
+            />
           )}
           <div className="p-7 sm:p-12">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-maroon">
@@ -45,14 +47,13 @@ export default function ShopDetail({
               {recording.summary}
             </p>
 
-            <div className="mt-9 grid gap-3 border-y border-black/10 py-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-9 grid gap-3 border-y border-black/10 py-5 sm:grid-cols-2">
               <Info icon={MediaIcon} label="Format" value={recording.media_type} />
               <Info
                 icon={Clock3}
                 label="Duration"
                 value={formatDuration(recording.duration_minutes) || 'Details on request'}
               />
-              <Info icon={Check} label="Access" value="Instant download after purchase" />
             </div>
 
             <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
@@ -60,24 +61,24 @@ export default function ShopDetail({
                 {recording.price_inr && (
                   <span className="font-serif text-4xl font-semibold text-green">{recording.price_inr}</span>
                 )}
-                {recording.price_usd && (
-                  <span className="text-lg text-ink/60">{recording.price_usd}</span>
-                )}
+                {recording.price_usd && <span className="text-lg text-ink/60">{recording.price_usd}</span>}
                 {!recording.price_inr && !recording.price_usd && (
-                  <span className="font-serif text-3xl font-semibold text-green">Price on request</span>
+                  <span className="font-serif text-3xl font-semibold text-green">{buy.price}</span>
                 )}
               </div>
               <a
-                href={buy}
+                href={buy.href}
                 className="inline-flex rounded-full bg-maroon px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
               >
-                Buy this recording
+                {buy.label}
               </a>
             </div>
 
             {recording.about && (
               <section className="mt-14">
-                <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">About this recording</h2>
+                <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
+                  About this recording
+                </h2>
                 <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-loose text-ink/70 sm:text-base">
                   {recording.about}
                 </p>
@@ -87,7 +88,9 @@ export default function ShopDetail({
             <div className="mt-12 space-y-12">
               {sections.map((section) => (
                 <section key={section.heading}>
-                  <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">{section.heading}</h2>
+                  <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
+                    {section.heading}
+                  </h2>
                   {section.body && (
                     <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-loose text-ink/70 sm:text-base">
                       {section.body}

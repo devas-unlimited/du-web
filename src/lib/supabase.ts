@@ -5,7 +5,7 @@ export type Database = {
     Views: Record<never, never>;
     Functions: {
       reorder_shop: {
-        Args: { ordered_ids: string[] };
+        Args: { ordered_ids: string[]; parent_category: string | null };
         Returns: undefined;
       };
       reorder_offers: {

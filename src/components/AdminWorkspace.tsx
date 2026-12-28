@@ -69,8 +69,9 @@ export default function AdminWorkspace({
     { path: 'groups', name: 'Groups', icon: FolderTree },
   ];
   const shopNav = [
-    { path: 'shop', name: 'Shop', icon: ShoppingBag },
-    { path: 'shop/categories', name: 'Shop categories', icon: Tags },
+    { path: 'shop', name: 'Recordings', icon: ShoppingBag },
+    { path: 'shop/new', name: 'New recording', icon: Plus },
+    { path: 'shop/categories', name: 'Categories', icon: Tags },
   ];
   const offerings = catalog.categories.map((c) => ({
     path: categoryKey(c),
@@ -97,7 +98,7 @@ export default function AdminWorkspace({
     return (
       <NavLink
         key={path}
-        end={!path || path === 'blog'}
+        end={!path || path === 'blog' || path === 'shop'}
         to={path ? `/admin/${path}` : '/admin'}
         onClick={() => setMenu(false)}
         className={({ isActive }) =>
@@ -183,7 +184,13 @@ export default function AdminWorkspace({
         <div className="flex items-center gap-2 text-ink/60">
           <Link to="/admin">Dashboard</Link>
           <ChevronRight size={14} />
-          {section === 'blog' ? <Link to="/admin/blog">Blog</Link> : current?.name}
+          {section === 'blog' ? (
+            <Link to="/admin/blog">Blog</Link>
+          ) : section === 'shop' ? (
+            <Link to="/admin/shop">Shop</Link>
+          ) : (
+            current?.name
+          )}
         </div>
         <a
           className="flex items-center gap-2 font-medium text-green"
