@@ -14,6 +14,7 @@ import {
   Menu,
   Plus,
   Search,
+  ShoppingBag,
   Tags,
   Trash2,
   X,
@@ -67,19 +68,26 @@ export default function AdminWorkspace({
     { path: 'categories', name: 'Categories', icon: Tags },
     { path: 'groups', name: 'Groups', icon: FolderTree },
   ];
+  const shopNav = [
+    { path: 'shop', name: 'Shop', icon: ShoppingBag },
+    { path: 'shop/categories', name: 'Shop categories', icon: Tags },
+  ];
   const offerings = catalog.categories.map((c) => ({
     path: categoryKey(c),
     name: c.name,
     icon: categoryIcon(c),
   }));
+  const shopView = shopNav.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
   const current = [overview, ...offerings, ...management].find((item) => item.path === section);
   const blogView = blog.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
   const title =
     section === 'blog'
       ? (blogView?.name ?? 'Edit post')
-      : editor
-        ? `${editor === 'new' ? 'New' : 'Edit'} ${category?.category_type ?? 'offer'}`
-        : (current?.name ?? 'Page not found');
+      : section === 'shop'
+        ? (shopView?.name ?? 'Edit recording')
+        : editor
+          ? `${editor === 'new' ? 'New' : 'Edit'} ${category?.category_type ?? 'offer'}`
+          : (current?.name ?? 'Page not found');
   useEffect(() => {
     document.title = `${title} | Devas Unlimited Admin`;
     setMenu(false);
@@ -146,6 +154,15 @@ export default function AdminWorkspace({
               </h2>
               <div className="space-y-1">{blog.map(navLink)}</div>
             </section>
+            <section aria-labelledby="shop-heading" className="mt-5 border-t border-white/15 pt-5">
+              <h2
+                id="shop-heading"
+                className="px-4 pb-3 text-[10px] font-medium uppercase tracking-[.2em] text-gold-light"
+              >
+                Shop
+              </h2>
+              <div className="space-y-1">{shopNav.map(navLink)}</div>
+            </section>
           </nav>
           <div className="mt-auto pt-10">
             <p className="truncate border-t border-white/15 px-3 pt-5 text-xs text-white/70" title={email}>
@@ -172,7 +189,7 @@ export default function AdminWorkspace({
           className="flex items-center gap-2 font-medium text-green"
           target="_blank"
           rel="noreferrer"
-          href={section === 'blog' ? '/blog' : '/what-we-offer'}
+          href={section === 'blog' ? '/blog' : section === 'shop' ? '/shop' : '/what-we-offer'}
         >
           View site <ExternalLink size={14} />
         </a>

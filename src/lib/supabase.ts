@@ -4,6 +4,10 @@ export type Database = {
   public: {
     Views: Record<never, never>;
     Functions: {
+      reorder_shop: {
+        Args: { ordered_ids: string[] };
+        Returns: undefined;
+      };
       reorder_offers: {
         Args: { ordered_ids: string[]; parent_category: string; parent_group: string | null };
         Returns: undefined;
@@ -97,6 +101,46 @@ export type Database = {
         };
         Insert: Omit<Database['public']['Tables']['offers']['Row'], 'id' | 'created_at' | 'updated_at'>;
         Update: Partial<Database['public']['Tables']['offers']['Insert']>;
+      };
+      shop_categories: {
+        Relationships: [];
+        Row: {
+          id: string;
+          slug: string;
+          name: string;
+          description: string;
+          sort_order: number;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['shop_categories']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['shop_categories']['Insert']>;
+      };
+      shop_recordings: {
+        Relationships: [];
+        Row: {
+          id: string;
+          category_id: string;
+          slug: string;
+          title: string;
+          subtitle: string;
+          summary: string;
+          about: string;
+          media_type: 'Video' | 'Audio';
+          duration_minutes: number;
+          price_inr: string;
+          price_usd: string;
+          image_url: string;
+          buy_url: string;
+          details: unknown;
+          sort_order: number;
+          is_published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['shop_recordings']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['shop_recordings']['Insert']>;
       };
       admin_access: {
         Relationships: [];

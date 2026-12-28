@@ -21,9 +21,11 @@ import {
 } from '@/lib/catalog';
 import { signInWithPassword, signOut, signUpWithPassword } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { fetchShop, type ShopData } from '@/lib/shop';
 import { categoryIcons } from '@/lib/categoryIcons';
 
 const AdminBlog = lazy(() => import('@/components/AdminBlog'));
+const AdminShop = lazy(() => import('@/components/AdminShop'));
 
 const serviceModes = [
   'Online via Zoom',
@@ -37,7 +39,7 @@ const categoryModes = {
   retreat: 'Offline only',
   event: 'Online only',
 };
-const reservedCategoryPaths = ['groups', 'categories', 'blog', 'service', 'retreat', 'event'].map((slug) => ({
+const reservedCategoryPaths = ['groups', 'categories', 'blog', 'shop', 'service', 'retreat', 'event'].map((slug) => ({
   slug,
 }));
 
@@ -75,6 +77,7 @@ export default function AdminPage() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [accessChecked, setAccessChecked] = useState(false);
   const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [shop, setShop] = useState<ShopData | null>(null);
   const category = catalog?.categories.find((c) => categoryKey(c) === section);
   const selectedOffer = catalog?.offers.find((o) => o.id === editor && o.category_id === category?.id);
   const [form, setForm] = useState<OfferFormState>(emptyForm);
@@ -138,6 +141,7 @@ export default function AdminPage() {
   useEffect(() => {
     if (!isAdmin) return;
     refreshCatalog();
+    refreshShop();
   }, [isAdmin]);
 
   async function refreshCatalog() {
@@ -146,6 +150,14 @@ export default function AdminPage() {
       setCatalog(await fetchCatalog(true));
     } catch {
       setError('We could not load the dashboard content. Please refresh and try again.');
+    }
+  }
+
+  async function refreshShop() {
+    try {
+      setShop(await fetchShop(true));
+    } catch {
+      setError('We could not load the shop content. Please refresh and try again.');
     }
   }
 
@@ -180,6 +192,7 @@ export default function AdminPage() {
       setPassword('');
       navigate('/admin', { replace: true });
       setCatalog(null);
+      setShop(null);
       setMessage('');
     } catch {
       setError('We could not sign out right now.');
@@ -345,7 +358,7 @@ export default function AdminPage() {
       </PageShell>
     );
 
-  if (!catalog)
+  if (!catalog || (section === 'shop' && !shop))
     return (
       <PageShell>
         {error ? (
@@ -383,6 +396,17 @@ export default function AdminPage() {
     >
       {section === 'blog' ? (
         <AdminBlog key={pathname} editor={editor} />
+      ) : section === 'shop' && shop ? (
+        <AdminShop
+          key={pathname}
+          shop={shop}
+          reload={refreshShop}
+          editor={editor}
+          busy={busy}
+          setBusy={setBusy}
+          onError={setError}
+          onSaved={(message) => setMessage(message)}
+        />
       ) : category && (editor === 'new' || selectedOffer) ? (
         <OfferForm
           form={form}

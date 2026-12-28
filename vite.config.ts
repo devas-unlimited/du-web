@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
-async function previewCatalog() {
+async function previewData() {
   const { PGlite } = await import('@electric-sql/pglite');
   const db = new PGlite();
   try {
@@ -17,10 +17,23 @@ async function previewCatalog() {
     }
     await db.exec('set role anon');
     const rows = async (table: string) => (await db.query(`select * from ${table} order by sort_order`)).rows;
+    const safeRows = async (table: string) => {
+      try {
+        return await rows(table);
+      } catch {
+        return [];
+      }
+    };
     return {
-      categories: await rows('offer_categories'),
-      groups: await rows('offer_service_groups'),
-      offers: await rows('offers'),
+      catalog: {
+        categories: await rows('offer_categories'),
+        groups: await rows('offer_service_groups'),
+        offers: await rows('offers'),
+      },
+      shop: {
+        categories: await safeRows('shop_categories'),
+        recordings: await safeRows('shop_recordings'),
+      },
     };
   } finally {
     await db.close();
@@ -30,8 +43,12 @@ async function previewCatalog() {
 export default defineConfig(async ({ mode }) => {
   const env = loadEnv(mode, process.cwd());
   const preview = !env.VITE_SUPABASE_URL && !env.VITE_SUPABASE_ANON_KEY;
+  const data = preview ? await previewData() : { catalog: null, shop: null };
   return {
-    define: { __CATALOG_PREVIEW__: JSON.stringify(preview ? await previewCatalog() : null) },
+    define: {
+      __CATALOG_PREVIEW__: JSON.stringify(data.catalog),
+      __SHOP_PREVIEW__: JSON.stringify(data.shop),
+    },
     plugins: [react()],
     resolve: {
       alias: {

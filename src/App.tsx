@@ -15,6 +15,7 @@ import { ScrollRestoration, useLocation } from 'react-router-dom';
 const Admin = lazy(() => import('@/pages/AdminPage'));
 const Catalog = lazy(() => import('@/pages/WhatWeOfferPage'));
 const Blog = lazy(() => import('@/pages/BlogPage'));
+const Shop = lazy(() => import('@/pages/ShopPage'));
 
 function App() {
   return (
@@ -29,7 +30,8 @@ function Pages() {
   const { pathname: path } = useLocation();
   const admin = /^\/admin(\/|$)/.test(path);
   const blog = /^\/blog(\/|$)/.test(path);
-  if (!admin && !blog && !/^\/what-we-offer(\/|$)/.test(path)) return <Home />;
+  const shop = /^\/shop(\/|$)/.test(path);
+  if (!admin && !blog && !shop && !/^\/what-we-offer(\/|$)/.test(path)) return <Home />;
   return (
     <>
       {!admin && <Header solid />}
@@ -54,6 +56,8 @@ function Pages() {
           )
         ) : blog ? (
           <Blog key={path} />
+        ) : shop ? (
+          <Shop key={path} />
         ) : (
           <Catalog />
         )}
