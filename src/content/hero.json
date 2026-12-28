@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hero-1",
+    "image": "https://devasunlimited.com/wp-content/uploads/2026/03/ChatGPT-Image-herobanner.webp",
+    "alt": "Peaceful spiritual landscape representing retreats and self discovery at Devas Unlimited",
+    "title": "Spiritual Retreats, Self Discovery programs",
+    "subtitle": "Guided by the wisdom of Devas and Ascended Masters — everything you need to turn inward.",
+    "cta": { "label": "Explore Offerings", "href": "#offerings" }
+  },
+  {
+    "id": "hero-2",
+    "image": "https://devasunlimited.com/wp-content/uploads/2026/10/Vietnam-Retreat_-Karst-Bay-Travel-Journal.png",
+    "alt": "Vietnam retreat karst bay travel journal",
+    "title": "Vietnam Retreat",
+    "subtitle": "Experience the beauty of Vietnam through a soulful journey of self-discovery, serenity, and spiritual connection. More details coming soon!",
+    "cta": { "label": "Learn More", "href": "#offerings" }
+  },
+  {
+    "id": "hero-3",
+    "image": "https://images.pexels.com/photos/2730217/pexels-photo-2730217.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "alt": "A monk in silhouette prays peacefully at sunrise with mountains in the background",
+    "title": "Guided by the Devas",
+    "subtitle": "Sincere guidance, sacred intention and a space to turn inward — with clarity, care and integrity.",
+    "cta": { "label": "Why Devas Unlimited", "href": "#why-us" }
+  }
+]

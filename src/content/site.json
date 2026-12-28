@@ -1,0 +1,77 @@
+{
+  "topBar": {
+    "whatsapp": {
+      "label": "WhatsApp Support",
+      "href": "https://wa.me/919999999999"
+    },
+    "location": "Seegehalli, Bengaluru, India"
+  },
+  "logo": "https://devasunlimited.com/wp-content/uploads/2020/03/Devas-Unlimited-Logo.png",
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "label": "Offerings",
+      "href": "#offerings",
+      "mega": [
+        {
+          "title": "Spiritual Retreats",
+          "description": "Sacred spaces for deep reflection and inner reconnection.",
+          "href": "#offerings"
+        },
+        {
+          "title": "Self Discovery Programs",
+          "description": "Personalized spiritual support for clarity and direction.",
+          "href": "#offerings"
+        },
+        {
+          "title": "Sacred Crystal Offerings",
+          "description": "Crystals selected with pure intention for your growth.",
+          "href": "#offerings"
+        }
+      ]
+    },
+    {
+      "label": "Sacred Pairing",
+      "href": "#sacred-pairing"
+    },
+    {
+      "label": "Why Us",
+      "href": "#why-us"
+    },
+    {
+      "label": "Testimonials",
+      "href": "#testimonials"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "footer": {
+    "blurb": "A sincere space for inner work — spiritual retreats, self discovery programs and sacred crystal offerings, guided with integrity and pure intention.",
+    "address": "Seegehalli, Bengaluru, India",
+    "phone": "+91 99999 99999",
+    "email": "hello@devasunlimited.com",
+    "hours": "Mon – Sat · 10:00 AM – 6:00 PM",
+    "quickLinks": [
+      { "label": "Home", "href": "#home" },
+      { "label": "Our Offerings", "href": "#offerings" },
+      { "label": "Sacred Pairing", "href": "#sacred-pairing" },
+      { "label": "Why Devas Unlimited", "href": "#why-us" },
+      { "label": "Testimonials", "href": "#testimonials" }
+    ],
+    "social": [
+      { "name": "Facebook", "href": "https://facebook.com", "icon": "facebook" },
+      { "name": "Instagram", "href": "https://instagram.com", "icon": "instagram" },
+      { "name": "YouTube", "href": "https://youtube.com", "icon": "youtube" },
+      { "name": "WhatsApp", "href": "https://wa.me/919999999999", "icon": "whatsapp" }
+    ]
+  },
+  "appButton": {
+    "label": "Get Our App",
+    "href": "#contact"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "offerings-1",
+    "image": "https://devasunlimited.com/wp-content/uploads/2026/10/Golden-Hour-Lakeside-Meditation.png",
+    "alt": "Spiritual Retreats — golden hour lakeside meditation",
+    "title": "Spiritual Retreats",
+    "description": "Sacred spaces for deep reflection and inner reconnection."
+  },
+  {
+    "id": "offerings-2",
+    "image": "https://devasunlimited.com/wp-content/uploads/2026/10/Golden-Hour-Boho-Meditation-Retreat.png",
+    "alt": "Self Discovery Programs — golden hour boho meditation retreat",
+    "title": "Self Discovery Programs",
+    "description": "Personalized spiritual support to help you find clarity and direction."
+  },
+  {
+    "id": "offerings-3",
+    "image": "https://devasunlimited.com/wp-content/uploads/2026/10/Sunlit-Ganesha-Crystal-Altar.png",
+    "alt": "Sacred Crystal Offerings — sunlit Ganesha crystal altar",
+    "title": "Sacred Crystal Offerings",
+    "description": "Crystals selected with pure intention to nurture your spiritual growth."
+  }
+]

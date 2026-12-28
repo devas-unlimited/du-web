@@ -1,0 +1,20 @@
+{
+  "title": "The Sacred Pairing Collection",
+  "titleAccent": "Sacred Pairing",
+  "subtitle": "A sacred blend of insight and energy — where each session is supported by a crystal to help you carry the shift into everyday life.",
+  "offerBanner": "Purchase any digital session recording & receive ₹100 off your paired crystal product on LoveRocks",
+  "features": [
+    {
+      "icon": "gem",
+      "title": "Soulfully Matched Crystal Companions",
+      "description": "Every bundle pairs your healing session with a crystal hand-selected to resonate with that energy work — sourced and curated by LoveRocks with pure intention, so your practice continues long after the session ends."
+    },
+    {
+      "icon": "sparkles",
+      "title": "Beyond the Session. Into Your Life",
+      "description": "What you experience in a session is powerful, but what happens after matters even more. Your crystal becomes a gentle companion, helping you hold the awareness, clarity, and energy you receive… even in the middle of daily life. A pairing designed not just to heal — but to stay."
+    }
+  ],
+  "cta": { "label": "View Collection", "href": "#contact" },
+  "ctaNote": "All bundles & details available on the collection page"
+}
