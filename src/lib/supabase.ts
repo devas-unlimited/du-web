@@ -3,7 +3,12 @@ import { createClient } from '@supabase/supabase-js';
 export type Database = {
   public: {
     Views: Record<never, never>;
-    Functions: Record<never, never>;
+    Functions: {
+      reorder_catalog: {
+        Args: { ordered_ids: string[]; parent_category: string | null };
+        Returns: undefined;
+      };
+    };
     Tables: {
       offer_categories: {
         Relationships: [];

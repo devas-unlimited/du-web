@@ -49,13 +49,17 @@ export default function AdminWorkspace({
   const { pathname } = useLocation();
   const [menu, setMenu] = useState(false);
   const category = catalog.categories.find((c) => categoryKey(c) === section);
-  const navigation = [
-    { path: '', name: 'Overview', icon: LayoutDashboard },
-    ...catalog.categories.map((c) => ({ path: categoryKey(c), name: c.name, icon: categoryIcon(c) })),
-    { path: 'groups', name: 'Groups', icon: FolderTree },
+  const overview = { path: '', name: 'Overview', icon: LayoutDashboard };
+  const management = [
     { path: 'categories', name: 'Categories', icon: Tags },
+    { path: 'groups', name: 'Groups', icon: FolderTree },
   ];
-  const current = navigation.find((item) => item.path === section);
+  const offerings = catalog.categories.map((c) => ({
+    path: categoryKey(c),
+    name: c.name,
+    icon: categoryIcon(c),
+  }));
+  const current = [overview, ...offerings, ...management].find((item) => item.path === section);
   const title = editor
     ? `${editor === 'new' ? 'New' : 'Edit'} ${category?.category_type ?? 'offer'}`
     : (current?.name ?? 'Page not found');
@@ -63,6 +67,23 @@ export default function AdminWorkspace({
     document.title = `${title} | Devas Unlimited Admin`;
     setMenu(false);
   }, [title, pathname]);
+
+  function navLink({ path, name, icon: Icon }: (typeof management)[number]) {
+    return (
+      <NavLink
+        key={path}
+        end={!path}
+        to={path ? `/admin/${path}` : '/admin'}
+        onClick={() => setMenu(false)}
+        className={({ isActive }) =>
+          `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${isActive ? 'bg-white/15 text-gold-light' : 'text-white/80 hover:bg-white/10'}`
+        }
+      >
+        <Icon size={18} className="shrink-0" />
+        {name}
+      </NavLink>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f6f6f1] text-[#20362e] lg:pl-64">
@@ -87,27 +108,15 @@ export default function AdminWorkspace({
           </button>
         </div>
         <div className={`${menu ? 'flex' : 'hidden'} flex-1 flex-col px-4 pb-5 lg:flex`}>
-          <nav aria-label="Admin navigation" className="space-y-1">
-            {navigation.map(({ path, name, icon: Icon }, i) => (
-              <div key={path}>
-                {(i === 1 || path === 'groups') && (
-                  <p className="px-4 pb-2 pt-7 text-[10px] uppercase tracking-[.2em] text-white/55">
-                    {i === 1 ? 'Offerings' : 'Organization'}
-                  </p>
-                )}
-                <NavLink
-                  end={!path}
-                  to={path ? `/admin/${path}` : '/admin'}
-                  onClick={() => setMenu(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors ${isActive ? 'bg-white/15 text-gold-light' : 'text-white/80 hover:bg-white/10'}`
-                  }
-                >
-                  <Icon size={18} />
-                  {name}
-                </NavLink>
-              </div>
-            ))}
+          <nav aria-label="Admin navigation">
+            {navLink(overview)}
+            <section aria-labelledby="offerings-heading" className="mt-5 border-t border-white/15 pt-5">
+              <h2 id="offerings-heading" className="px-4 pb-3 text-[10px] font-medium uppercase tracking-[.2em] text-gold-light">
+                Offerings
+              </h2>
+              <div className="space-y-1">{offerings.map(navLink)}</div>
+              <div className="mt-3 space-y-1 border-t border-white/10 pt-3">{management.map(navLink)}</div>
+            </section>
           </nav>
           <div className="mt-auto pt-10">
             <p className="truncate border-t border-white/15 px-3 pt-5 text-xs text-white/70" title={email}>

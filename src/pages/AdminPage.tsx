@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import AdminWorkspace from '@/components/AdminWorkspace';
+import SortableCatalogList from '@/components/SortableCatalogList';
 import type { Session } from '@supabase/supabase-js';
 import { Eye, EyeOff, Flower2, Save, Trash2, X } from 'lucide-react';
 import {
@@ -525,8 +526,21 @@ function CatalogSettings({
   const category = item && 'category_type' in item ? item : undefined;
   const kind = groups ? 'group' : 'category';
   const formatLocked = !!category && catalog.offers.some((o) => o.category_id === category.id);
-  const busy = status === 'Saving...' || status === 'Deleting...';
+  const [orderStatus, setOrderStatus] = useState('');
+  const busy = status === 'Saving...' || status === 'Deleting...' || orderStatus === 'Saving order...';
   const linkedCount = catalog.offers.filter((o) => o.service_group_id === id).length;
+
+  async function reorder(ids: string[]) {
+    setStatus('');
+    setOrderStatus('Saving order...');
+    const { error } = await getSupabase().rpc('reorder_catalog', {
+      ordered_ids: ids,
+      parent_category: groups ? categoryId : null,
+    });
+    if (error) return setOrderStatus('Could not save the order. Refresh and try again.');
+    await reload();
+    setOrderStatus('Order saved.');
+  }
 
   async function removeGroup() {
     if (!groups || !item || linkedCount || busy) return;
@@ -558,10 +572,10 @@ function CatalogSettings({
     const fields = {
       name: String(data.get('name')).trim(),
       description: String(data.get('description')).trim(),
-      sort_order: Number(data.get('order')),
       is_published: data.has('published'),
     };
     if (!fields.name) return setStatus('A name is required.');
+    const nextOrder = (items[items.length - 1]?.sort_order ?? 0) + 1;
     const format = (data.get('format') ?? category?.category_type ?? 'service') as CategoryType;
     const icon = String(data.get('icon') ?? '') || null;
     const categoryFields = { ...fields, ...(icon || category?.icon ? { icon } : {}) };
@@ -580,11 +594,13 @@ function CatalogSettings({
       : groups
         ? db.from('offer_service_groups').insert({
             ...fields,
+            sort_order: nextOrder,
             slug: uniqueSlug(fields.name, catalog.groups, 'group'),
             category_id: categoryId,
           })
         : db.from('offer_categories').insert({
             ...categoryFields,
+            sort_order: nextOrder,
             ...formatFields,
             slug: uniqueSlug(fields.name, [...catalog.categories, ...reservedCategoryPaths], 'category'),
           });
@@ -606,6 +622,7 @@ function CatalogSettings({
               className="rounded-xl border bg-white px-4 py-3 font-medium hover:bg-cream aria-pressed:bg-green-dark aria-pressed:text-white"
               onClick={() => {
                 setCategoryId(category.id);
+                setOrderStatus('');
                 setId(catalog.groups.find((g) => g.category_id === category.id)?.id ?? '');
                 setStatus('');
               }}
@@ -616,21 +633,22 @@ function CatalogSettings({
         </div>
       )}
       <div className="space-y-1 rounded-2xl border bg-white p-3">
-        {items.map((row) => (
-          <button
-            key={row.id}
-            disabled={busy}
-            onClick={() => {
-              setId(row.id);
-              setStatus('');
-            }}
-            aria-pressed={row.id === id}
-            className="block w-full rounded-lg px-4 py-3 text-left hover:bg-cream aria-pressed:bg-green-50 aria-pressed:text-green"
-          >
-            {row.name}
-            {!row.is_published && ' (hidden)'}
-          </button>
-        ))}
+        {items.length > 1 && (
+          <p className="px-2 pb-2 text-xs text-ink/60">Drag to reorder. Changes save automatically.</p>
+        )}
+        <SortableCatalogList
+          key={categoryId}
+          items={items}
+          selectedId={id}
+          busy={busy}
+          onSelect={(nextId) => {
+            setId(nextId);
+            setOrderStatus('');
+            setStatus('');
+          }}
+          onReorder={reorder}
+        />
+        <p role="status" className="px-2 text-xs text-ink/70">{orderStatus}</p>
         <button
           disabled={busy}
           className="p-4 font-medium text-maroon"
@@ -702,10 +720,6 @@ function CatalogSettings({
               className="block w-full rounded-lg bg-cream p-3"
               defaultValue={item?.description}
             />
-          </label>
-          <label>
-            Sort order
-            <input name="order" type="number" defaultValue={item?.sort_order ?? 0} />
           </label>
           <label>
             <input name="published" type="checkbox" defaultChecked={item?.is_published} /> Published (hiding
