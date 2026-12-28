@@ -29,7 +29,6 @@ const emptyForm = {
   id: '',
   category_id: '',
   service_group_id: '',
-  slug: '',
   title: '',
   summary: '',
   description: '',
@@ -46,6 +45,20 @@ const emptyForm = {
 };
 
 type OfferFormState = typeof emptyForm;
+
+function uniqueSlug(name: string, rows: { slug: string }[], fallback: string) {
+  const base = name
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || fallback;
+  const taken = new Set(rows.map(row => row.slug));
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  return slug;
+}
 
 type AuthMode = 'sign-in' | 'sign-up';
 
@@ -192,7 +205,6 @@ export default function AdminPage() {
       id: offer.id,
       category_id: offer.category_id,
       service_group_id: offer.service_group_id ?? '',
-      slug: offer.slug,
       title: offer.title,
       summary: offer.summary,
       description: offer.description,
@@ -223,7 +235,7 @@ export default function AdminPage() {
       const payload: OfferInsert = {
         category_id: form.category_id,
         service_group_id: form.service_group_id || null,
-        slug: form.slug.trim(),
+        slug: selectedOffer?.slug ?? uniqueSlug(form.title, catalog?.offers ?? [], 'offer'),
         title: form.title.trim(),
         summary: form.summary.trim(),
         description: form.description.trim(),
@@ -547,12 +559,12 @@ function CatalogSettings({
           .from('offer_service_groups')
           .insert({
             ...fields,
-            slug: String(data.get('slug')).trim(),
+            slug: uniqueSlug(fields.name, catalog.groups, 'group'),
             category_id: categoryId,
           })
           .select('id')
           .single();
-    if (result.error) return setStatus('Could not save. Check the name and unique slug.');
+    if (result.error) return setStatus('Could not save. Refresh and try again.');
     setId(result.data.id);
     await reload();
     setStatus('Saved.');
@@ -618,12 +630,6 @@ function CatalogSettings({
             Name
             <input name="name" required defaultValue={item?.name} className="w-full" />
           </label>
-          {!item && (
-            <label>
-              Slug
-              <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" />
-            </label>
-          )}
           <label>
             Description
             <textarea
@@ -702,8 +708,6 @@ function OfferForm({
     if (!form.title.trim() || !selectedCategory)
       return invalid('Basics', 'Enter a title and choose a category.');
     if (serviceCategory && !form.service_group_id) return invalid('Basics', 'Choose a service group.');
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim()))
-      return invalid('Basics', 'Use lowercase letters, numbers and hyphens for the slug.');
     if (!Number.isInteger(Number(form.sort_order)))
       return invalid('Basics', 'Sort order must be a whole number.');
     if (form.registration_url && !/^https:\/\/[^\s]+$/.test(form.registration_url.trim()))
@@ -754,21 +758,10 @@ function OfferForm({
             <Field
               label="Title"
               value={form.title}
-              onChange={(title) => {
-                const slug = (text: string) =>
-                  text
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, '-')
-                    .replace(/^-|-$/g, '');
-                setForm({
-                  ...form,
-                  title,
-                  slug: !form.id && form.slug === slug(form.title) ? slug(title) : form.slug,
-                });
-              }}
+              onChange={(title) => set('title', title)}
+              wide
               required
             />
-            <Field label="Slug" value={form.slug} onChange={(v) => set('slug', v)} required />
             <SelectField
               label="Category"
               value={form.category_id}
