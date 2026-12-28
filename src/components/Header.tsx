@@ -61,7 +61,7 @@ export default function Header({ solid = false }) {
               <div key={item.label} className="group relative">
                 <Link
                   to={item.href}
-                  className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-[0.83rem] font-medium tracking-wide transition-colors duration-300 ${
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.83rem] font-medium tracking-wide transition-colors duration-300 xl:px-4 ${
                     scrolled
                       ? 'text-ink hover:bg-maroon-50 hover:text-maroon'
                       : 'text-white/90 hover:bg-white/15 hover:text-white'
@@ -138,9 +138,9 @@ export default function Header({ solid = false }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-0 -z-10 bg-white/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 top-0 -z-10 overflow-y-auto bg-white/95 backdrop-blur-2xl lg:hidden"
           >
-            <div className="flex h-full flex-col justify-center gap-1 px-8 pb-24">
+            <div className="flex min-h-full flex-col justify-center gap-1 px-8 pb-12 pt-24">
               {navItems.map((item, i) => (
                 <motion.div
                   key={item.label}

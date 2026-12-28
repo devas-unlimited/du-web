@@ -14,6 +14,23 @@ export type Database = {
       };
     };
     Tables: {
+      blog_posts: {
+        Relationships: [];
+        Row: {
+          id: string;
+          slug: string;
+          title: string;
+          author: string;
+          excerpt: string;
+          cover_url: string;
+          body: string;
+          is_published: boolean;
+          published_at: string | null;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['blog_posts']['Row'], 'id' | 'published_at' | 'updated_at'>;
+        Update: Partial<Database['public']['Tables']['blog_posts']['Insert']>;
+      };
       offer_categories: {
         Relationships: [];
         Row: {

@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import AdminWorkspace from '@/components/AdminWorkspace';
+import { uniqueSlug } from '@/lib/slug';
 import SortableCatalogList from '@/components/SortableCatalogList';
 import type { Session } from '@supabase/supabase-js';
 import { Eye, EyeOff, Flower2, Save, Trash2, X } from 'lucide-react';
@@ -22,6 +23,8 @@ import { signInWithPassword, signOut, signUpWithPassword } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 import { categoryIcons } from '@/lib/categoryIcons';
 
+const AdminBlog = lazy(() => import('@/components/AdminBlog'));
+
 const serviceModes = [
   'Online via Zoom',
   'Online only',
@@ -34,7 +37,7 @@ const categoryModes = {
   retreat: 'Offline only',
   event: 'Online only',
 };
-const reservedCategoryPaths = ['groups', 'categories', 'service', 'retreat', 'event'].map((slug) => ({
+const reservedCategoryPaths = ['groups', 'categories', 'blog', 'service', 'retreat', 'event'].map((slug) => ({
   slug,
 }));
 
@@ -57,21 +60,6 @@ const emptyForm = {
 };
 
 type OfferFormState = typeof emptyForm;
-
-function uniqueSlug(name: string, rows: { slug: string }[], fallback: string) {
-  const base =
-    name
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replace(/['’]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || fallback;
-  const taken = new Set(rows.map((row) => row.slug));
-  let slug = base;
-  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
-  return slug;
-}
 
 type AuthMode = 'sign-in' | 'sign-up';
 
@@ -393,7 +381,9 @@ export default function AdminPage() {
         )
       }
     >
-      {category && (editor === 'new' || selectedOffer) ? (
+      {section === 'blog' ? (
+        <AdminBlog key={pathname} editor={editor} />
+      ) : category && (editor === 'new' || selectedOffer) ? (
         <OfferForm
           form={form}
           setForm={setForm}

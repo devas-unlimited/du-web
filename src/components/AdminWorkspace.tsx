@@ -1,6 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   ArrowUpRight,
+  BookOpen,
+  FilePenLine,
+  FileCheck2,
+  SquarePen,
   ChevronRight,
   ExternalLink,
   Flower2,
@@ -53,6 +57,12 @@ export default function AdminWorkspace({
   const [menu, setMenu] = useState(false);
   const category = catalog.categories.find((c) => categoryKey(c) === section);
   const overview = { path: '', name: 'Overview', icon: LayoutDashboard };
+  const blog = [
+    { path: 'blog', name: 'All posts', icon: BookOpen },
+    { path: 'blog/new', name: 'New post', icon: SquarePen },
+    { path: 'blog/drafts', name: 'Drafts', icon: FilePenLine },
+    { path: 'blog/published', name: 'Published', icon: FileCheck2 },
+  ];
   const management = [
     { path: 'categories', name: 'Categories', icon: Tags },
     { path: 'groups', name: 'Groups', icon: FolderTree },
@@ -63,9 +73,13 @@ export default function AdminWorkspace({
     icon: categoryIcon(c),
   }));
   const current = [overview, ...offerings, ...management].find((item) => item.path === section);
-  const title = editor
-    ? `${editor === 'new' ? 'New' : 'Edit'} ${category?.category_type ?? 'offer'}`
-    : (current?.name ?? 'Page not found');
+  const blogView = blog.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
+  const title =
+    section === 'blog'
+      ? (blogView?.name ?? 'Edit post')
+      : editor
+        ? `${editor === 'new' ? 'New' : 'Edit'} ${category?.category_type ?? 'offer'}`
+        : (current?.name ?? 'Page not found');
   useEffect(() => {
     document.title = `${title} | Devas Unlimited Admin`;
     setMenu(false);
@@ -75,7 +89,7 @@ export default function AdminWorkspace({
     return (
       <NavLink
         key={path}
-        end={!path}
+        end={!path || path === 'blog'}
         to={path ? `/admin/${path}` : '/admin'}
         onClick={() => setMenu(false)}
         className={({ isActive }) =>
@@ -123,6 +137,15 @@ export default function AdminWorkspace({
               <div className="space-y-1">{offerings.map(navLink)}</div>
               <div className="mt-3 space-y-1 border-t border-white/10 pt-3">{management.map(navLink)}</div>
             </section>
+            <section aria-labelledby="blog-heading" className="mt-5 border-t border-white/15 pt-5">
+              <h2
+                id="blog-heading"
+                className="px-4 pb-3 text-[10px] font-medium uppercase tracking-[.2em] text-gold-light"
+              >
+                Blog
+              </h2>
+              <div className="space-y-1">{blog.map(navLink)}</div>
+            </section>
           </nav>
           <div className="mt-auto pt-10">
             <p className="truncate border-t border-white/15 px-3 pt-5 text-xs text-white/70" title={email}>
@@ -143,13 +166,13 @@ export default function AdminWorkspace({
         <div className="flex items-center gap-2 text-ink/60">
           <Link to="/admin">Dashboard</Link>
           <ChevronRight size={14} />
-          {current?.name}
+          {section === 'blog' ? <Link to="/admin/blog">Blog</Link> : current?.name}
         </div>
         <a
           className="flex items-center gap-2 font-medium text-green"
           target="_blank"
           rel="noreferrer"
-          href="/what-we-offer"
+          href={section === 'blog' ? '/blog' : '/what-we-offer'}
         >
           View site <ExternalLink size={14} />
         </a>
@@ -157,6 +180,12 @@ export default function AdminWorkspace({
       <main key={pathname} className="screen-enter mx-auto max-w-6xl px-4 py-7 sm:px-10 sm:py-10">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <h1 className="font-serif text-4xl font-semibold sm:text-5xl">{title}</h1>
+          {blogView && editor !== 'new' && (
+            <Link className={action} to="/admin/blog/new">
+              <Plus size={17} />
+              New post
+            </Link>
+          )}
           {!editor && (category || !section) && (
             <Link className={action} to={`/admin/${category ? categoryKey(category) : 'service'}/new`}>
               <Plus size={17} />

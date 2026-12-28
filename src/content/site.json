@@ -29,6 +29,10 @@
       "href": "/#testimonials"
     },
     {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
       "label": "Contact",
       "href": "/#contact"
     }
@@ -42,6 +46,7 @@
     "quickLinks": [
       { "label": "Home", "href": "/" },
       { "label": "What We Offer", "href": "/what-we-offer" },
+      { "label": "Blog", "href": "/blog" },
       { "label": "Sacred Pairing", "href": "/#sacred-pairing" },
       { "label": "Why Devas Unlimited", "href": "/#why-us" },
       { "label": "Testimonials", "href": "/#testimonials" }
