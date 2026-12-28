@@ -8,7 +8,7 @@ async function previewData() {
   const { PGlite } = await import('@electric-sql/pglite');
   const db = new PGlite();
   try {
-    await db.exec(`create role anon; create role authenticated;
+    await db.exec(`create role anon; create role authenticated; create role service_role;
       create schema auth; create table auth.users(id uuid primary key);
       create function auth.uid() returns uuid language sql as 'select null::uuid';`);
     const dir = 'supabase/migrations';

@@ -23,6 +23,8 @@ import { signInWithPassword, signOut, signUpWithPassword } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 import { fetchShop, type ShopData } from '@/lib/shop';
 import { categoryIcons } from '@/lib/categoryIcons';
+import { priceInput, priceLabel, validatePrices } from '@/lib/payments';
+import PaymentHistory from '@/components/PaymentHistory';
 
 const AdminBlog = lazy(() => import('@/components/AdminBlog'));
 const AdminShop = lazy(() => import('@/components/AdminShop'));
@@ -40,11 +42,19 @@ const categoryModes = {
   retreat: 'Offline only',
   event: 'Online only',
 };
-const reservedCategoryPaths = ['groups', 'categories', 'blog', 'shop', 'users', 'service', 'retreat', 'event'].map(
-  (slug) => ({
-    slug,
-  }),
-);
+const reservedCategoryPaths = [
+  'groups',
+  'categories',
+  'blog',
+  'shop',
+  'users',
+  'payments',
+  'service',
+  'retreat',
+  'event',
+].map((slug) => ({
+  slug,
+}));
 
 const emptyForm = {
   id: '',
@@ -59,7 +69,6 @@ const emptyForm = {
   domestic_price: '',
   international_price: '',
   image_url: '',
-  registration_url: '',
   details: [] as OfferDetailSection[],
   is_published: false,
 };
@@ -238,10 +247,9 @@ export default function AdminPage() {
       delivery_mode: offer.delivery_mode,
       location: offer.location,
       duration_text: offer.duration_text,
-      domestic_price: offer.domestic_price,
-      international_price: offer.international_price,
+      domestic_price: priceInput(offer.domestic_price, 'INR'),
+      international_price: priceInput(offer.international_price, 'USD'),
       image_url: offer.image_url,
-      registration_url: offer.registration_url,
       details: parseDetailSections(offer.details),
       is_published: offer.is_published,
     });
@@ -267,11 +275,10 @@ export default function AdminPage() {
         description: form.description.trim(),
         delivery_mode: form.delivery_mode.trim(),
         audience: service ? 'Individual person' : 'Community gathering',
-        registration_url: form.registration_url.trim(),
         location: form.location.trim(),
         duration_text: form.duration_text.trim(),
-        domestic_price: form.domestic_price.trim(),
-        international_price: form.international_price.trim(),
+        domestic_price: priceLabel(form.domestic_price, 'INR'),
+        international_price: priceLabel(form.international_price, 'USD'),
         image_url: form.image_url.trim(),
         details,
         is_published: form.is_published,
@@ -410,8 +417,18 @@ export default function AdminPage() {
         )
       }
     >
-      {section === 'users' ? (
-        role === 'admin' ? <AdminUsers /> : <p>Only administrators can manage users.</p>
+      {section === 'payments' ? (
+        role === 'admin' ? (
+          <PaymentHistory />
+        ) : (
+          <p>Only administrators can manage payments.</p>
+        )
+      ) : section === 'users' ? (
+        role === 'admin' ? (
+          <AdminUsers />
+        ) : (
+          <p>Only administrators can manage users.</p>
+        )
       ) : section === 'blog' ? (
         <AdminBlog key={pathname} editor={editor} />
       ) : section === 'shop' && !shop ? (
@@ -857,8 +874,11 @@ function OfferForm({
     }
     if (!form.title.trim() || !selectedCategory)
       return invalid('Basics', 'Enter a title and choose a category.');
-    if (form.registration_url && !/^https:\/\/[^\s]+$/.test(form.registration_url.trim()))
-      return invalid('Booking', 'Registration links must begin with https://');
+    if (!validatePrices(form.domestic_price, form.international_price))
+      return invalid(
+        'Pricing',
+        'Enter numbers of at least 1 with up to two decimals, without symbols or commas.',
+      );
     if (form.details.some((s) => !s.heading.trim()))
       return invalid('Content', 'Add a heading to each section.');
     setValidation('');
@@ -873,7 +893,7 @@ function OfferForm({
     <form noValidate onSubmit={submit} className="rounded-2xl border bg-white p-4 shadow-sm sm:p-8">
       <div className="flex items-center justify-between gap-1 border-b">
         <div className="flex text-xs font-medium sm:gap-5 sm:text-sm">
-          {['Basics', 'Booking', 'Content'].map((name) => (
+          {['Basics', 'Pricing', 'Content'].map((name) => (
             <button
               key={name}
               type="button"
@@ -953,7 +973,7 @@ function OfferForm({
             <Field label="Image URL" value={form.image_url} onChange={(v) => set('image_url', v)} wide />
           </>
         )}
-        {tab === 'Booking' && (
+        {tab === 'Pricing' && (
           <>
             <h2 className="font-serif text-2xl font-semibold sm:col-span-2">Delivery and pricing</h2>
             {serviceCategory ? (
@@ -972,21 +992,19 @@ function OfferForm({
             <Field label="Location" value={form.location} onChange={(v) => set('location', v)} />
             <Field label="Duration" value={form.duration_text} onChange={(v) => set('duration_text', v)} />
             <Field
-              label="Within India price"
+              label="India price (INR)"
               value={form.domestic_price}
               onChange={(v) => set('domestic_price', v)}
             />
             <Field
-              label="International price"
+              label="International price (USD)"
               value={form.international_price}
               onChange={(v) => set('international_price', v)}
             />
-            <Field
-              label="Registration URL (HTTPS, or leave blank for email)"
-              value={form.registration_url}
-              onChange={(v) => set('registration_url', v)}
-              wide
-            />
+            <p className="text-xs leading-relaxed text-ink/60 sm:col-span-2">
+              Enter numbers only. Leave a currency blank to disable it. Leave both blank to turn off Razorpay
+              checkout.
+            </p>
           </>
         )}
         {tab === 'Content' && (

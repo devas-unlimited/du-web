@@ -13,6 +13,23 @@ export type SiteUser = { [K in keyof ProfileFields]: string | null } & {
   total: number;
 };
 
+export type PaymentOrder = {
+  order_id: string;
+  user_id: string;
+  customer_email: string;
+  item_kind: 'offer' | 'recording';
+  item_id: string;
+  title: string;
+  amount: number;
+  currency: 'INR' | 'USD';
+  test_mode: boolean;
+  status: 'pending' | 'failed' | 'paid' | 'partially_refunded' | 'refunded';
+  payment_id: string | null;
+  refunded: number;
+  created_at: string;
+  paid_at: string | null;
+};
+
 export type Database = {
   public: {
     Views: Record<never, never>;
@@ -39,6 +56,12 @@ export type Database = {
       };
     };
     Tables: {
+      payment_orders: {
+        Relationships: [];
+        Row: PaymentOrder;
+        Insert: never;
+        Update: never;
+      };
       user_profiles: {
         Relationships: [];
         Row: Profile;
@@ -126,7 +149,10 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database['public']['Tables']['offers']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Insert: Omit<
+          Database['public']['Tables']['offers']['Row'],
+          'id' | 'created_at' | 'updated_at' | 'registration_url'
+        >;
         Update: Partial<Database['public']['Tables']['offers']['Insert']>;
       };
       shop_categories: {
@@ -141,7 +167,10 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database['public']['Tables']['shop_categories']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Insert: Omit<
+          Database['public']['Tables']['shop_categories']['Row'],
+          'id' | 'created_at' | 'updated_at'
+        >;
         Update: Partial<Database['public']['Tables']['shop_categories']['Insert']>;
       };
       shop_recordings: {
@@ -166,7 +195,10 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: Omit<Database['public']['Tables']['shop_recordings']['Row'], 'id' | 'created_at' | 'updated_at'>;
+        Insert: Omit<
+          Database['public']['Tables']['shop_recordings']['Row'],
+          'id' | 'created_at' | 'updated_at' | 'buy_url'
+        >;
         Update: Partial<Database['public']['Tables']['shop_recordings']['Insert']>;
       };
       admin_access: {
@@ -188,9 +220,11 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const configured = Boolean(supabaseUrl && supabaseAnonKey);
-const client = configured ? createClient<Database>(supabaseUrl, supabaseAnonKey, {
-  auth: { flowType: 'pkce' },
-}) : null;
+const client = configured
+  ? createClient<Database>(supabaseUrl, supabaseAnonKey, {
+      auth: { flowType: 'pkce' },
+    })
+  : null;
 
 export function getSupabase() {
   if (!client) throw new Error('Supabase is not configured.');

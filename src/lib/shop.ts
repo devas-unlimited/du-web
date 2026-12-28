@@ -84,16 +84,3 @@ export function formatDuration(minutes: number) {
   if (!minutes) return '';
   return `${minutes} min`;
 }
-
-export function purchaseLink(recording: ShopRecording, email: string) {
-  const checkout = recording.buy_url.startsWith('https://') && URL.canParse(recording.buy_url);
-  return {
-    href: checkout
-      ? recording.buy_url
-      : `mailto:${email}?subject=${encodeURIComponent(`Purchase: ${recording.title}`)}`,
-    label: checkout ? 'Buy this recording' : 'Enquire by email',
-    price:
-      [recording.price_inr, recording.price_usd].filter(Boolean).join(' / ') ||
-      (checkout ? 'Price at checkout' : 'Price on request'),
-  };
-}

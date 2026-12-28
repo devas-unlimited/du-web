@@ -1,13 +1,10 @@
 import { Check, Clock3, Globe2, MapPin, Monitor, UserRound } from 'lucide-react';
 import type { Category, Offer } from '@/lib/catalog';
-import site from '@/content/site.json';
+import Checkout from '@/components/Checkout';
 import { Link } from 'react-router-dom';
 import { categoryKey, parseDetailSections } from '@/lib/catalog';
 
 export default function OfferDetail({ offer, category }: { offer: Offer; category?: Category }) {
-  const register = offer.registration_url?.startsWith('https://')
-    ? offer.registration_url
-    : `mailto:${site.footer.email}?subject=${encodeURIComponent(`Registration: ${offer.title}`)}`;
   const sections = parseDetailSections(offer.details);
   const mode = offer.delivery_mode.toLowerCase();
   const ModeIcon = mode.includes('online') ? Monitor : mode.includes('offline') ? MapPin : Globe2;
@@ -45,28 +42,13 @@ export default function OfferDetail({ offer, category }: { offer: Offer; categor
               {offer.location && <Info icon={MapPin} label="Location" value={offer.location} />}
             </div>
 
-            {(offer.domestic_price || offer.international_price) && (
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {offer.domestic_price && <Price label="Within India" value={offer.domestic_price} />}
-                {offer.international_price && (
-                  <Price label="International" value={offer.international_price} />
-                )}
-              </div>
-            )}
-
-            <div className="mt-8">
-              <a
-                href={register}
-                className="inline-flex rounded-full bg-maroon px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
-              >
-                Register for the{' '}
-                {category?.category_type === 'service'
-                  ? 'Session'
-                  : category?.category_type === 'retreat'
-                    ? 'Retreat'
-                    : 'Event'}
-              </a>
-            </div>
+            <Checkout
+              kind="offer"
+              id={offer.id}
+              slug={offer.slug}
+              inr={offer.domestic_price}
+              usd={offer.international_price}
+            />
 
             <div className="mt-14 space-y-12">
               {sections.map((section) => (
@@ -112,15 +94,6 @@ function Info({ icon: Icon, label, value }: { icon: typeof Monitor; label: strin
         <span className="block text-[0.65rem] uppercase tracking-[0.18em] text-ink/45">{label}</span>
         <span className="mt-1 block text-sm text-ink/80">{value}</span>
       </span>
-    </div>
-  );
-}
-
-function Price({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl bg-cream px-5 py-4">
-      <span className="block text-xs uppercase tracking-[0.16em] text-ink/45">{label}</span>
-      <span className="mt-1 block font-serif text-2xl font-semibold text-green">{value}</span>
     </div>
   );
 }

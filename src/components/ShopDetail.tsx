@@ -1,9 +1,9 @@
 import { Check, Clock3, Monitor, Music } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { ShopCategory, ShopRecording } from '@/lib/shop';
-import { formatDuration, purchaseLink } from '@/lib/shop';
+import { formatDuration } from '@/lib/shop';
 import { parseDetailSections } from '@/lib/catalog';
-import site from '@/content/site.json';
+import Checkout from '@/components/Checkout';
 
 export default function ShopDetail({
   recording,
@@ -12,7 +12,6 @@ export default function ShopDetail({
   recording: ShopRecording;
   category?: ShopCategory;
 }) {
-  const buy = purchaseLink(recording, site.footer.email);
   const sections = parseDetailSections(recording.details);
   const MediaIcon = recording.media_type === 'Audio' ? Music : Monitor;
 
@@ -56,23 +55,13 @@ export default function ShopDetail({
               />
             </div>
 
-            <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
-              <div className="flex flex-wrap items-baseline gap-4">
-                {recording.price_inr && (
-                  <span className="font-serif text-4xl font-semibold text-green">{recording.price_inr}</span>
-                )}
-                {recording.price_usd && <span className="text-lg text-ink/60">{recording.price_usd}</span>}
-                {!recording.price_inr && !recording.price_usd && (
-                  <span className="font-serif text-3xl font-semibold text-green">{buy.price}</span>
-                )}
-              </div>
-              <a
-                href={buy.href}
-                className="inline-flex rounded-full bg-maroon px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-maroon-dark"
-              >
-                {buy.label}
-              </a>
-            </div>
+            <Checkout
+              kind="recording"
+              id={recording.id}
+              slug={recording.slug}
+              inr={recording.price_inr}
+              usd={recording.price_usd}
+            />
 
             {recording.about && (
               <section className="mt-14">

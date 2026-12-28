@@ -18,12 +18,14 @@ import {
   Tags,
   Trash2,
   Users,
+  CreditCard,
   X,
 } from 'lucide-react';
 import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import { categoryKey, type Catalog, type Offer } from '@/lib/catalog';
 import { categoryIcon } from '@/lib/categoryIcons';
 import SortableCatalogList from '@/components/SortableCatalogList';
+import { priceLabel } from '@/lib/payments';
 
 const accents = ['bg-green-50 text-green', 'bg-maroon-50 text-maroon', 'bg-gold-50 text-amber-800'];
 const panel = 'rounded-2xl border border-black/[.08] bg-white shadow-sm';
@@ -62,6 +64,7 @@ export default function AdminWorkspace({
   const category = catalog.categories.find((c) => categoryKey(c) === section);
   const overview = { path: '', name: 'Overview', icon: LayoutDashboard };
   const users = { path: 'users', name: 'Users', icon: Users };
+  const payments = { path: 'payments', name: 'Payments', icon: CreditCard };
   const blog = [
     { path: 'blog', name: 'All posts', icon: BookOpen },
     { path: 'blog/new', name: 'New post', icon: SquarePen },
@@ -83,7 +86,9 @@ export default function AdminWorkspace({
     icon: categoryIcon(c),
   }));
   const shopView = shopNav.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
-  const current = [overview, users, ...offerings, ...management].find((item) => item.path === section);
+  const current = [overview, users, payments, ...offerings, ...management].find(
+    (item) => item.path === section,
+  );
   const blogView = blog.find((item) => `/admin/${item.path}` === pathname.replace(/\/$/, ''));
   const title =
     section === 'blog'
@@ -141,6 +146,7 @@ export default function AdminWorkspace({
           <nav aria-label="Admin navigation">
             {navLink(overview)}
             {manageUsers && navLink(users)}
+            {manageUsers && navLink(payments)}
             <section aria-labelledby="offerings-heading" className="mt-5 border-t border-white/15 pt-5">
               <h2
                 id="offerings-heading"
@@ -340,6 +346,10 @@ function OfferList({
         <span className="mt-1 block text-xs font-normal text-ink/55">
           {!categoryId && `${group?.name || category?.name} · `}
           {offer.duration_text || offer.delivery_mode}
+          {' · '}
+          {[priceLabel(offer.domestic_price, 'INR'), priceLabel(offer.international_price, 'USD')]
+            .filter(Boolean)
+            .join(' / ') || 'Set price'}
         </span>
       </Link>
       <span

@@ -13,6 +13,7 @@ import { parseDetailSections, type OfferDetailSection } from '@/lib/catalog';
 import { uniqueSlug } from '@/lib/slug';
 import { getSupabase } from '@/lib/supabase';
 import SortableCatalogList from '@/components/SortableCatalogList';
+import { priceInput, priceLabel, validatePrices } from '@/lib/payments';
 
 const emptyForm = {
   id: '',
@@ -26,7 +27,6 @@ const emptyForm = {
   price_inr: '',
   price_usd: '',
   image_url: '',
-  buy_url: '',
   details: [] as OfferDetailSection[],
   is_published: false,
 };
@@ -70,10 +70,9 @@ export default function AdminShop({
       about: editing.about,
       media_type: editing.media_type,
       duration_minutes: editing.duration_minutes ? String(editing.duration_minutes) : '',
-      price_inr: editing.price_inr,
-      price_usd: editing.price_usd,
+      price_inr: priceInput(editing.price_inr, 'INR'),
+      price_usd: priceInput(editing.price_usd, 'USD'),
       image_url: editing.image_url,
-      buy_url: editing.buy_url,
       details: parseDetailSections(editing.details),
       is_published: editing.is_published,
     });
@@ -98,10 +97,9 @@ export default function AdminShop({
         about: form.about.trim(),
         media_type: form.media_type,
         duration_minutes: Number(form.duration_minutes) || 0,
-        price_inr: form.price_inr.trim(),
-        price_usd: form.price_usd.trim(),
+        price_inr: priceLabel(form.price_inr, 'INR'),
+        price_usd: priceLabel(form.price_usd, 'USD'),
         image_url: form.image_url.trim(),
-        buy_url: form.buy_url.trim(),
         details: form.details.map((s) => ({
           ...s,
           bullets: s.bullets.map((b) => b.trim()).filter(Boolean),
@@ -236,7 +234,9 @@ export default function AdminShop({
                         <span className="mt-1 block text-xs font-normal text-ink/55">
                           {category?.name ?? 'Uncategorised'} · {recording.media_type}
                           {recording.duration_minutes ? ` · ${recording.duration_minutes} min` : ''}
-                          {recording.buy_url ? ' · Checkout' : ' · Email enquiries'}
+                          {' · '}
+                          {[recording.price_inr, recording.price_usd].filter(Boolean).join(' / ') ||
+                            'Set price'}
                         </span>
                       </Link>
                       <span
@@ -306,11 +306,11 @@ function RecordingForm({
     }
     if (!form.title.trim()) return invalid('Basics', 'Enter a title.');
     if (!form.category_id) return invalid('Basics', 'Select a category.');
-    if (
-      form.buy_url &&
-      (!/^https:\/\/[^\s]+$/.test(form.buy_url.trim()) || !URL.canParse(form.buy_url.trim()))
-    )
-      return invalid('Pricing', 'Buy links must begin with https://');
+    if (!validatePrices(form.price_inr, form.price_usd))
+      return invalid(
+        'Pricing',
+        'Enter numbers of at least 1 with up to two decimals, without symbols or commas.',
+      );
     if (
       form.image_url &&
       (!/^https:\/\/[^\s]+$/.test(form.image_url.trim()) || !URL.canParse(form.image_url.trim()))
@@ -399,21 +399,15 @@ function RecordingForm({
         )}
         {tab === 'Pricing' && (
           <>
-            <Field label="Price (e.g. ₹1,499)" value={form.price_inr} onChange={(v) => set('price_inr', v)} />
+            <Field label="India price (INR)" value={form.price_inr} onChange={(v) => set('price_inr', v)} />
             <Field
-              label="International price (e.g. $19)"
+              label="International price (USD)"
               value={form.price_usd}
               onChange={(v) => set('price_usd', v)}
             />
-            <Field
-              label="Buy link (HTTPS payment page, or leave blank for email)"
-              value={form.buy_url}
-              onChange={(v) => set('buy_url', v)}
-              wide
-            />
             <p className="text-xs leading-relaxed text-ink/55 sm:col-span-2">
-              Use a hosted checkout that handles payment and recording access. Never paste a private download
-              link here. Without checkout, visitors can enquire by email.
+              Enter numbers only. Leave a currency blank to disable it. Leave both blank to turn off Razorpay
+              checkout.
             </p>
           </>
         )}

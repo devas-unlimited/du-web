@@ -1,8 +1,9 @@
 import { useContext, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Flower2, LogOut, Pencil } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import ProfileForm from '@/components/ProfileForm';
+import PaymentHistory from '@/components/PaymentHistory';
 import { AccountContext } from '@/hooks/useAccount';
 import { configured, getSupabase, type Profile } from '@/lib/supabase';
 
@@ -85,10 +86,17 @@ function SignIn() {
 }
 
 function Member({ user }: { user: User }) {
+  const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile | null | undefined>();
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!profile || profile.is_suspended) return;
+    const path = sessionStorage.getItem('checkout-return');
+    sessionStorage.removeItem('checkout-return');
+    if (path && /^\/(shop|what-we-offer)\/[a-z0-9-]+$/.test(path)) navigate(path, { replace: true });
+  }, [profile, navigate]);
   useEffect(() => {
     let current = true;
     setError('');
@@ -108,6 +116,7 @@ function Member({ user }: { user: User }) {
   }, [user.id, retry]);
 
   async function logout() {
+    sessionStorage.removeItem('checkout-return');
     const { error } = await getSupabase().auth.signOut({ scope: 'local' });
     if (error) setError('Could not sign out. Try again.');
   }
@@ -165,6 +174,7 @@ function Member({ user }: { user: User }) {
           </button>
         </div>
       )}
+      {profile && !editing && <PaymentHistory userId={user.id} />}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-sm">
         <Link className="text-green" to="/">
           Back home

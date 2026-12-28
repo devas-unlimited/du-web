@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ChevronDown, LoaderCircle, PlayCircle } from 'lucide-react';
 import ShopDetail from '@/components/ShopDetail';
-import { formatDuration, purchaseLink, useShop, type ShopRecording } from '@/lib/shop';
-import site from '@/content/site.json';
+import { formatDuration, useShop, type ShopRecording } from '@/lib/shop';
+import Checkout from '@/components/Checkout';
 
 export default function ShopPage() {
   const { shop, loading, error, retry } = useShop();
@@ -172,7 +172,6 @@ function RecordingCard({
   category: string;
   featured: boolean;
 }) {
-  const buy = purchaseLink(recording, site.footer.email);
   const path = `/shop/${recording.slug}`;
   return (
     <article
@@ -230,15 +229,13 @@ function RecordingCard({
         <Link to={path} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-green">
           View recording <ArrowRight size={16} />
         </Link>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/[.06] pt-4">
-          <span className="font-serif text-xl font-semibold text-green">{buy.price}</span>
-          <a
-            href={buy.href}
-            className="rounded-full bg-maroon px-5 py-3 text-sm font-medium text-white hover:bg-maroon-dark"
-          >
-            {buy.label}
-          </a>
-        </div>
+        <Checkout
+          kind="recording"
+          id={recording.id}
+          slug={recording.slug}
+          inr={recording.price_inr}
+          usd={recording.price_usd}
+        />
       </div>
     </article>
   );
