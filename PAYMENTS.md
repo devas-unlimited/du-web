@@ -4,11 +4,14 @@ Use a fresh Razorpay test key pair. Revoke any credentials previously shared
 in chat. Never put server credentials into `VITE_*` variables or source control.
 
 1. Apply `supabase/migrations/20261228160000_payments.sql` to the connected project.
-2. Add `SUPABASE_SERVICE_ROLE_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`
-   and a separate random `RAZORPAY_WEBHOOK_SECRET` to the Vercel project's
+2. Add `SUPABASE_SERVICE_ROLE_KEY`, `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`
+   to the Vercel project's
    server environment. Keep the existing `VITE_SUPABASE_URL` and
    `VITE_SUPABASE_ANON_KEY`. Redeploy after changing variables.
-3. In Razorpay's test dashboard enable automatic capture. Create a webhook for
+3. In Razorpay's test dashboard enable automatic capture. Webhooks are optional.
+   Without `RAZORPAY_WEBHOOK_SECRET`, the webhook endpoint returns 404 and
+   checkout verification and manual sync still work. For automatic updates,
+   set a separate random `RAZORPAY_WEBHOOK_SECRET` on Vercel and create a webhook for
    `https://du-web-taupe.vercel.app/api/razorpay-webhook` (or your current
    production domain). Set the same webhook secret. Subscribe to
    `payment.captured`, `payment.failed`, `order.paid` and `refund.processed`.
@@ -17,8 +20,8 @@ in chat. Never put server credentials into `VITE_*` variables or source control.
    USD only if international payments are available on your Razorpay account.
    Both configured prices are selectable by the buyer; country is not inferred.
 5. Sign in, complete a profile and use Razorpay's test checkout. Confirm the
-   TEST payment in `/account` and `/admin/payments`. Verify the webhook in
-   the Razorpay dashboard, including a test refund. A failed or abandoned
+   TEST payment in `/account` and `/admin/payments`. For refunds, use
+   **Check with Razorpay** or verify the optional webhook. A failed or abandoned
    checkout does not count as a purchase. Use **Check with Razorpay** to
    reconcile an order if the browser closed before confirmation.
 

@@ -3,6 +3,7 @@ import { checkSignature, database, failure, reconcile, respond, row } from '../s
 export const config = { api: { bodyParser: false } };
 
 export default async function handler(req, res) {
+  if (!process.env.RAZORPAY_WEBHOOK_SECRET) return respond(res, 404, {});
   if (req.method !== 'POST') return respond(res, 405, {});
   try {
     const chunks = [];

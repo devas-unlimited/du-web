@@ -47,10 +47,10 @@ test('checkout and webhook handlers with mocked Supabase and Razorpay HTTP', asy
     SUPABASE_SERVICE_ROLE_KEY: 'mock-service',
     RAZORPAY_KEY_ID: 'rzp_test_mock',
     RAZORPAY_KEY_SECRET: 'mock-merchant',
-    RAZORPAY_WEBHOOK_SECRET: 'mock-webhook',
   };
   const original = process.env;
   process.env = { ...original, ...env };
+  delete process.env.RAZORPAY_WEBHOOK_SECRET;
   t.after(() => {
     process.env = original;
   });
@@ -116,8 +116,11 @@ test('checkout and webhook handlers with mocked Supabase and Razorpay HTTP', asy
         headers: { 'x-razorpay-signature': signature },
       }),
     );
+  assert.equal((await notify('invalid')).status, 404);
+  assert.equal((await request({ action: 'sync', order_id: order.order_id })).body.status, 'paid');
+  process.env.RAZORPAY_WEBHOOK_SECRET = 'mock-webhook';
   assert.equal((await notify('invalid')).status, 400);
-  const signature = sign(raw, env.RAZORPAY_WEBHOOK_SECRET);
+  const signature = sign(raw, process.env.RAZORPAY_WEBHOOK_SECRET);
   const paidAt = saved.paid_at;
   assert.equal((await notify(signature)).status, 200);
   assert.equal(saved.paid_at, paidAt);

@@ -26,7 +26,6 @@ export function database() {
     !VITE_SUPABASE_URL ||
     !SUPABASE_SERVICE_ROLE_KEY ||
     !RAZORPAY_KEY_SECRET ||
-    !process.env.RAZORPAY_WEBHOOK_SECRET ||
     !/^rzp_(test|live)_/.test(RAZORPAY_KEY_ID)
   ) {
     throw new PaymentError(503, 'Payments are not configured yet.');
